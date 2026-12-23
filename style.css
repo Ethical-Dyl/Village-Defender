@@ -34,17 +34,17 @@ a:hover,button:hover{color:var(--gold)}
 main{min-height:75vh;outline:0;background:radial-gradient(ellipse 70% 580px at 50% 0%,#16334670,transparent),linear-gradient(125deg,#0a1d2d,#081521 78%)}
 .mast{z-index:10;position:relative;background:#081621;border-bottom:1px solid #806539}
 .bar,.brand,.bar nav,.foot,.icon-button,.actions,.button,.section-title,.text-link,.label,.gold,.back,.pagination,.meta,.chips,.input,.filter-bar,.modal-head,.video-links{display:flex;align-items:center}
-.bar{height:76px;gap:clamp(1.5rem,4vw,4rem)}
+.bar{height:76px;gap:clamp(1.25rem,2.3vw,2.5rem)}
 .brand{flex-shrink:0;color:#f8d595;gap:12px;font:800 1.24rem/1 var(--display);letter-spacing:.025em}
 .brand svg{width:39px;height:45px;flex:none;filter:drop-shadow(0 2px 4px #0004)}
-.bar nav{margin-left:auto;gap:clamp(1.2rem,2.8vw,2.85rem);height:100%}
+.bar nav{margin-left:auto;gap:clamp(1.2rem,2.2vw,2.5rem);height:100%}
 .bar nav a{white-space:nowrap;display:grid;align-items:center;height:100%;position:relative;font-weight:600;font-size:.96rem;letter-spacing:.005em;color:#e1e7eb}
 .bar nav a[aria-current],.bar nav a:hover{color:#ffda91}
 .bar nav a[aria-current]:after{content:"";position:absolute;bottom:-1px;width:100%;height:3px;background:var(--gold);box-shadow:0 -3px 20px #ffe1a242}
 .icon-button{width:44px;height:44px;justify-content:center;font-size:1.17rem;flex:none;color:var(--paper);border-radius:50%}
 .icon-button:hover{background:#ffda9114}
-#searchOpen{margin-right:-10px;position:relative;color:var(--gold)}
-#searchOpen:before{position:absolute;left:clamp(-2rem,-1.9vw,-.8rem);content:"";height:23px;border-left:1px solid #ffde9e44}
+.bar .beta{flex:none;min-height:44px;padding:.7rem 1rem;font-size:.92rem;gap:.5rem}
+#searchOpen{margin-right:-10px;color:var(--gold)}
 #navToggle{display:none}
 .hero{position:relative;isolation:isolate;overflow:hidden;background:#041825}
 .sky,.scene{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2}
@@ -289,8 +289,8 @@ dialog video,.viewer img{display:block;width:100%;max-height:70dvh;background:#0
 
 @media(max-width:1120px){
   :root{--wrap:92%}
-  .bar{gap:1.85rem}
-  .bar nav{gap:1.5rem}
+  .bar{gap:1rem}
+  .bar nav{gap:1.15rem}
   .brand{font-size:1.1rem}
   .hero .wrap{min-height:clamp(410px,45vw,490px)}
   .hero .button{font-size:.91rem;padding-inline:1.1rem}
@@ -315,8 +315,8 @@ dialog video,.viewer img{display:block;width:100%;max-height:70dvh;background:#0
   .bar{height:68px;gap:.4rem}
   .bar nav{display:none}
   #navToggle{display:flex;margin-right:-.5rem}
-  #searchOpen{margin-left:auto;margin-right:0}
-  #searchOpen:before{display:none}
+  .bar .beta{margin-left:auto}
+  #searchOpen{margin-right:0}
   .mast.open nav{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;position:absolute;inset:100% 0 auto;background:#0c2030;padding:.8rem 4% 1.25rem;height:auto;box-shadow:0 12px 24px #0007;border-block:1px solid var(--line)}
   .mast.open nav a{padding:.9rem .4rem}
   .hero .actions{gap:.6rem}
@@ -369,6 +369,7 @@ dialog video,.viewer img{display:block;width:100%;max-height:70dvh;background:#0
   .bar{height:62px;gap:0}
   .brand{font-size:1rem;gap:.5rem}
   .brand svg{width:31px;height:37px}
+  .bar .beta{padding:.6rem .78rem;font-size:.86rem}
   .hero{background:#061b2d}
   .hero .wrap{padding:clamp(12rem,53vw,21rem) 0 2.9rem;display:block;min-height:0}
   .sky{height:clamp(17.25rem,74vw,32rem);object-position:93% 32%;mask-image:linear-gradient(black 57%,transparent 100%)}
@@ -451,10 +452,18 @@ dialog video,.viewer img{display:block;width:100%;max-height:70dvh;background:#0
   .video-links button{font-size:.8rem;padding:.4rem .5rem}
   .video-links a{margin-left:0}
 }
+@media(max-width:480px){
+  .bar .brand span{width:min-content;line-height:1.08}
+  .bar .beta{font-size:.84rem}
+  .bar .beta .icon{display:none}
+}
 @media(max-width:370px){
+  .bar .beta{padding-inline:.53rem;font-size:.8rem}
   .hero .actions{gap:.45rem}
   .hero .button{font-size:.79rem;padding-inline:.55rem}
   .brand{font-size:.88rem}
+  .bar .brand{gap:.3rem;font-size:.81rem}
+  .bar .brand svg{width:26px}
   .arrivals .section-title h2{font-size:1.4rem}
   .arrivals .section-title .text-link{font-size:.77rem}
   .spot-links{gap:0 .75rem}

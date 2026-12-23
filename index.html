@@ -18,7 +18,7 @@
   <link rel="preload" as="font" href="fonts/cinzel.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="pics/cover.webp">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script defer src="collection.js"></script>
   <script defer src="guide.js"></script>
   <script defer src="site.js"></script>
@@ -52,7 +52,7 @@
   </svg>
   <header class="mast">
     <div class="wrap bar">
-      <a class="brand" href="#home"><svg aria-hidden="true"><use href="#crest"/></svg>Village Defender</a>
+      <a class="brand" href="#home"><svg aria-hidden="true"><use href="#crest"/></svg><span>Village Defender</span></a>
       <nav aria-label="Primary" id="navigation">
         <a href="#guide">Field Guide</a>
         <a href="#towers">Towers</a>
@@ -61,6 +61,10 @@
         <a href="#bestiary">Bestiary</a>
         <a href="#library">Library</a>
       </nav>
+      <a class="button primary beta" href="https://testflight.apple.com/join/bsVrftpp" aria-label="Join the Beta on TestFlight">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        Join the Beta
+      </a>
       <button id="searchOpen" class="icon-button" aria-label="Search field guide" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#find"/></svg></button>
       <button id="navToggle" class="icon-button" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><svg class="icon" aria-hidden="true"><use href="#menu"/></svg></button>
     </div>
