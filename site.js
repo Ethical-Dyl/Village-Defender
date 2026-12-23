@@ -48,7 +48,7 @@ function crestLine() {
   return `<div class="divider" aria-hidden="true"><span>${icon("spark")}</span></div>`;
 }
 function portrait(id,alt="",lazy=true) {
-  return `<img class="portrait" src="portraits/${id}.webp" alt="${alt}" width="384" height="384" ${lazy?'loading="lazy"':''}>`;
+  return `<img class="portrait" src="portraits/${id}.webp${id.endsWith("Dragon")?"?v=3":""}" alt="${alt}" width="384" height="384" ${lazy?'loading="lazy"':''}>`;
 }
 const arrivals = ["Quillworks","Clockfinch","CrownTreasury","Lilywell","Galewing"];
 function towerCard(t,featured=false) {
@@ -65,7 +65,7 @@ function towerCard(t,featured=false) {
 }
 function home() {
   return `<section class="hero">
-    <img class="sky" src="pics/cover.webp" fetchpriority="high" alt="The Gold Dragon flies above the mill, bridge and village bell at sunset.">
+    <img class="sky" src="pics/cover.webp?v=3" fetchpriority="high" alt="A snarling Gold Dragon dives over the mill bridge, its jaws glowing with fire.">
     <div class="wrap">
       <div class="hero-copy">
         <h1><span class="upper"><i></i><b>Village</b><i></i></span><span class="lower">Defender</span></h1>
@@ -86,7 +86,7 @@ function home() {
   <section class="atlas-feature wrap" aria-label="Featured maps" id="feature">${feature(0)}</section>
   <section class="wrap paths">
     ${[
-      ["heroes","HolyPriest","Meet the heroes","Spend grace to protect the gate or turn enemy spells against their casters."],
+      ["heroes","Vorrak","Meet the heroes","Study seven heroes and learn how to recruit Vorrak, Barnaby, Grimm and Queen Beatrix."],
       ["bestiary","RedDragon","Know your enemies","Read the tells of 10 enemies, three rulers and the five dragons."],
       ["library","IrisCrown","Explore the library","Watch the films and open the illustrated books from the design archive."]
     ].map(([href,id,title,desc])=>`<a href="#${href}" class="path">${portrait(id)}<div><h3>${title} ${icon("arrow")}</h3><p>${desc}</p></div></a>`).join("")}
@@ -226,8 +226,9 @@ function bestiary() {
     <div class="chips">${categories.map(([tag,name])=>`<a href="#bestiary/${tag}">${name}</a>`).join("")}</div>
     ${categories.map(([tag,name])=>`<section class="foe-group" id="entry-${tag}">
       <div class="section-title"><h2>${name}</h2>${tag==="Dragon"?play("dragons","Watch all five","plain"):tag==="Boss"?play("Crownreach","Three Crowns","plain"):""}</div>
+      ${tag==="Dragon"?`<p class="hunt">Defeat five of each color to recruit <a href="#heroes/Vorrak">Vorrak</a> in the expanded roster. Select a portrait to study it up close.</p>`:""}
       <div class="foes">${creatures.filter(c=>c.type===tag).map(c=>`<article class="foe" id="entry-${c.id}">
-        ${portrait(c.id)}
+        ${tag==="Dragon"?`<button class="expand dragon-art" data-photo="portraits/${c.id}.webp?v=3" aria-label="Enlarge ${c.name}" aria-haspopup="dialog">${portrait(c.id,c.name+" · Wave "+c.wave)}${icon("zoom")}</button>`:portrait(c.id)}
         <div>${c.wave?label("Wave "+c.wave+" · "+c.hp.toLocaleString("en-US")+" base HP"):""}
         <h3>${c.name}</h3><p>${c.tip}</p>
         <div class="meta">${money(c.gold)} ${c.type==="Enemy"?`<span>−${c.loss} HP at the gate</span>`:c.type==="Boss"?play(c.id,"Introduction","plain"):`<span>${c.wave/100} armor ${c.wave===100?"layer":"layers"}</span>`}</div></div>
@@ -253,7 +254,7 @@ function search() {
   toggleMenu(false);
   const index=[
     ...Object.entries(chapters).map(([k,title])=>[title,"Field guide","guide/"+k]),
-    ...heroes.map(h=>[h.name,"Hero","heroes/"+h.id,h.id,h.role]),
+    ...heroes.map(h=>[h.name,"Hero","heroes/"+h.id,h.id,[h.role,h.unlock??"Starter",...h.powers.flat(),h.id==="Stewcules"?"Storm Guardian":""].join(" ")]),
     ...towers.flatMap(t=>[
       [t.name,t.school,"tower/"+t.id,t.id,t.attack+" "+t.site],
       ...t.paths.map((p,i)=>[p.name,t.name,"tower/"+t.id+"/"+"ABC"[i]+"5",t.id+"ABC"[i]+"5",p.ability]),
@@ -347,6 +348,13 @@ document.addEventListener("click",e=>{
     return;
   }
   const d=el.dataset;
+  if(d.skin){
+    const bust=el.closest(".hero-bust");
+    const image=bust.querySelector("img");
+    image.src="portraits/"+d.skin+".webp";
+    image.alt=d.skin==="Stewcules"?"Stewcules":"Stewcules in his blue Storm Guardian appearance";
+    for(const button of bust.querySelectorAll("button"))button.setAttribute("aria-pressed",String(button===el));
+  }
   if(d.film)showFilm(d.film);
   if(d.start) {
     const movie=body.querySelector("video");

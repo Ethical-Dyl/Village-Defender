@@ -1,7 +1,7 @@
 "use strict";
 
 const chapters = {
-  start:"Your first defense", openings:"Two openings", timing:"Battle controls", merges:"Upgrades & Megas",
+  start:"Your first defense", openings:"Two openings", timing:"Battle controls", recruit:"Recruiting heroes", merges:"Upgrades & Megas",
   treasury:"The bank", mastery:"Tower mastery", village:"Village upgrades", endless:"Campaign & Endless", saves:"Saves & retries"
 };
 
@@ -40,7 +40,7 @@ function chapter(id) {
       <p>Follow the arrows from each entrance to the gate. Look for a bend where one tower can cover two stretches of road. Use the circular preview to check reach before spending gold.</p>
       <h3>Pick a site</h3>
       <ul>
-        <li><b>Dry ground.</b> Keep the foundation off the path and clear of landmarks. Both heroes use dry sites too.</li>
+        <li><b>Dry ground.</b> Keep the foundation off the path and clear of landmarks. Heroes also need dry ground.</li>
         <li><b>Water.</b> Tide Mill, Reef Choir and Pearl Mortar need enough water for their whole base. <a href="#tower/Lilywell">Lilywell</a> can supply an eligible dry spot. Choose <b>Water guests</b> to inspect the link.</li>
         <li><b>Crossings.</b> Plasma Portal, Rune Gate and Silkspan stretch over the road. Place both posts on dry land.</li>
       </ul>
@@ -49,6 +49,18 @@ function chapter(id) {
       <h3>Give orders</h3>
       <p>Pause to place, upgrade, sell or queue a power. Queued powers fire before enemies move again. Inspect a tower to change targeting or switch its power between Auto and manual. A sale returns 75% of the actual cost, rounded down.</p>
       <p><b>Auto-play</b> moves straight to the next wave. Switch it off for planning time after the current wave. Boss introductions, rewards and tactical pause still wait for you.</p>`,
+    recruit:`
+      <p>At the start of a map, choose one hero or <b>No hero</b>. You can recruit Holy Priest, Null or Stewcules from the start. Set aside enough gold to deploy your hero on dry ground. The Hero Lodge cuts deployment costs by 10 gold per rank.</p>
+      <aside><b>Roster preview.</b> Stewcules and the four recruits are in development. Your beta build may have fewer heroes.</aside>
+      <h3>Check your progress</h3>
+      <p>Select <b>View unlock</b> on a locked portrait. Your village keeps these counters across maps and runs. A new recruit is available when you next choose a hero.</p>
+      ${table(["Hero","Recruitment goal"],heroes.filter(h=>h.unlock).map(h=>[`<a href="#heroes/${h.id}">${h.name}</a>`,h.unlock]))}
+      <p>Hunting dragons for Vorrak? The Black Dragon arrives at wave 100. Each following hundred brings a new color, ending with Gold at wave 500. Defeat Black with <a href="#heroes/Stewcules">Stewcules</a> on the field to earn Storm Guardian.</p>
+      ${link("bestiary/Dragon","Study the five dragons")}
+      <h3>Learn the powers</h3>
+      <p>Each full wave after deployment gives 100 XP. Your hero gains a skill at level 3, an ultimate at level 10 and a final upgrade at level 20. Open the hero panel to aim powers, set Auto where available, or assign passengers and workers.</p>
+      <p>In Practice you can try every hero for free and switch between all four milestones. Practice earns no recruitment progress.</p>
+      ${link("heroes","Compare all seven heroes")}`,
     merges:`
       <p>Build one family three times. At level 3 give each copy a different path. At level 5 each gains its own power. Inspect any path in the <a href="#towers">tower collection</a> to see how much gold to save.</p>
       ${plate("Upgrade-Paths","Twelve paths for Clockfinch, Lilywell, Quillworks and Galewing.")}
@@ -133,18 +145,65 @@ const heroes = [
       ["3","Hijack","Reverse a support spell up to once every 22 seconds. Wards expose, haste slows, and healing deals 40 damage. A lone dragon takes 6% more damage for three seconds."],
       ["10","Blackout","Break wards, reveal hidden foes and silence casters for six seconds. Bosses take 12% more damage for four seconds. The power recharges in 50 seconds."],
       ["20","Afterimage","Echo Blackout for three seconds on the busiest other road, or on another stretch of the same road."]
+    ]},
+  {id:"Stewcules",name:"Stewcules",price:360,role:"Crowd control",intro:"Guard a tight bend with his tongue. Switch Swamp Stomp to manual when a boss is due and let the smaller enemies fill the roads before he lands.",
+    powers:[
+      ["1","Tongue Whip","Snap at a nearby ground enemy. Every third strike hits twice as hard and splashes nearby ground troops."],
+      ["3","Tongue Toss","Grab the lead enemy and fling it back along its road. Bosses take a heavy uppercut instead."],
+      ["10","Swamp Stomp","Clear every regular enemy on the map and take 40% of each boss and dragon’s maximum health. Recharges in 90 seconds."],
+      ["20","Grounded","Swamp Stomp also pins surviving bosses and dragons to the ground for three seconds."]
+    ]},
+  {id:"Vorrak",name:"Vorrak",price:400,role:"Armor breaker",intro:"Save Blood Hunt for an armored target on a road your towers can’t reach. Mark it just before it lands so your ground towers can join the fight.",
+    unlock:"Defeat five dragons of each color across your runs. Track Black, Red, Blue, White and Gold separately.",
+    powers:[
+      ["1","Ravenous Maw","Each bite strips one layer of armor."],
+      ["3","Blood Hunt","Mark a foe anywhere. Vorrak breaks its ward, reveals it and hunts for six seconds. Each bite quickens the next."],
+      ["10","Wrath of the Five","Strip armor and wards, breathe fire, chain lightning across the map, freeze the wave and strike in a burst of gold."],
+      ["20","Apex Predator","At 25% health or less, a bite finishes a regular enemy and hits a boss or dragon for 2.5 times the usual damage."]
+    ]},
+  {id:"Barnaby",name:"Barnaby",price:380,role:"Mobile artillery",intro:"Board a short-range tower and pick a crowded road. Its original site stays reserved, so you can send it back when the pack thins.",
+    unlock:"Defeat the Tide Regent on five different maps. A Three Crowns encounter counts for its map.",
+    powers:[
+      ["1","Crushing Claws","Pin a ground target with one pincer and slam the other into nearby ground troops."],
+      ["3","All Aboard","Tap Board, then choose an eligible land tower. It fires from the shell. Tap the passenger to return it to its site."],
+      ["10","March of the Citadel","Choose a road. Barnaby fires three cannon volleys as he marches into the wave with his passenger."],
+      ["20","Grand Caravan","A second berth opens on the shell. Both towers can fire on the move."]
+    ]},
+  {id:"Grimm",name:"Grimm",price:370,role:"Spectral reinforcements",intro:"Let a few troops fall before spending a soul. On maps with several roads, hold the lantern high when two or more lanes start to buckle.",
+    unlock:"Defeat 100,000 enemies across campaign and Endless battles. Every tower and hero contributes.",
+    powers:[
+      ["1","Soul Harvest","Sweep a scythe through the front rank. Every fallen enemy feeds the lantern, which holds up to 12 souls."],
+      ["3","Second Life","Spend one soul to raise a fallen enemy as an ally for nine seconds."],
+      ["10","Army of the Fallen","Summon three spectral allies on every road. They march against the wave for 12 seconds."],
+      ["20","King of Ashes","A weakened copy of a defeated boss can lead the army on the road with the strongest enemy."]
+    ]},
+  {id:"Beatrix",name:"Queen Beatrix",price:360,role:"Tower support",intro:"Aim along a straight road to sting several enemies. Put the Gold worker on a busy tower early, then move it to your bank before a payout.",
+    unlock:"Earn all four Honeyglass Vale medals. Win on Easy, Normal, Hard and Insane in any order.",
+    powers:[
+      ["1","Royal Sting","A piercing sting travels down the line and poisons enemies for two seconds."],
+      ["3","Worker Bees","Assign workers for 25% faster attacks, 20% more reach, or an extra gold per kill. The Gold worker boosts bank payouts by 20%."],
+      ["10","Release the Hive","The workers leave their posts for eight seconds to swarm the strongest foe. Their tower bonuses pause."],
+      ["20","Eternal Colony","Keep every assigned tower bonus active while the swarm attacks."]
     ]}
 ];
 function heroPage() {
   return `<section class="wrap content">
-    ${heading("Two companions","Heroes","Choose one hero or start without one. Deploy on dry ground, earn 100 XP per full wave and grow from level 1 to 20.")}
+    ${heading("Three starters · Four recruits","Heroes","Choose one hero or leave the slot empty. Deploy on dry ground and earn 100 XP per full wave. The prices below are before Hero Lodge discounts.")}
+    <nav class="roster" aria-label="Find a hero">${heroes.map(h=>`<a href="#heroes/${h.id}">${portrait(h.id)}<span>${h.name}</span><small>${h.unlock?"Recruit":"Starter"}</small></a>`).join("")}</nav>
+    <p class="preview-note">Stewcules and the four recruits are in preview. Your beta build may have a smaller roster. ${link("guide/recruit","How to recruit")}</p>
     <div class="heroes">${heroes.map(h=>`<article class="hero-card" id="entry-${h.id}">
-      <div class="hero-bust">${portrait(h.id,"",false)}</div>
-      <div>${label(h.role)}<h2>${h.name}</h2>${money(h.price)}<p>${h.intro}</p>
+      <div class="hero-bust">${portrait(h.id,h.name)}
+        ${h.id==="Stewcules"?`<div class="skins" role="group" aria-label="Stewcules appearance">
+          <button data-skin="Stewcules" aria-pressed="true">Original</button>
+          <button data-skin="StormGuardian" aria-pressed="false">Storm Guardian</button>
+        </div>`:""}</div>
+      <div>${label((h.unlock?"Recruit":"Starter")+" · "+h.role)}<h2>${h.name}</h2>${money(h.price)}
+      <p>${h.intro}</p>
+      ${h.unlock?`<p class="recruit"><b>Recruit ${h.name}</b> ${h.unlock}</p>`:h.id==="Stewcules"?'<p class="recruit"><b>Storm Guardian</b> Defeat the Black Dragon with Stewcules deployed to earn his blue appearance.</p>':""}
       <dl>${h.powers.map(([level,name,text])=>`<dt><span>Lv ${level}</span>${name}</dt><dd>${text}</dd>`).join("")}</dl></div>
     </article>`).join("")}</div>
-    <div class="field-notes"><div>${label("Keep your hero")}<p>Both powers start on Auto. Try them at any level in Practice. Win a campaign with a deployed hero to unlock a portrait rim. Defeat the Black Dragon to earn a cosmetic upgrade.</p></div>
-    <div>${label("Arcane companion")}<p>Looking for Iris? She is a tower in the Arcane school. Pair her delayed curse with Null’s reversals.</p>${link("tower/Iris","Explore Iris")}</div></div></section>`;
+    <div class="field-notes"><div>${label("Practice")}<p>Try any hero for free at levels 1, 3, 10 and 20. Practice leaves your saves and recruitment progress alone.</p>${link("guide/recruit","Read the recruitment guide")}</div>
+    <div>${label("Art & tactics")}<p>Compare the four recruits with their original concept art and study all five dragons.</p><a class="text-link" href="books/Village-Defender-Champions.pdf">Champions of Millbrook · PDF ${icon("launch")}</a></div></div></section>`;
 }
 function library() {
   const videos = [
@@ -156,6 +215,7 @@ function library() {
     ["bank","0:11","Watch the vault open and compare payouts in battle."]
   ];
   const books=[
+    ["Champions","Champions of Millbrook","8 pages · 13 MB","Hero preview","Seven heroes, four recruitment paths, twelve original concept studies and the five dragons.","Vorrak"],
     ["Five-Towers","Five new towers","17 pages · 46 MB","Current guide","Five designs, two opening strategies, all twelve new paths and the original art studies.","CrownTreasuryMega"],
     ["Field-Guide","The original field guide","35 pages · 13 MB","Design archive","Early proposals for the campaign, maps and Mega towers. Some of these plans changed during development.","BellTower"],
     ["Heroes","Null & Iris","10 pages · 8 MB","Design archive","An early playtest and hero concepts. In the current roster Null is a hero and Iris belongs to Arcane.","Null"]
@@ -174,6 +234,6 @@ function library() {
     <p>See each new tower up close. Choose a model to enlarge the studio render.</p>
     <div class="studio">${["Quillworks","Clockfinch","Dragonvault","Lilywell","Galewing"].map(n=>plate(n,n)).join("")}</div>
     ${plate("Showcase","Quillworks, Clockfinch, Dragonvault, Lilywell and Galewing.")}
-    <p class="note">The short films use staged encounters and close cameras. Galewing’s pass in Five New Towers plays at half speed. The live collection reflects Build 17.</p>
+    <p class="note">The short films use staged encounters and close cameras. Galewing’s pass in Five New Towers plays at half speed. The films show earlier builds. The hero guide includes a preview of the expanded roster.</p>
     </section>`;
 }

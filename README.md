@@ -1,8 +1,8 @@
-[![The Gold Dragon over the mill bridge at sunset](pics/cover.webp)](https://ethical-dyl.github.io/Village-Defender/)
+[![The Gold Dragon dives over the mill bridge](pics/cover.webp)](https://ethical-dyl.github.io/Village-Defender/)
 
 # Village Defender
 
-[**Open the illustrated field guide →**](https://ethical-dyl.github.io/Village-Defender/) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
+[**Open the illustrated field guide →**](https://ethical-dyl.github.io/Village-Defender/) · [Join the Beta on TestFlight](https://testflight.apple.com/join/bsVrftpp) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
 
 A single-player tower defense game for iPhone and iPad. Start with a bell and a sun lens beside the river. Follow the road across 35 battlefields, forge three towers into one, and protect the village against the five dragons of Endless.
 
@@ -11,9 +11,17 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 | [Field guide](https://ethical-dyl.github.io/Village-Defender/#guide) | The first battle, [two opening strategies](https://ethical-dyl.github.io/Village-Defender/#guide/openings), gold, mastery and local saves |
 | [Towers](https://ethical-dyl.github.io/Village-Defender/#towers) | 28 families, 84 upgrade paths, 28 merges and five Megas with in-game models and prices |
 | [Map atlas](https://ethical-dyl.github.io/Village-Defender/#maps) | Road layouts, placement tips and three views of each battlefield |
-| [Heroes](https://ethical-dyl.github.io/Village-Defender/#heroes) | Holy Priest and Null, from deployment to level 20 |
+| [Heroes](https://ethical-dyl.github.io/Village-Defender/#heroes) | Seven heroes, their powers and [how to recruit them](https://ethical-dyl.github.io/Village-Defender/#guide/recruit) |
 | [Bestiary](https://ethical-dyl.github.io/Village-Defender/#bestiary) | Enemy counters, regional bosses and [the dragons of waves 100–500](https://ethical-dyl.github.io/Village-Defender/#bestiary/Dragon) |
 | [Library](https://ethical-dyl.github.io/Village-Defender/#library) | Short films, studio renders and illustrated books |
+
+## Champions of Millbrook
+
+Holy Priest, Null and Stewcules are available from the start in the expanded roster. Hunt all five dragon colors for Vorrak, defeat the Tide Regent on five maps for Barnaby, stop 100,000 enemies for Grimm or win all four Honeyglass Vale medals for Queen Beatrix.
+
+[Read the illustrated hero preview (PDF)](books/Village-Defender-Champions.pdf) · [Explore all seven heroes](https://ethical-dyl.github.io/Village-Defender/#heroes)
+
+Stewcules and the four recruits are in development. Your beta build may have fewer heroes.
 
 ## New to the village
 
@@ -25,7 +33,7 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 
 ## Design archive
 
-[The original field guide (PDF)](books/Village-Defender-Field-Guide.pdf) and [Null & Iris (PDF)](books/Village-Defender-Heroes.pdf) include early design proposals. The [web collection](https://ethical-dyl.github.io/Village-Defender/#towers) reflects Build 17.
+[The original field guide (PDF)](books/Village-Defender-Field-Guide.pdf) and [Null & Iris (PDF)](books/Village-Defender-Heroes.pdf) include early design proposals.
 
 ---
 

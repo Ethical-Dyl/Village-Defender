@@ -240,8 +240,39 @@ dd{margin-top:.35rem}
 .foe p,.book-card p{font-size:.97rem;margin:.65rem 0}
 .foe .meta{gap:1.3rem}
 .foe .plain{font-size:.9rem}
-.foe-group:last-child .foe:last-child{grid-column:1/-1;background:linear-gradient(105deg,#62461e70,#122432 74%);border-color:var(--line)}
-.foe-group:last-child .foe:last-child img{max-width:180px}
+.roster{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.65rem}
+.roster a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;padding:1rem .15rem;border:1px solid var(--rim);border-radius:var(--radius);background:radial-gradient(ellipse at 50% 40%,#264254,#0b1f2d 78%);text-align:center}
+.roster a:hover{border-color:var(--gold);background-color:#183b4e}
+.roster img{width:min(78%,110px);filter:drop-shadow(0 5px 8px #0006)}
+.roster span{font:normal clamp(.97rem,1.42vw,1.27rem)/1.2 var(--serif);color:var(--paper)}
+.roster small{font-size:.73rem;color:var(--gold);letter-spacing:.09em;text-transform:uppercase}
+.roster a:nth-child(-n+3) small{color:#86dbcd}
+.preview-note,.hunt{color:var(--body);margin:1.1rem 0 2.35rem}
+.preview-note .text-link{display:inline-flex;margin-left:.5em}
+.hunt a{color:var(--gold);text-decoration:underline;text-underline-offset:.2em}
+.hero-card .recruit{font-size:.98rem;border-left:2px solid var(--gold);padding:.1rem 0 .1rem 1.1rem;color:#d6e3e8}
+.recruit b{display:block;color:var(--gold);margin-bottom:.25rem}
+#entry-Stewcules{display:grid;grid-template-columns:38% 1fr;grid-column:1/-1}
+#entry-Stewcules .hero-bust{aspect-ratio:auto;align-content:center;gap:2.15rem;background:radial-gradient(ellipse at center,#26604f,#0b2231 73%);border:0}
+#entry-Stewcules .hero-bust:has([data-skin="StormGuardian"][aria-pressed=true]){background:radial-gradient(ellipse at center,#315978,#0b2231 73%)}
+#entry-Stewcules .hero-bust img{position:static;width:90%;max-width:384px}
+.skins{display:flex;padding:4px;border:1px solid #466374;background:#081722;border-radius:99px}
+.skins button{transition:none;padding:.45rem .9rem;min-height:44px;border-radius:99px;font-weight:650;font-size:.9rem}
+.skins [aria-pressed=true]{background:#f7d594;color:#1a2730}
+#entry-Vorrak .hero-bust{background:radial-gradient(ellipse at bottom,#a84122,#331c26 55%,#121e30)}
+#entry-Barnaby .hero-bust{background:radial-gradient(ellipse at bottom,#148183,#112f40 64%,#101f2a)}
+#entry-Grimm .hero-bust{background:radial-gradient(ellipse at bottom,#604684,#201f3e 65%,#111729)}
+#entry-Beatrix .hero-bust{background:radial-gradient(ellipse at bottom,#a37825,#153e3d 65%,#0e202f)}
+#entry-Dragon .foe{padding:0;display:grid;grid-template-columns:min(41%,265px) 1fr;gap:0}
+#entry-Dragon .foe>div{padding:clamp(1rem,1.7vw,1.45rem)}
+#entry-Dragon .foe:last-child{grid-column:1/-1;background:linear-gradient(105deg,#69461c80,#122432 78%);border-color:var(--line)}
+#entry-Dragon .foe:last-child>div{max-width:44rem;padding-inline:clamp(1.25rem,4vw,4rem)}
+.dragon-art{height:100%;border-radius:0;border:none}
+#entry-Dragon .dragon-art img{height:100%;object-fit:cover;min-width:0;width:100%;max-width:none;margin:0;position:absolute;inset:0}
+.dragon-art:hover img{transform:scale(1.04)}
+#entry-Dragon .foe{min-height:min(18vw,265px)}
+.path [src*="RedDragon"],#matches [src*="Dragon.webp"]{border-radius:50%;border:1px solid var(--line)}
+.books{grid-template-columns:repeat(4,minmax(0,1fr))}
 .library-videos,.books{row-gap:2.4rem;margin:1.2rem 0 4rem}
 .film{display:flex;flex-direction:column;align-items:start;text-align:left;font-size:.97rem;line-height:1.5}
 .film strong{font:500 1.64rem/1.2 var(--serif);letter-spacing:-.02em;margin:1rem 0 .35rem}
@@ -334,6 +365,11 @@ dialog video,.viewer img{display:block;width:100%;max-height:70dvh;background:#0
   .atlas-feature:after{background:linear-gradient(90deg,#061825f5,#061825ab 52%,transparent 88%),linear-gradient(0deg,#0818268c,transparent 35%)}
   .scenes{gap:.5rem;bottom:8%}
   .scenes img{width:3rem}
+  .roster{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #entry-Dragon .foe{display:flex;flex-direction:column;align-items:stretch}
+  .dragon-art{height:auto;aspect-ratio:1.28}
+  #entry-Dragon .foe:last-child{display:grid;grid-template-columns:38% 1fr}
+  #entry-Dragon .foe:last-child .dragon-art{height:100%;aspect-ratio:1}
   .foe{display:block}
   .foe img{width:35%;margin:0 auto 1rem}
   .foot>span{display:none}
@@ -372,7 +408,7 @@ dialog video,.viewer img{display:block;width:100%;max-height:70dvh;background:#0
   .bar .beta{padding:.6rem .78rem;font-size:.86rem}
   .hero{background:#061b2d}
   .hero .wrap{padding:clamp(12rem,53vw,21rem) 0 2.9rem;display:block;min-height:0}
-  .sky{height:clamp(17.25rem,74vw,32rem);object-position:93% 32%;mask-image:linear-gradient(black 57%,transparent 100%)}
+  .sky{height:clamp(17.25rem,74vw,32rem);object-position:82% 32%;mask-image:linear-gradient(black 57%,transparent 100%)}
   .hero:after{background:linear-gradient(0deg,#071523,transparent 56%)}
   .hero-copy{width:100%;margin:0}
   .hero h1{font-size:min(14.4vw,5rem);line-height:1.03;filter:drop-shadow(0 3px 0 #5e320f) drop-shadow(0 1px 1px #180e0a) drop-shadow(0 1px 12px #001020)}
@@ -442,6 +478,19 @@ dialog video,.viewer img{display:block;width:100%;max-height:70dvh;background:#0
   .pages article{font-size:1rem;line-height:1.72}
   th,td{font-size:.84rem;padding:.6rem}
   .pages aside{padding:1rem}
+  .roster{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem}
+  .roster a{width:calc(25% - .4rem);padding:.7rem .1rem}
+  .roster a:nth-child(-n+3){width:calc(33.333% - .34rem)}
+  .roster small{font-size:.65rem}
+  .roster span{font-size:clamp(.85rem,3.45vw,1.12rem)}
+  .roster a:nth-child(n+4) span{min-height:2.4em;display:grid;place-items:center}
+  .preview-note .text-link{margin:.7rem 0 0;display:flex}
+  #entry-Stewcules{display:block}
+  #entry-Stewcules .hero-bust{padding:1.35rem .3rem;gap:1rem}
+  #entry-Stewcules .hero-bust img{width:58%}
+  #entry-Dragon .foe:last-child{display:flex}
+  #entry-Dragon .dragon-art,#entry-Dragon .foe:last-child .dragon-art{aspect-ratio:1.27;height:auto}
+  #entry-Dragon .foe>div{padding:1.35rem}
   .hero-card>div+div{padding:1.35rem}
   .foe-group{margin-top:2.4rem}
   .foe img{min-width:92px;max-width:145px}
