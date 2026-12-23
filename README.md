@@ -1,0 +1,34 @@
+[![The Gold Dragon over the mill bridge at sunset](pics/cover.webp)](https://ethical-dyl.github.io/Village-Defender/)
+
+# Village Defender
+
+[**Open the illustrated field guide →**](https://ethical-dyl.github.io/Village-Defender/) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
+
+A single-player tower defense game for iPhone and iPad. Start with a bell and a sun lens beside the river. Follow the road across 35 battlefields, forge three towers into one, and protect the village against the five dragons of Endless.
+
+| Plan your defense | What you’ll find |
+| --- | --- |
+| [Field guide](https://ethical-dyl.github.io/Village-Defender/#guide) | The first battle, [two opening strategies](https://ethical-dyl.github.io/Village-Defender/#guide/openings), gold, mastery and local saves |
+| [Towers](https://ethical-dyl.github.io/Village-Defender/#towers) | 28 families, 84 upgrade paths, 28 merges and five Megas with in-game models and prices |
+| [Map atlas](https://ethical-dyl.github.io/Village-Defender/#maps) | Road layouts, placement tips and three views of each battlefield |
+| [Heroes](https://ethical-dyl.github.io/Village-Defender/#heroes) | Holy Priest and Null, from deployment to level 20 |
+| [Bestiary](https://ethical-dyl.github.io/Village-Defender/#bestiary) | Enemy counters, regional bosses and [the dragons of waves 100–500](https://ethical-dyl.github.io/Village-Defender/#bestiary/Dragon) |
+| [Library](https://ethical-dyl.github.io/Village-Defender/#library) | Short films, studio renders and illustrated books |
+
+## New to the village
+
+[![Quillworks, Clockfinch, Dragonvault, Lilywell and Galewing](pics/Showcase.webp)](https://ethical-dyl.github.io/Village-Defender/#library)
+
+[Quillworks](https://ethical-dyl.github.io/Village-Defender/#tower/Quillworks) stores traps for a rush. [Clockfinch](https://ethical-dyl.github.io/Village-Defender/#tower/Clockfinch) helps a favorite tower recharge. [Dragonvault](https://ethical-dyl.github.io/Village-Defender/#tower/CrownTreasury/Mega) earns emeralds for the bank. [Lilywell](https://ethical-dyl.github.io/Village-Defender/#tower/Lilywell) brings water towers onto dry ground. [Galewing](https://ethical-dyl.github.io/Village-Defender/#tower/Galewing) cuts through the pack on the way out and back.
+
+[Read the 17-page illustrated guide (PDF)](books/Village-Defender-Five-Towers.pdf) · [Watch the five towers in action (MP4)](films/five-towers.mp4)
+
+## Design archive
+
+[The original field guide (PDF)](books/Village-Defender-Field-Guide.pdf) and [Null & Iris (PDF)](books/Village-Defender-Heroes.pdf) include early design proposals. The [web collection](https://ethical-dyl.github.io/Village-Defender/#towers) reflects Build 17.
+
+---
+
+This repository contains the public player guide published through GitHub Pages. The pages use local images, video and fonts. Open [index.html](index.html) in a browser from a local copy to browse the guide offline.
+
+Typefaces are [Cinzel](fonts/cinzel-OFL.txt) and [DM Sans](fonts/dmsans-OFL.txt), distributed under the SIL Open Font License.

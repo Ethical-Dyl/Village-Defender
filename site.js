@@ -1,0 +1,378 @@
+"use strict";
+const main = document.querySelector("main");
+const overlay = document.querySelector("#overlay");
+const body = document.querySelector("#overlayBody");
+const navToggle = document.querySelector("#navToggle");
+const schools = ["Vanguard", "Arcane", "Wild", "Support"];
+const tiers = ["Beginner", "Intermediate", "Advanced", "Expert"];
+const rulers = {ThornQueen: "Thorn Queen", Ashwing: "Ashwing", TideRegent: "Tide Regent", Crownreach: "The Three Crowns"};
+const films = {
+  "the-last-bell": "The Last Bell", "five-towers": "Five new towers", spin: "Studio turntable",
+  dragons: "The five dragons", "null-and-iris": "Null and Iris", bank: "Inside Crown Treasury",
+  Dawnspire: "Dawnspire", Northstar: "Northstar", Jet: "Jet",
+  ...rulers
+};
+const motion = {BeaconMega:"Dawnspire", FarwatchMega:"Northstar", Jet:"Jet"};
+for (const t of towers) {
+  if (["Clockfinch","Galewing","EmberKiln","MossHall","PearlMortar","Skywatch"].includes(t.id)) {
+    motion[t.id+"Crown"] = t.id+"Crown";
+    films[t.id+"Crown"] = t.ultimate.name;
+  }
+}
+
+function icon(id) {
+  return `<svg aria-hidden="true" class="icon"><use href="#${id}"/></svg>`;
+}
+function money(value) {
+  return `<span class="gold">${icon("coin")}${value.toLocaleString("en-US")} <span class="sr">gold</span></span>`;
+}
+function byId(list,id) {
+  return list.find(item => item.id === id);
+}
+function label(text) {
+  return `<div class="label">${icon("spark")}${text}</div>`;
+}
+function link(href,text) {
+  return `<a class="text-link" href="#${href}">${text} ${icon("arrow")}</a>`;
+}
+function play(id,text="Watch film",style="outline") {
+  return `<button class="button ${style}" data-film="${id}" aria-haspopup="dialog">${icon("play")}${text}</button>`;
+}
+function heading(above,title,intro) {
+  return `<div class="heading">${label(above)}<h1>${title}</h1><p>${intro}</p></div>`;
+}
+function back(href,text) {
+  return `<a href="#${href}" class="back">${icon("arrow")} ${text}</a>`;
+}
+function crestLine() {
+  return `<div class="divider" aria-hidden="true"><span>${icon("spark")}</span></div>`;
+}
+function portrait(id,alt="",lazy=true) {
+  return `<img class="portrait" src="portraits/${id}.webp" alt="${alt}" width="384" height="384" ${lazy?'loading="lazy"':''}>`;
+}
+const arrivals = ["Quillworks","Clockfinch","CrownTreasury","Lilywell","Galewing"];
+function towerCard(t,featured=false) {
+  const mega = featured && t.id==="CrownTreasury";
+  const category = mega ? "Bank Mega" : t.school;
+  return `<a class="tower-card ${mega?"special":t.school}" href="#tower/${t.id}${mega?"/Mega":""}">
+    <div class="display"><div class="arch"></div>${portrait(t.id+(mega?"Mega":""),"",!featured)}</div>
+    <div class="card-info">
+      <div class="type">${mega?icon("spark"):""}${category}${mega?icon("spark"):""}</div>
+      <h3>${mega?t.mega.name:t.name}</h3>
+      ${featured?"":`<div class="cost">${money(t.price)}<span>${t.site}</span></div>`}
+    </div>
+  </a>`;
+}
+function home() {
+  return `<section class="hero">
+    <img class="sky" src="pics/cover.webp" fetchpriority="high" alt="The Gold Dragon flies above the mill, bridge and village bell at sunset.">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1><span class="upper"><i></i><b>Village</b><i></i></span><span class="lower">Defender</span></h1>
+        <p>Build your towers. Hold the roads.<br>Keep the village bell ringing.</p>
+        <div class="actions"><a class="button primary" href="#guide">${icon("book")}Open field guide</a>${play("the-last-bell","Watch trailer")}</div>
+      </div>
+    </div>
+  </section>
+  ${crestLine()}
+  <section class="wrap arrivals">
+    <div class="section-title">
+      <div>${label("Tower spotlight")}<h2>New to the village</h2></div>
+      ${link("towers","All 28 towers")}
+    </div>
+    <div class="lineup">${arrivals.map(id=>towerCard(byId(towers,id),true)).join("")}</div>
+    <div class="spot-links">${play("five-towers","See all five in action","plain")}<span></span><a href="books/Village-Defender-Five-Towers.pdf">${icon("book")}Illustrated guide <small>PDF</small></a></div>
+  </section>
+  <section class="atlas-feature wrap" aria-label="Featured maps" id="feature">${feature(0)}</section>
+  <section class="wrap paths">
+    ${[
+      ["heroes","HolyPriest","Meet the heroes","Spend grace to protect the gate or turn enemy spells against their casters."],
+      ["bestiary","RedDragon","Know your enemies","Read the tells of 10 enemies, three rulers and the five dragons."],
+      ["library","IrisCrown","Explore the library","Watch the films and open the illustrated books from the design archive."]
+    ].map(([href,id,title,desc])=>`<a href="#${href}" class="path">${portrait(id)}<div><h3>${title} ${icon("arrow")}</h3><p>${desc}</p></div></a>`).join("")}
+  </section>`;
+}
+const landmarks = ["Orchard","Glowcap","Corsair","Starfall","GlassCaldera"];
+function feature(index) {
+  const m=byId(maps,landmarks[index]);
+  return `<img class="scene" src="atlas/${m.id}.webp" alt="${m.name} from above" loading="lazy">
+    <div class="feature-copy">${label("Map atlas · 35 battlefields")}
+    <h2>${m.name}</h2>
+    <p>${m.tip}</p>
+    <div class="actions"><a class="button primary" href="#map/${m.id}">${icon("map")}Explore map</a>${link("maps","All maps")}</div>
+    </div>
+    <div class="scenes">${landmarks.map((id,i)=>`<button data-scene="${i}" aria-label="Show ${byId(maps,id).name}" aria-pressed="${index===i}"><img alt="" loading="lazy" src="atlas/${id}-mini.webp"></button>`).join("")}</div>`;
+}
+function mapCard(m) {
+  return `<a class="map-card" href="#map/${m.id}">
+    <img class="map-img" loading="lazy" width="800" height="432" src="atlas/${m.id}-mini.webp" alt="">
+    <div>${label(m.tier+" · "+m.roads)}<h3>${m.name}${icon("arrow")}</h3></div></a>`;
+}
+function collection(type) {
+  const tower=type==="towers";
+  const title=tower?heading("28 families · 84 paths","Towers","Choose a tower to see its levels, compare the three paths and discover what they become when merged."):
+    heading("34 campaigns · 1 quick play","Map atlas","Choose a battlefield to study its roads, get a placement tip and see who guards the final wave.");
+  const tabs=tower?[...schools,"Megas"]:tiers;
+  return `<section class="wrap content">${title}
+    <div class="filter-bar">
+      <div class="chips" aria-label="Filter ${type}" role="group">${["All",...tabs].map(s=>`<button data-group="${s}" aria-pressed="${s==="All"}">${s}</button>`).join("")}</div>
+      <label class="input">${icon("find")}<input type="search" id="filter" placeholder="Search ${type}" aria-label="Search ${type}" autocomplete="off"></label>
+    </div>
+    <div class="listing ${type}" id="results"></div>
+    <div class="sr" aria-live="polite" id="count"></div>
+    </section>`;
+}
+function filterResults() {
+  const query = document.querySelector("#filter").value.trim().toLowerCase();
+  const group = document.querySelector('[data-group][aria-pressed="true"]').dataset.group;
+  const tower = document.querySelector("#results").classList.contains("towers");
+  const list = (tower?towers:maps).filter(t=>{
+    const pass = group==="All" || (tower ? (group==="Megas"?t.mega:t.school===group) : t.tier===group);
+    return pass && searchable(t).includes(query);
+  });
+  const showMega = group==="Megas";
+  document.querySelector("#results").innerHTML = list.map(t=>tower?
+    showMega?`<a class="tower-card special" href="#tower/${t.id}/Mega"><div class="display"><div class="arch"></div>${portrait(t.id+"Mega")}</div><div class="card-info"><div class="type">${t.name}</div><h3>${t.mega.name}</h3></div></a>`:towerCard(t):mapCard(t)).join("") ||
+    `<p class="empty">No matches. Try another name or <button data-clear>clear both filters</button>.</p>`;
+  document.querySelector("#count").textContent=list.length+" results";
+}
+function searchable(item) {
+  return [item.name,item.school,item.tier,item.site,item.attack,item.roads,rulers[item.boss],item.mega?.name,item.mega?.ability,item.ultimate?.name,item.ultimate?.ability,...(item.paths||[]).map(p=>p.name+" "+p.ability)].join(" ").toLowerCase();
+}
+
+function towerForm(t,choice) {
+  const stem = t.id;
+  const combined = 3*(t.price+t.second)+1500+t.paths.flatMap(p=>p.prices).reduce((x,y)=>x+y,0);
+  const form = {title:t.name,step:"Level 1",fee:t.price,total:t.price,text:t.attack,code:"",cost:"Build"};
+  if (choice==="2") {
+    Object.assign(form,{step:"Level 2",fee:t.second,total:t.price+t.second,code:"2",cost:"Upgrade",
+      text:(stem==="CrownTreasury"?"Income rises to 45 gold per full wave. ":t.attack+" ")+"At level 3, choose one of the three paths below."});
+  } else if (/^[ABC][345]$/.test(choice)) {
+    const p=t.paths["ABC".indexOf(choice[0])], level=Number(choice[1]);
+    Object.assign(form,{step:"Level "+level,code:choice,title:p.name,fee:p.prices[level-3],cost:"Upgrade",
+      total:t.price+t.second+p.prices.slice(0,level-2).reduce((x,y)=>x+y,0),
+      text:level===3?p.three:level===4?p.four:p.action,ability:level===5?p.ability:"",rule:level===5?p.rule:""});
+  } else if (choice==="Crown" || (choice==="Mega" && t.mega)) {
+    const mega=choice==="Mega", p=mega?t.mega:t.ultimate;
+    Object.assign(form,{step:mega?"Mega":"Merge",code:choice,title:p.name,fee:mega?10000:1500,cost:mega?"Forge fee":"Merge fee",
+      total:mega?combined*3+10000:combined,text:p.action,ability:p.ability,rule:p.rule,
+      requires:mega?`Forge three ${t.ultimate.name} towers into one Mega. Each requires a separate merge.`:`Merge three level 5 ${t.name} towers, one from each path. The longest remaining cooldown carries over.`});
+  }
+  return form;
+}
+function towerPage(t,choice) {
+  const f=towerForm(t,choice);
+  const model=t.id+f.code, turn=!f.code || f.code.endsWith("5") || ["Crown","Mega"].includes(f.code);
+  function rank(code,title) {
+    return `<a href="#tower/${t.id}${code?"/"+code:""}" data-level="${code}" aria-label="${code.length===2?t.paths['ABC'.indexOf(code[0])].name+' · ':''}${title}" ${code===f.code?'aria-current="true"':""}>
+      ${portrait(t.id+code)}<span>${title}</span></a>`;
+  }
+  return `<article class="wrap content detail">
+    ${back("towers","All towers")}
+    <div class="tower-detail">
+      <div class="model">
+        <button class="expand" data-photo="stages/${model}.webp" aria-label="Enlarge ${f.title}"><img src="stages/${model}.webp" alt="${f.title} · ${f.step}, in game">${icon("zoom")}</button>
+        ${turn?`<button class="flip" data-rotate="${model}">${icon("turn")}<span>Back view</span></button>`:""}
+      </div>
+      <div class="reading">
+        ${label(t.school+" · "+(f.code?t.name+" · ":"")+f.step)}
+        <h1>${f.title}</h1>
+        <p class="meta">${t.site} <span>·</span> ${t.unlock?"Campaign unlock":"Available from the start"}</p>
+        ${f.ability?`<h3>${f.ability}</h3>`:""}<p>${f.text}</p>
+        ${f.rule?`<p class="auto"><b>Auto</b> ${f.rule}</p>`:""}
+        ${f.requires?`<p>${f.requires}</p>`:""}
+        <div class="prices"><div>${f.cost} ${money(f.fee)}</div>${f.fee!==f.total?`<div>Total investment ${money(f.total)}</div>`:""}</div>
+        <small>Battle gold before village discounts.</small>
+        ${motion[model]?play(motion[model],"Watch in motion","plain"):t.id==="CrownTreasury"?play(f.code==="Mega"?"five-towers":"bank","Watch the bank","plain"):""}
+      </div>
+    </div>
+    <section class="upgrade">
+      <div class="section-title"><h2>Explore upgrades</h2>${link("guide/merges","How to merge")}</div>
+      <div class="rank-select">
+        <div class="common">${rank("","Level 1")}${rank("2","Level 2")}${rank("Crown","Merge")}${t.mega?rank("Mega","Mega"):""}</div>
+        <div class="branches">${t.paths.map((p,i)=>`<div><h3>${p.name}</h3>${[3,4,5].map(l=>rank("ABC"[i]+l,"Level "+l)).join("")}<p>${p.ability}</p></div>`).join("")}</div>
+      </div>
+    </section>
+    ${pagination(towers,t,"tower")}
+  </article>`;
+}
+function pagination(list,item,prefix) {
+  const i=list.indexOf(item),a=list[(i+list.length-1)%list.length],b=list[(i+1)%list.length];
+  return `<div class="pagination">${back(prefix+"/"+a.id,a.name)}${link(prefix+"/"+b.id,b.name)}</div>`;
+}
+function mapPage(m,choice) {
+  const views={"":"Overview","Close":"Close-up","Portrait":"Portrait"};
+  const view=Object.hasOwn(views,choice)?choice:"";
+  const asset="atlas/"+m.id+(view?"-"+view:"")+".webp";
+  return `<article class="wrap content detail map-detail">
+    ${back("maps","Map atlas")}
+    <div class="section-title">
+      <div>${label(m.tier+" · "+m.roads)}<h1>${m.name}</h1></div>
+      <div class="chips">${Object.entries(views).map(([v,name])=>`<a href="#map/${m.id}${v?"/"+v:""}" ${view===v?'aria-current="true"':""}>${name}</a>`).join("")}</div>
+    </div>
+    <button class="expand panorama" data-photo="${asset}" aria-label="Enlarge ${m.name}"><img src="${asset}" alt="${m.name} · ${views[view]}">${icon("zoom")}</button>
+    <div class="field-notes">
+      <div>${label("Placement tip")}<p>${m.tip}</p></div>
+      <div>${label(m.boss?"Regional finale":"Quick play · Normal")}<h3>${rulers[m.boss]||"Ward Snail & Slate Tortoise"}</h3>
+      ${m.boss?play(m.boss,"Watch introduction","plain"):link("guide","Try the opening")}</div>
+    </div>
+    ${pagination(maps,m,"map")}
+  </article>`;
+}
+function bestiary() {
+  const categories = [["Enemy","On the road"],["Boss","Regional bosses"],["Dragon","The five dragons"]];
+  return `<section class="wrap content">
+    ${heading("10 enemies · 3 bosses · 5 dragons","Bestiary","Watch for the enemies that heal, shield or hurry their neighbors. A single boss reaching the gate ends your defense.")}
+    <div class="chips">${categories.map(([tag,name])=>`<a href="#bestiary/${tag}">${name}</a>`).join("")}</div>
+    ${categories.map(([tag,name])=>`<section class="foe-group" id="entry-${tag}">
+      <div class="section-title"><h2>${name}</h2>${tag==="Dragon"?play("dragons","Watch all five","plain"):tag==="Boss"?play("Crownreach","Three Crowns","plain"):""}</div>
+      <div class="foes">${creatures.filter(c=>c.type===tag).map(c=>`<article class="foe" id="entry-${c.id}">
+        ${portrait(c.id)}
+        <div>${c.wave?label("Wave "+c.wave+" · "+c.hp.toLocaleString("en-US")+" base HP"):""}
+        <h3>${c.name}</h3><p>${c.tip}</p>
+        <div class="meta">${money(c.gold)} ${c.type==="Enemy"?`<span>−${c.loss} HP at the gate</span>`:c.type==="Boss"?play(c.id,"Introduction","plain"):`<span>${c.wave/100} armor ${c.wave===100?"layer":"layers"}</span>`}</div></div>
+      </article>`).join("")}</div>
+    </section>`).join("")}
+  </section>`;
+}
+
+function modal(title,html,mode) {
+  document.querySelector("#overlayTitle").textContent=title;
+  overlay.className=mode;
+  body.innerHTML=html;
+  if(!overlay.open)overlay.showModal();
+}
+function showFilm(id) {
+  modal(films[id],`<video controls playsinline autoplay preload="metadata" src="films/${id}.mp4" aria-label="${films[id]}">
+    ${id==="the-last-bell"?'<track kind="captions" label="English" srclang="en" src="films/the-last-bell.vtt">':""}</video>
+    <div class="video-links">${id==="five-towers"?["Dragonvault","Clockfinch","Lilywell","Quillworks","Galewing"].map((t,i)=>`<button data-start="${i*8}">${t}</button>`).join(""):""}
+    <a href="films/${id}.mp4">Open MP4 ${icon("launch")}</a></div>`,"cinema");
+  body.querySelector("video").play().catch(()=>{});
+}
+function search() {
+  toggleMenu(false);
+  const index=[
+    ...Object.entries(chapters).map(([k,title])=>[title,"Field guide","guide/"+k]),
+    ...heroes.map(h=>[h.name,"Hero","heroes/"+h.id,h.id,h.role]),
+    ...towers.flatMap(t=>[
+      [t.name,t.school,"tower/"+t.id,t.id,t.attack+" "+t.site],
+      ...t.paths.map((p,i)=>[p.name,t.name,"tower/"+t.id+"/"+"ABC"[i]+"5",t.id+"ABC"[i]+"5",p.ability]),
+      [t.ultimate.name,t.name+" · Merge","tower/"+t.id+"/Crown",t.id+"Crown",t.ultimate.ability],
+      ...(t.mega?[[t.mega.name,t.name+" · Mega","tower/"+t.id+"/Mega",t.id+"Mega",t.mega.ability]]:[])
+    ]),
+    ...maps.map(m=>[m.name,"Map · "+m.tier,"map/"+m.id,null,m.roads]),
+    ...creatures.map(c=>[c.name,c.type,"bestiary/"+c.id,c.id,c.wave?"Wave "+c.wave:""]),
+    ["Films and books","Library","library",null,"trailer PDFs designs five towers"]
+  ];
+  modal("Search the field guide",`<label class="input">${icon("find")}<input id="search" type="search" placeholder="Tower, map, enemy or topic…" aria-label="Search the guide" autocomplete="off"></label><div id="matches"></div>`,"search");
+  const input=body.querySelector("input");
+  function update(){
+    const query=input.value.trim().toLowerCase();
+    const found=query?index.filter(row=>[row[0],row[1],row[4]].join(" ").toLowerCase().includes(query))
+      .sort((a,b)=>Number(b[0].toLowerCase().startsWith(query))-Number(a[0].toLowerCase().startsWith(query))):index.slice(0,9);
+    body.querySelector("#matches").innerHTML=found.map(([name,tag,href,id])=>`<a href="#${href}">${id?portrait(id):icon(href.startsWith("map/")?"map":"book")}<span>${name}<small>${tag}</small></span>${icon("arrow")}</a>`).join("") || '<p>No matches. Try “Bell” or “Dragon”.</p>';
+  }
+  input.oninput=update;
+  input.onkeydown=e=>{if(e.key==="Enter")body.querySelector("#matches a")?.click()};
+  update();
+  input.focus();
+}
+function toggleMenu(open) {
+  document.querySelector(".mast").classList.toggle("open",open);
+  navToggle.setAttribute("aria-expanded",open);
+  navToggle.innerHTML=icon(open?"close":"menu");
+}
+function render() {
+  const [page,id,view]=location.hash.slice(1).split("/");
+  const tower=byId(towers,id), map=byId(maps,id);
+  const titles={guide:"Field guide",towers:"Towers",maps:"Map atlas",bestiary:"Bestiary",heroes:"Heroes",library:"Library"};
+  let html, title=titles[page], headingId, active=page;
+  switch(page) {
+    case "towers":case "maps":html=collection(page);break;
+    case "tower":
+      if(tower) {
+        html=towerPage(tower,view);active="towers";
+        const name=towerForm(tower,view).title;
+        title=name===tower.name?name:name+" · "+tower.name;
+      }break;
+    case "map":if(map){html=mapPage(map,view);title=map.name;active="maps"}break;
+    case "guide":html=chapter(id);if(Object.hasOwn(chapters,id))title=chapters[id];break;
+    case "heroes":html=heroPage();headingId=id;break;
+    case "bestiary":html=bestiary();headingId=id;break;
+    case "library":html=library();break;
+  }
+  document.title=html?title+" · Village Defender":"Village Defender · The Field Guide";
+  main.innerHTML=html||home();
+  if(document.querySelector("#filter")){
+    const input=document.querySelector("#filter");
+    input.oninput=filterResults;
+    if(history.state?.group) {
+      input.value=history.state.query;
+      document.querySelectorAll("[data-group]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.group===history.state.group));
+    }
+    filterResults();
+  }
+  document.querySelectorAll(".bar nav a").forEach(a=>{
+    if(a.hash==="#"+active)a.setAttribute("aria-current","page");
+    else a.removeAttribute("aria-current");
+  });
+  toggleMenu(false);
+  overlay.close();
+  main.focus({preventScroll:true});
+  const anchor=headingId?document.getElementById("entry-"+headingId):null;
+  if(history.state?.y && document.querySelector("#filter"))window.scrollTo(0,history.state.y);
+  else if(anchor)anchor.scrollIntoView();
+  else if (page==="guide"&&id&&window.innerWidth<=800) main.querySelector("article").scrollIntoView();
+  else window.scrollTo(0,0);
+}
+navToggle.onclick=()=>toggleMenu(navToggle.getAttribute("aria-expanded")!=="true");
+document.querySelector("#searchOpen").onclick=search;
+document.querySelector("#closeDialog").onclick=()=>overlay.close();
+overlay.addEventListener("close",()=>{body.replaceChildren()});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape")toggleMenu(false);
+  if(e.key==="/"&&!overlay.open&&!e.target.matches("input")&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+    e.preventDefault(); search();
+  }
+});
+document.addEventListener("click",e=>{
+  if(e.target===overlay)overlay.close();
+  if(!e.composedPath().includes(navToggle) && !e.target.closest(".mast") && navToggle.getAttribute("aria-expanded")==="true")toggleMenu(false);
+  const el=e.target.closest("a,button");
+  if(!el)return;
+  if(el.matches('a[href^="#"]')&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+    if(el.closest("#results"))history.replaceState({query:document.querySelector("#filter").value,group:document.querySelector("[data-group][aria-pressed=true]").dataset.group,y:scrollY},"");
+    if(el.hash==="#main"){e.preventDefault();main.focus();return}
+    if(el.hash===location.hash){e.preventDefault();render()}
+    return;
+  }
+  const d=el.dataset;
+  if(d.film)showFilm(d.film);
+  if(d.start) {
+    const movie=body.querySelector("video");
+    movie.currentTime=Number(d.start);
+    movie.play().catch(()=>{});
+  }
+  if(d.photo) {
+    const alt=el.querySelector("img").alt;
+    modal(alt,`<img src="${d.photo}" alt="${alt}"><a href="${d.photo}" target="_blank" rel="noopener">Open full size ${icon("launch")}</a>`,"viewer");
+  }
+  if(d.rotate){
+    const btn=el.parentElement.querySelector(".expand"), img=btn.querySelector("img");
+    const front=img.src.endsWith("-back.webp");
+    btn.dataset.photo=img.src="stages/"+d.rotate+(front?"":"-back")+".webp";
+    el.querySelector("span").textContent=front?"Back view":"Front view";
+    img.alt=img.alt.split(" · ")[0]+(front?" · front view":" · back view");
+  }
+  if(d.scene) {
+    document.querySelector("#feature").innerHTML=feature(Number(d.scene));
+    document.querySelector(`[data-scene="${d.scene}"]`).focus({preventScroll:true});
+  }
+  if(d.group || el.hasAttribute("data-clear")){
+    if(!d.group)document.querySelector("#filter").value="";
+    document.querySelectorAll("[data-group]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.group===(d.group||"All")));
+    filterResults();
+  }
+});
+window.addEventListener("hashchange",render);
+render();
