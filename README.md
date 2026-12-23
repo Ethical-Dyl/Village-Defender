@@ -17,11 +17,11 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 
 ## Champions of Millbrook
 
-Holy Priest, Null and Stewcules are available from the start in the expanded roster. Hunt all five dragon colors for Vorrak, defeat the Tide Regent on five maps for Barnaby, stop 100,000 enemies for Grimm or win all four Honeyglass Vale medals for Queen Beatrix.
+Holy Priest, Null and Stewcules are always available. Defeat five dragons of each color for Vorrak, defeat the Tide Regent on five maps for Barnaby, stop 100,000 enemies for Grimm or win all four Honeyglass Vale medals for Queen Beatrix.
 
-[Read the illustrated hero preview (PDF)](books/Village-Defender-Champions.pdf) · [Explore all seven heroes](https://ethical-dyl.github.io/Village-Defender/#heroes)
+[Read the illustrated hero guide (PDF)](books/Village-Defender-Champions.pdf) · [Explore all seven heroes](https://ethical-dyl.github.io/Village-Defender/#heroes)
 
-Stewcules and the four recruits are in development. Your beta build may have fewer heroes.
+In [TestFlight build 18](https://testflight.apple.com/join/bsVrftpp), choose **Practice** to try any hero for free. Tap **Field Guide** in the Village Hall to open the handbook in your browser.
 
 ## New to the village
 

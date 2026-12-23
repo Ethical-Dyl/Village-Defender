@@ -50,10 +50,11 @@ function chapter(id) {
       <p>Pause to place, upgrade, sell or queue a power. Queued powers fire before enemies move again. Inspect a tower to change targeting or switch its power between Auto and manual. A sale returns 75% of the actual cost, rounded down.</p>
       <p><b>Auto-play</b> moves straight to the next wave. Switch it off for planning time after the current wave. Boss introductions, rewards and tactical pause still wait for you.</p>`,
     recruit:`
-      <p>At the start of a map, choose one hero or <b>No hero</b>. You can recruit Holy Priest, Null or Stewcules from the start. Set aside enough gold to deploy your hero on dry ground. The Hero Lodge cuts deployment costs by 10 gold per rank.</p>
-      <aside><b>Roster preview.</b> Stewcules and the four recruits are in development. Your beta build may have fewer heroes.</aside>
+      <p>At the start of a map, choose one hero or <b>No hero</b>. Holy Priest, Null and Stewcules are always available. Set aside enough gold to deploy your hero on dry ground. The Hero Lodge cuts deployment costs by 10 gold per rank.</p>
+      <aside>In TestFlight build 18, tap <b>Field Guide</b> in the Village Hall to open this handbook. Return to the game to pick up where you left off.</aside>
       <h3>Check your progress</h3>
       <p>Select <b>View unlock</b> on a locked portrait. Your village keeps these counters across maps and runs. A new recruit is available when you next choose a hero.</p>
+      <p>Updating an older village? Your medals, earned Black Dragon outfits and recorded defeats in saved battles count toward recruitment. Earlier builds didn’t track each dragon color, so some past victories may be missing.</p>
       ${table(["Hero","Recruitment goal"],heroes.filter(h=>h.unlock).map(h=>[`<a href="#heroes/${h.id}">${h.name}</a>`,h.unlock]))}
       <p>Hunting dragons for Vorrak? The Black Dragon arrives at wave 100. Each following hundred brings a new color, ending with Gold at wave 500. Defeat Black with <a href="#heroes/Stewcules">Stewcules</a> on the field to earn Storm Guardian.</p>
       ${link("bestiary/Dragon","Study the five dragons")}
@@ -151,7 +152,7 @@ const heroes = [
       ["1","Tongue Whip","Snap at a nearby ground enemy. Every third strike hits twice as hard and splashes nearby ground troops."],
       ["3","Tongue Toss","Grab the lead enemy and fling it back along its road. Bosses take a heavy uppercut instead."],
       ["10","Swamp Stomp","Clear every regular enemy on the map and take 40% of each boss and dragon’s maximum health. Recharges in 90 seconds."],
-      ["20","Grounded","Swamp Stomp also pins surviving bosses and dragons to the ground for three seconds."]
+      ["20","Down to Earth","Swamp Stomp also pins surviving bosses and dragons to the ground for three seconds."]
     ]},
   {id:"Vorrak",name:"Vorrak",price:400,role:"Armor breaker",intro:"Save Blood Hunt for an armored target on a road your towers can’t reach. Mark it just before it lands so your ground towers can join the fight.",
     unlock:"Defeat five dragons of each color across your runs. Track Black, Red, Blue, White and Gold separately.",
@@ -190,7 +191,7 @@ function heroPage() {
   return `<section class="wrap content">
     ${heading("Three starters · Four recruits","Heroes","Choose one hero or leave the slot empty. Deploy on dry ground and earn 100 XP per full wave. The prices below are before Hero Lodge discounts.")}
     <nav class="roster" aria-label="Find a hero">${heroes.map(h=>`<a href="#heroes/${h.id}">${portrait(h.id)}<span>${h.name}</span><small>${h.unlock?"Recruit":"Starter"}</small></a>`).join("")}</nav>
-    <p class="preview-note">Stewcules and the four recruits are in preview. Your beta build may have a smaller roster. ${link("guide/recruit","How to recruit")}</p>
+    <p class="preview-note">Open Practice in build 18 to try all seven heroes for free. ${link("guide/recruit","How to recruit")}</p>
     <div class="heroes">${heroes.map(h=>`<article class="hero-card" id="entry-${h.id}">
       <div class="hero-bust">${portrait(h.id,h.name)}
         ${h.id==="Stewcules"?`<div class="skins" role="group" aria-label="Stewcules appearance">
@@ -215,7 +216,7 @@ function library() {
     ["bank","0:11","Watch the vault open and compare payouts in battle."]
   ];
   const books=[
-    ["Champions","Champions of Millbrook","8 pages · 13 MB","Hero preview","Seven heroes, four recruitment paths, twelve original concept studies and the five dragons.","Vorrak"],
+    ["Champions","Champions of Millbrook","8 pages · 13 MB","Hero guide","Seven heroes, four recruitment paths, twelve original concept studies and the five dragons.","Vorrak"],
     ["Five-Towers","Five new towers","17 pages · 46 MB","Current guide","Five designs, two opening strategies, all twelve new paths and the original art studies.","CrownTreasuryMega"],
     ["Field-Guide","The original field guide","35 pages · 13 MB","Design archive","Early proposals for the campaign, maps and Mega towers. Some of these plans changed during development.","BellTower"],
     ["Heroes","Null & Iris","10 pages · 8 MB","Design archive","An early playtest and hero concepts. In the current roster Null is a hero and Iris belongs to Arcane.","Null"]
@@ -234,6 +235,6 @@ function library() {
     <p>See each new tower up close. Choose a model to enlarge the studio render.</p>
     <div class="studio">${["Quillworks","Clockfinch","Dragonvault","Lilywell","Galewing"].map(n=>plate(n,n)).join("")}</div>
     ${plate("Showcase","Quillworks, Clockfinch, Dragonvault, Lilywell and Galewing.")}
-    <p class="note">The short films use staged encounters and close cameras. Galewing’s pass in Five New Towers plays at half speed. The films show earlier builds. The hero guide includes a preview of the expanded roster.</p>
+    <p class="note">The short films use staged encounters and close cameras. Galewing’s pass in Five New Towers plays at half speed. The films show earlier builds. The illustrated hero guide covers all seven heroes in build 18.</p>
     </section>`;
 }
