@@ -64,44 +64,82 @@ function towerCard(t,featured=false) {
   </a>`;
 }
 function home() {
+  const featured=byId(heroes,"Vorrak");
   return `<section class="hero">
     <img class="sky" src="pics/cover.webp?v=3" fetchpriority="high" alt="A snarling Gold Dragon dives over the mill bridge, its jaws glowing with fire.">
     <div class="wrap">
       <div class="hero-copy">
-        <h1><span class="upper"><i></i><b>Village</b><i></i></span><span class="lower">Defender</span></h1>
+        <h1><img src="pics/title.webp" width="1632" height="653" alt="Village Defender" fetchpriority="high"></h1>
         <p>Build your towers. Hold the roads.<br>Keep the village bell ringing.</p>
-        <div class="actions"><a class="button primary" href="#guide">${icon("book")}Open field guide</a>${play("the-last-bell","Watch trailer")}</div>
+        <div class="actions"><a class="button primary" href="play/">Play in Browser ${icon("arrow")}</a>${play("the-last-bell","Watch trailer")}</div>
       </div>
     </div>
   </section>
   ${crestLine()}
+  <section class="champions" aria-label="Champions of Millbrook">
+    <div class="wrap">
+      <div id="champion" aria-live="polite">${showHero(featured)}</div>
+      <div class="champion-select" role="group" aria-label="Choose a hero to study">
+        ${heroes.map(h=>`<button data-champion="${h.id}" aria-pressed="${h===featured}" aria-label="${h.name}" title="${h.name}">${portrait(h.id)}</button>`).join("")}
+      </div>
+    </div>
+  </section>
+  <section class="atlas-feature" aria-label="Featured maps" id="feature">${feature(0)}</section>
   <section class="wrap arrivals">
     <div class="section-title">
-      <div>${label("Tower spotlight")}<h2>New to the village</h2></div>
+      <div>${label("Tower spotlight")}<h2>Defenders of the realm</h2></div>
       ${link("towers","All 28 towers")}
     </div>
     <div class="lineup">${arrivals.map(id=>towerCard(byId(towers,id),true)).join("")}</div>
-    <div class="spot-links">${play("five-towers","See all five in action","plain")}<span></span><a href="books/Village-Defender-Five-Towers.pdf">${icon("book")}Illustrated guide <small>PDF</small></a></div>
+    <div class="spot-links">${play("five-towers","See all five in action","plain")}<span></span><a href="books/Village-Defender-Five-Towers.pdf">${icon("book")}Five towers <small>PDF</small></a></div>
   </section>
-  <section class="atlas-feature wrap" aria-label="Featured maps" id="feature">${feature(0)}</section>
-  <section class="wrap paths">
+  <section class="flight">
+    <div class="wrap">
+      <div class="flight-copy">
+        ${label("Endless mode on iOS")}
+        <h2>The five dragons</h2>
+        <p>At wave 100, the Black Dragon flies alone. Every hundred waves, a different color takes the road. The Gold Dragon comes last.</p>
+        <div class="actions">${play("dragons","Watch all five")}${link("bestiary/Dragon","Bestiary")}</div>
+      </div>
+      <div class="flight-art">${creatures.filter(c=>c.type==="Dragon").map(c=>`
+        <button data-photo="portraits/${c.id}.webp?v=3" aria-label="Enlarge ${c.name}" aria-haspopup="dialog">
+          ${portrait(c.id,c.name+" · Wave "+c.wave)}<span>Wave ${c.wave}</span>
+        </button>`).join("")}</div>
+    </div>
+  </section>
+  <nav class="wrap paths" aria-label="Explore the game">
     ${[
-      ["heroes","Vorrak","Meet the heroes","Study seven heroes and learn how to recruit Vorrak, Barnaby, Grimm and Queen Beatrix."],
-      ["bestiary","RedDragon","Know your enemies","Read the tells of 10 enemies, three rulers and the five dragons."],
-      ["library","IrisCrown","Explore the library","Watch the films and open the illustrated books from the design archive."]
+      ["guide","BellTower","Field guide","Learn your opening, plan upgrades and forge your first Mega."],
+      ["heroes","Stewcules","Heroes","Compare all seven heroes, their abilities and how to unlock them."],
+      ["library","IrisCrown","The library","Watch the films and take the illustrated guides with you."]
     ].map(([href,id,title,desc])=>`<a href="#${href}" class="path">${portrait(id)}<div><h3>${title} ${icon("arrow")}</h3><p>${desc}</p></div></a>`).join("")}
-  </section>`;
+  </nav>`;
+}
+function showHero(h) {
+  return `<button class="champion-art" data-photo="pics/heroes/${h.id}.webp" aria-label="Enlarge ${h.name}" aria-haspopup="dialog">
+    <img src="pics/heroes/${h.id}.webp" alt="${h.name}" loading="lazy" width="1024" height="1024">
+  </button>
+  <div class="champion-story">
+    ${label("Champions of Millbrook")}
+    <h2>${h.name}</h2>
+    <div class="specialty">${h.role} <span>·</span> ${money(h.price)} to deploy</div>
+    <p><strong>${h.powers[2][1]}.</strong> ${h.powers[2][2]}</p>
+    <div class="actions">${link("heroes/"+h.id,"Hero profile")}<a href="books/Village-Defender-Champions.pdf" class="text-link">${icon("book")} Unlock guide (PDF)</a></div>
+  </div>`;
 }
 const landmarks = ["Orchard","Glowcap","Corsair","Starfall","GlassCaldera"];
 function feature(index) {
   const m=byId(maps,landmarks[index]);
-  return `<img class="scene" src="atlas/${m.id}.webp" alt="${m.name} from above" loading="lazy">
-    <div class="feature-copy">${label("Map atlas · 35 battlefields")}
-    <h2>${m.name}</h2>
-    <p>${m.tip}</p>
-    <div class="actions"><a class="button primary" href="#map/${m.id}">${icon("map")}Explore map</a>${link("maps","All maps")}</div>
-    </div>
-    <div class="scenes">${landmarks.map((id,i)=>`<button data-scene="${i}" aria-label="Show ${byId(maps,id).name}" aria-pressed="${index===i}"><img alt="" loading="lazy" src="atlas/${id}-mini.webp"></button>`).join("")}</div>`;
+  const hollow=m.id==="Orchard";
+  return `<img class="scene" src="${hollow?"pics/millbrook.webp":"atlas/"+m.id+".webp"}" alt="${hollow?"Sunrise over the watermill and bell tower of Millbrook Hollow":m.name+" from above"}" loading="lazy">
+    <div class="wrap">
+      <div class="feature-copy">${label("Map atlas · 35 battlefields")}
+        <h2>${m.name}</h2>
+        <p>${hollow?"The Thorn Queen is coming for the bridge. Start with 520 gold and all 28 towers unlocked. Can you hold out for 50 waves?":m.tip}</p>
+        <div class="actions">${hollow?`<a class="button primary" href="play/">${icon("play")}Play in Browser</a>${link("map/Orchard","Study the map")}`:`<a class="button primary" href="#map/${m.id}">${icon("map")}Explore map</a>${link("maps","All maps")}`}</div>
+      </div>
+      <div class="scenes">${landmarks.map((id,i)=>`<button data-scene="${i}" aria-label="Show ${byId(maps,id).name}" aria-pressed="${index===i}"><img alt="" loading="lazy" src="atlas/${id}-mini.webp"></button>`).join("")}</div>
+    </div>`;
 }
 function mapCard(m) {
   return `<a class="map-card" href="#map/${m.id}">
@@ -212,7 +250,8 @@ function mapPage(m,choice) {
     </div>
     <button class="expand panorama" data-photo="${asset}" aria-label="Enlarge ${m.name}"><img src="${asset}" alt="${m.name} · ${views[view]}">${icon("zoom")}</button>
     <div class="field-notes">
-      <div>${label("Placement tip")}<p>${m.tip}</p></div>
+      <div>${label("Placement tip")}<p>${m.tip}</p>
+        ${m.id==="Orchard"?`<a class="button primary" href="play/">${icon("play")}Play Millbrook Hollow</a>`:""}</div>
       <div>${label(m.boss?"Regional finale":"Quick play · Normal")}<h3>${rulers[m.boss]||"Ward Snail & Slate Tortoise"}</h3>
       ${m.boss?play(m.boss,"Watch introduction","plain"):link("guide","Try the opening")}</div>
     </div>
@@ -371,6 +410,10 @@ document.addEventListener("click",e=>{
     btn.dataset.photo=img.src="stages/"+d.rotate+(front?"":"-back")+".webp";
     el.querySelector("span").textContent=front?"Back view":"Front view";
     img.alt=img.alt.split(" · ")[0]+(front?" · front view":" · back view");
+  }
+  if(d.champion && el.getAttribute("aria-pressed")!=="true"){
+    document.querySelector("#champion").innerHTML=showHero(byId(heroes,d.champion));
+    for(const button of document.querySelectorAll("[data-champion]"))button.setAttribute("aria-pressed",String(button===el));
   }
   if(d.scene) {
     document.querySelector("#feature").innerHTML=feature(Number(d.scene));

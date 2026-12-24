@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src https://ethical-dyl.github.io/Village-Defender/play/player.js https://ethical-dyl.github.io/Village-Defender/play/build/engine.js 'wasm-unsafe-eval' blob:; connect-src https://ethical-dyl.github.io/Village-Defender/play/build/ blob:; style-src https://ethical-dyl.github.io/Village-Defender/play/player.css; img-src https://ethical-dyl.github.io/Village-Defender/pics/millbrook.webp https://ethical-dyl.github.io/Village-Defender/icons/bell.png; font-src https://ethical-dyl.github.io/Village-Defender/fonts/; worker-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Millbrook Hollow · Game</title>
+  <link rel="stylesheet" href="player.css?v=e3a86ffeff55" integrity="sha384-EnQ+0GKl+oOaq4KjXdaBq3UWq0nqBYLpHXuZ+X892rIfnbFbs8JQeLoGPP6mhb/q" crossorigin="anonymous">
+  <script defer src="build/engine.js?v=184ccfc3b645" integrity="sha384-mNI2yahP9Ig41EHixJt3LHdNC/CV2EfY9Id0lvTuHYuFeBs/PMjzfTVwi5eGWHoc" crossorigin="anonymous"></script>
+  <script defer src="player.js?v=8fa415a0a274" integrity="sha384-qF6+ertglb6KOkyq3l2iuHj6xWbt8CgQJo45xVAVwogrV4l5/d4pZMxdcgTOrzfu" crossorigin="anonymous"></script>
+</head>
+<body>
+  <canvas id="battle" tabindex="0" aria-label="Millbrook Hollow battlefield. Select a tower, choose a site and confirm the build."></canvas>
+  <div id="loading" role="status" aria-live="polite">
+    <div>
+      <img src="../icons/bell.png" alt="" width="72" height="72">
+      <h1>Millbrook Hollow</h1>
+      <progress max="100" value="0" aria-label="Game loading progress"></progress>
+      <p id="status">Preparing the battlefield… If it stays here, reload the Play page.</p>
+      <button hidden type="button">Try again</button>
+    </div>
+  </div>
+</body>
+</html>

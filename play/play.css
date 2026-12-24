@@ -1,0 +1,71 @@
+[hidden]{display:none!important}
+body{background:radial-gradient(ellipse at 50% 0,#173648 0%,#081521 72%);min-height:100dvh}
+.playbar,.playbar nav,.orders>div{display:flex;align-items:center}
+.playbar{width:min(1380px,92%);margin:auto;height:76px;justify-content:space-between}
+.playbar .brand img{border-radius:24%;box-shadow:0 0 0 1px #be965c6e}
+.playbar nav{gap:1.5rem;font-weight:650;font-size:.94rem}
+.playbar nav>a:first-child{display:flex;align-items:center;gap:.45rem}
+.playbar nav .icon{color:var(--gold);width:1.05em}
+.playbar .beta{min-height:44px;padding:.55rem 1rem}
+#game{padding-bottom:2rem}
+.orders,.session{width:min(1380px,90%);margin-inline:auto}
+#brief{isolation:isolate;position:relative;display:flex;align-items:center;overflow:hidden;border-block:1px solid #c59655a6;box-shadow:0 18px 50px #02080f73;background:#0a1926;min-height:clamp(500px,43vw,820px)}
+#brief::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;box-shadow:inset 0 0 48px #05142273;background:linear-gradient(90deg,#04121fb5 1%,#081827aa 24%,#04162755 43%,transparent 65%),linear-gradient(0deg,#04132170,transparent 36%)}
+.landscape{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:79% 50%}
+.invitation{margin:3.25rem max(6%,calc((100% - 1350px)/2));max-width:28rem;text-shadow:0 3px 12px #0007}
+.invitation .label{color:#ffda8f}
+.invitation h1{margin:1rem 0;font:750 clamp(3.4rem,5.4vw,5.8rem)/.99 var(--display);letter-spacing:-.04em;color:#fff1c7;text-shadow:0 3px #70421b,0 6px 24px #000a}
+.invitation p{font:1.3rem/1.5 var(--serif);max-width:23rem;color:#fffbf1;margin:1.2rem 0 1.8rem}
+#start{min-width:11.5rem;min-height:56px;font-size:1.08rem}
+.invitation small{display:inline-block;color:#fff3d7;margin-left:1.1rem;font-size:.92rem}
+.orders{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.7vw,3rem);padding:2.15rem 1% 1.9rem;border-bottom:1px solid #d3ab6533}
+.orders>div{gap:1rem}
+.orders img{width:clamp(60px,6vw,94px);height:auto;flex:none;filter:drop-shadow(0 6px 8px #0004)}
+.orders h2{font-size:1.37rem;font-weight:500;letter-spacing:0;color:#ffdd9b;margin:0 0 .34rem}
+.orders p,.session{font-size:.925rem;line-height:1.55;margin:0}
+.session{text-align:center;margin-top:1.4rem;color:#acc1cf}
+.playing{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+.playing .playbar{height:calc(48px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top);font-size:.9rem;width:97%}
+.playing .brand{font-size:1rem}
+.playing .brand img{width:32px;height:32px}
+.playing .beta{display:none}
+.playing #game{flex:1;width:100%;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);min-height:0;background:var(--ink)}
+iframe{width:100%;height:100%;display:block;border:0;touch-action:none}
+@media(max-width:960px){
+  .orders{gap:.8rem}
+  .orders>div{flex-direction:column;align-items:start}
+  .orders h2{font-size:1.13rem}
+  .orders p{font-size:.88rem}
+}
+@media(max-width:690px){
+  .playbar{height:64px}
+  .playbar .brand{font-size:.99rem;gap:.5rem}
+  .playbar .brand img{width:34px;height:34px}
+  .playbar nav{font-size:.88rem;gap:.5rem}
+  .playbar .beta{display:none}
+  #brief{min-height:0}
+  #brief::after{background:linear-gradient(0deg,#061421 5%,#061421f0 26%,#061421ba 50%,#06142100 88%)}
+  .landscape{object-position:89% top;height:clamp(19rem,72vw,26rem);mask-image:linear-gradient(#000 66%,transparent 100%)}
+  .invitation{margin:clamp(13.5rem,51vw,19rem) auto 2.2rem;width:90%;text-align:center}
+  .invitation .label{justify-content:center}
+  .invitation h1{font-size:clamp(2.3rem,10vw,3.6rem);margin:.9rem 0}
+  .invitation p{font-size:1.12rem;margin:1rem auto 1.4rem;max-width:20rem}
+  .invitation small{display:block;margin:1rem auto 0;font-size:.8rem}
+  .orders{grid-template-columns:1fr;gap:1.65rem;padding:1.7rem 0}
+  .orders>div{flex-direction:row;align-items:center}
+  .orders img{width:72px}
+  .session{font-size:.84rem}
+}
+@media(max-height:560px) and (orientation:landscape){
+  .playbar{height:54px}
+  #brief{min-height:0}
+  #brief::after{background:linear-gradient(90deg,#04121fee,#04121f95 40%,transparent 70%)}
+  .landscape{height:100%;object-position:82% center;mask-image:none}
+  .invitation{margin:1.5rem 5%;text-align:left;width:58%}
+  .invitation small{display:inline-block;margin:0 0 0 .85rem}
+  .invitation .label{justify-content:flex-start}
+  .invitation h1{font-size:2.5rem;margin:.6rem 0}
+  .invitation p{font-size:1.04rem;margin:.75rem 0 1rem;max-width:20rem}
+  #start{min-height:46px}
+  .playing .playbar{display:none}
+}

@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; font-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'">
+  <meta name="referrer" content="same-origin">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#091927">
   <title>Village Defender · The Field Guide</title>
-  <meta name="description" content="Meet the defenders of Millbrook. Explore 28 tower families, 35 maps, seven heroes and the dragons of Endless in the illustrated Village Defender field guide for iPhone and iPad.">
+  <meta name="description" content="Play a full 50-wave game of Village Defender in your browser. Explore 28 towers, 35 maps, seven heroes and the dragons of Endless in the field guide.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Village Defender · The Field Guide">
   <meta property="og:description" content="Explore every tower path, plan your first defense, and meet the dragons beyond the village gate.">
@@ -18,10 +20,10 @@
   <link rel="preload" as="font" href="fonts/cinzel.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="pics/cover.webp?v=3">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script defer src="collection.js"></script>
-  <script defer src="guide.js?v=4"></script>
-  <script defer src="site.js?v=3"></script>
+  <link rel="stylesheet" href="style.css?v=db5dfd50ef30" integrity="sha384-Xsair4N5ERIcsl7rsxmvrvDetbYVumTY0XlCIoimoqmq1a3p7Ucy9lAgSIDM6pz2">
+  <script defer src="collection.js?v=18452fd58c1c" integrity="sha384-iZFUk00KPkLDOQg4iUFEtK+EhKD3tF5yJLGZQqEZnX37uXIhq5+y698CB+XH2naP"></script>
+  <script defer src="guide.js?v=4f85a0778972" integrity="sha384-lURU1Bt2eIaGNhpuq5eOc27ztxOa+D4Ge0wouBQbErqlsZnFjUB8VXXKpL6b3/vG"></script>
+  <script defer src="site.js?v=1e7784786c56" integrity="sha384-INzhiLujpfZvlOa3M6bC5DRFX1Lv7b47XTwaqZkocv+UlfkxZ2kDxEVg8MaLeHBh"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -74,13 +76,13 @@
     <article class="wrap">
       <img src="pics/cover.webp?v=3" alt="The Gold Dragon bares its fangs over Millbrook">
       <h1>Village Defender</h1>
-      <p>Enable JavaScript to explore the interactive collection. You can also read <a href="books/Village-Defender-Champions.pdf">Champions of Millbrook</a> and <a href="books/Village-Defender-Five-Towers.pdf">Five Towers</a>, browse the original <a href="books/Village-Defender-Field-Guide.pdf">Field Guide</a> and <a href="books/Village-Defender-Heroes.pdf">Hero Studies</a>, or watch <a href="films/the-last-bell.mp4">The Last Bell</a>.</p>
+      <p><a href="play/">Play Millbrook Hollow</a> with JavaScript and WebGL 2 enabled. Enable JavaScript to explore the interactive collection. You can also read <a href="books/Village-Defender-Champions.pdf">Champions of Millbrook</a> and <a href="books/Village-Defender-Five-Towers.pdf">Five Towers</a>, browse the original <a href="books/Village-Defender-Field-Guide.pdf">Field Guide</a> and <a href="books/Village-Defender-Heroes.pdf">Hero Studies</a>, or watch <a href="films/the-last-bell.mp4">The Last Bell</a>.</p>
     </article>
   </noscript>
   <footer>
     <div class="wrap foot">
       <a class="brand" href="#home"><svg aria-hidden="true"><use href="#crest"/></svg>Village Defender</a>
-      <span>Single-player tower defense for iPhone and iPad</span>
+      <a href="play/">Play in Browser</a>
       <a href="#guide">How to play</a>
       <a href="#library">Films &amp; books</a>
       <a href="https://github.com/Ethical-Dyl/Village-Defender">GitHub <svg class="icon" aria-hidden="true"><use href="#launch"/></svg></a>

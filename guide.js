@@ -16,7 +16,8 @@ function chapter(id) {
   const k=Object.hasOwn(chapters,id)?id:"start";
   const sections={
     start:`
-      <p>In the Village Hall, choose <b>Quick play</b> and <b>Normal</b>. The mill bridge gives you one encounter, 100 health and 520 gold to spend. Leave the hero slot empty for this opening.</p>
+      <aside><a href="play/">Play Millbrook Hollow in your browser</a> with all 28 towers unlocked. Choose <a href="#guide/openings">an opening</a> and defend through wave 50. Your run ends if you reload or close the page.</aside>
+      <p>On iPhone or iPad, open the Village Hall and choose <b>Quick play</b> and <b>Normal</b>. The mill bridge gives you one encounter, 100 health and 520 gold to spend. Leave the hero slot empty for this opening.</p>
       ${plate("Guides-Bridge","Quick play on Normal. The blue arrows show the route to the gate.")}
       <ol>
         <li>Choose <a href="#tower/BellTower">Bell Tower</a> and tap the grass beside the bridge. Keep the road inside its circle. Tap <b>Build</b> to spend 240 gold.</li>
@@ -191,7 +192,7 @@ function heroPage() {
   return `<section class="wrap content">
     ${heading("Three starters · Four recruits","Heroes","Choose one hero or leave the slot empty. Deploy on dry ground and earn 100 XP per full wave. The prices below are before Hero Lodge discounts.")}
     <nav class="roster" aria-label="Find a hero">${heroes.map(h=>`<a href="#heroes/${h.id}">${portrait(h.id)}<span>${h.name}</span><small>${h.unlock?"Recruit":"Starter"}</small></a>`).join("")}</nav>
-    <p class="preview-note">Open Practice in build 18 to try all seven heroes for free. ${link("guide/recruit","How to recruit")}</p>
+    <p class="preview-note">Try all seven heroes for free in Practice on iOS. ${link("guide/recruit","How to recruit")}</p>
     <div class="heroes">${heroes.map(h=>`<article class="hero-card" id="entry-${h.id}">
       <div class="hero-bust">${portrait(h.id,h.name)}
         ${h.id==="Stewcules"?`<div class="skins" role="group" aria-label="Stewcules appearance">
@@ -204,7 +205,7 @@ function heroPage() {
       <dl>${h.powers.map(([level,name,text])=>`<dt><span>Lv ${level}</span>${name}</dt><dd>${text}</dd>`).join("")}</dl></div>
     </article>`).join("")}</div>
     <div class="field-notes"><div>${label("Practice")}<p>Try any hero for free at levels 1, 3, 10 and 20. Practice leaves your saves and recruitment progress alone.</p>${link("guide/recruit","Read the recruitment guide")}</div>
-    <div>${label("Art & tactics")}<p>Compare the four recruits with their original concept art and study all five dragons.</p><a class="text-link" href="books/Village-Defender-Champions.pdf">Champions of Millbrook · PDF ${icon("launch")}</a></div></div></section>`;
+    <div>${label("Hero handbook")}<p>Find each hero’s unlock requirements, base cost and abilities in one illustrated guide.</p><a class="text-link" href="books/Village-Defender-Champions.pdf">Champions of Millbrook · PDF ${icon("launch")}</a></div></div></section>`;
 }
 function library() {
   const videos = [
@@ -216,7 +217,7 @@ function library() {
     ["bank","0:11","Watch the vault open and compare payouts in battle."]
   ];
   const books=[
-    ["Champions","Champions of Millbrook","8 pages · 13 MB","Hero guide","Seven heroes, four recruitment paths, twelve original concept studies and the five dragons.","Vorrak"],
+    ["Champions","Champions of Millbrook","8 pages · 5.3 MB","Hero guide","A profile for every hero, with unlock requirements, deployment costs and abilities at levels 1, 3, 10 and 20.","Vorrak"],
     ["Five-Towers","Five new towers","17 pages · 46 MB","Current guide","Five designs, two opening strategies, all twelve new paths and the original art studies.","CrownTreasuryMega"],
     ["Field-Guide","The original field guide","35 pages · 13 MB","Design archive","Early proposals for the campaign, maps and Mega towers. Some of these plans changed during development.","BellTower"],
     ["Heroes","Null & Iris","10 pages · 8 MB","Design archive","An early playtest and hero concepts. In the current roster Null is a hero and Iris belongs to Arcane.","Null"]

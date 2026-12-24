@@ -2,9 +2,11 @@
 
 # Village Defender
 
-[**Open the illustrated field guide →**](https://ethical-dyl.github.io/Village-Defender/) · [Join the Beta on TestFlight](https://testflight.apple.com/join/bsVrftpp) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
+[**Play in your browser →**](https://ethical-dyl.github.io/Village-Defender/play/) · [Open the field guide](https://ethical-dyl.github.io/Village-Defender/) · [Join the Beta on TestFlight](https://testflight.apple.com/join/bsVrftpp) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
 
 A single-player tower defense game for iPhone and iPad. Start with a bell and a sun lens beside the river. Follow the road across 35 battlefields, forge three towers into one, and protect the village against the five dragons of Endless.
+
+**Play Millbrook Hollow** in your browser with all 28 towers, 520 gold and 50 waves on Normal. Recruit Holy Priest, Null or Stewcules, or take on the Thorn Queen with towers alone. Your run ends when you close or reload the page. It stays separate from your iOS saves.
 
 | Plan your defense | What you’ll find |
 | --- | --- |
@@ -37,6 +39,6 @@ In [TestFlight build 18](https://testflight.apple.com/join/bsVrftpp), choose **P
 
 ---
 
-This repository contains the public player guide published through GitHub Pages. The pages use local images, video and fonts. Open [index.html](index.html) in a browser from a local copy to browse the guide offline.
+The browser game downloads about 69 MB after you press **Play now**. Use the [official Play page](https://ethical-dyl.github.io/Village-Defender/play/) in a current browser with WebGL 2 enabled. You can also download the [illustrated books](books/) to read offline.
 
 Typefaces are [Cinzel](fonts/cinzel-OFL.txt) and [DM Sans](fonts/dmsans-OFL.txt), distributed under the SIL Open Font License.
