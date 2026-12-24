@@ -4,8 +4,14 @@
 [hidden]{display:none!important}
 body{margin:0;overflow:hidden;background:#081521;color:#fff3d7;text-align:center;font:500 1rem/1.5 "DM Sans",system-ui,sans-serif}
 canvas{display:block;width:100vw;height:100dvh;touch-action:none;outline:none}
-#loading:not([hidden]){display:grid;position:fixed;inset:0;place-items:center;background:linear-gradient(#051321c9,#061421f5),url("../pics/millbrook.webp") center/cover;overflow:auto;padding:1rem}
+#loading,#turn{display:grid;position:fixed;inset:0;place-items:center;background:linear-gradient(#051321c9,#061421f5),url("../pics/millbrook.webp") center/cover;overflow:auto;padding:1rem}
 #loading>div{width:min(30rem,100%)}
+#turn{background:linear-gradient(#06142133,#061421ed 52%,#061421 92%),url("../pics/millbrook.webp") 77% center/cover}
+#turn>div{width:min(22rem,100%);padding-top:min(18vh,8rem);text-shadow:0 2px 8px #07101b}
+#turn svg{color:#ffda8f;filter:drop-shadow(0 3px 10px #061421)}
+#turn h1{margin:.6rem 0;font-size:clamp(1.5rem,7vw,2.1rem)}
+#turn p{font-size:1.1rem;margin:0 0 1rem}
+#turn small{display:block;max-width:15rem;margin:auto;color:#c9dce7;font-size:.95rem}
 img{filter:drop-shadow(0 5px 10px #0009)}
 h1{font:800 clamp(1.5rem,4vw,2.3rem) Cinzel,Georgia,serif;margin:.4rem 0 1.5rem;letter-spacing:.015em}
 progress{display:block;appearance:none;width:90%;height:.58rem;margin:auto;overflow:hidden;border-radius:1rem;border:1px solid #b6935e;background:#0e2030}

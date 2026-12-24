@@ -18,6 +18,10 @@ body{background:radial-gradient(ellipse at 50% 0,#173648 0%,#081521 72%);min-hei
 .invitation p{font:1.3rem/1.5 var(--serif);max-width:23rem;color:#fffbf1;margin:1.2rem 0 1.8rem}
 #start{min-width:11.5rem;min-height:56px;font-size:1.08rem}
 .invitation small{display:inline-block;color:#fff3d7;margin-left:1.1rem;font-size:.92rem}
+.invitation small span{display:none}
+@media(pointer:coarse) and (orientation:portrait){
+  .invitation small span{display:inline}
+}
 .orders{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1rem,2.7vw,3rem);padding:2.15rem 1% 1.9rem;border-bottom:1px solid #d3ab6533}
 .orders>div{gap:1rem}
 .orders img{width:clamp(60px,6vw,94px);height:auto;flex:none;filter:drop-shadow(0 6px 8px #0004)}
@@ -31,6 +35,13 @@ body{background:radial-gradient(ellipse at 50% 0,#173648 0%,#081521 72%);min-hei
 .playing .beta{display:none}
 .playing #game{flex:1;width:100%;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);min-height:0;background:var(--ink)}
 iframe{width:100%;height:100%;display:block;border:0;touch-action:none}
+/* iPad Safari keeps the status bar and its close button over full-screen content. */
+@supports(-webkit-touch-callout:none){
+  @media(orientation:landscape) and (min-height:561px) and (any-pointer:coarse){
+    .playing #game:fullscreen{--bar:max(80px,calc(56px + env(safe-area-inset-top)));padding-top:var(--bar)}
+    #game:fullscreen::before{content:"Millbrook Hollow";position:absolute;inset:calc(var(--bar) - 56px) 0 auto;text-align:center;color:#f8d595;font:800 1.24rem/56px var(--display);letter-spacing:.025em;box-shadow:inset 0 -1px var(--line)}
+  }
+}
 @media(max-width:960px){
   .orders{gap:.8rem}
   .orders>div{flex-direction:column;align-items:start}

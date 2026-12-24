@@ -7,9 +7,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>Millbrook Hollow · Game</title>
-  <link rel="stylesheet" href="player.css?v=e3a86ffeff55" integrity="sha384-EnQ+0GKl+oOaq4KjXdaBq3UWq0nqBYLpHXuZ+X892rIfnbFbs8JQeLoGPP6mhb/q" crossorigin="anonymous">
-  <script defer src="build/engine.js?v=184ccfc3b645" integrity="sha384-mNI2yahP9Ig41EHixJt3LHdNC/CV2EfY9Id0lvTuHYuFeBs/PMjzfTVwi5eGWHoc" crossorigin="anonymous"></script>
-  <script defer src="player.js?v=a14daca05fd9" integrity="sha384-esEaggt+KfvqajGB4xg7plArZLo8HOq4Dx4PuhTnOFSbFvra3wQLVntwbtRm+zCy" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="player.css?v=504309471071" integrity="sha384-hRtalYk5Yr9caV3wHLTsCdIS2eyFQaiLZKPlePH5zhPqU2V5J9UuZ/DxRF1JQzmx" crossorigin="anonymous">
+  <script defer src="build/engine.js?v=e4c0d0ffb748" integrity="sha384-Zncex+VdobaYsPliZ7vikl0fThNpwE7IxEIf1SIj7xNWlsNSc/5XSpZ9LbHFJw89" crossorigin="anonymous"></script>
+  <script defer src="player.js?v=09a02921946e" integrity="sha384-VtyV8+j3FSRMdfjAzeZ8OGRZdqtsHPkQ64PfzE25KwTtyXrr5eRrxw/mX89daKNx" crossorigin="anonymous"></script>
 </head>
 <body>
   <canvas id="battle" tabindex="0" aria-label="Millbrook Hollow battlefield. Select a tower, choose a site and confirm the build."></canvas>
@@ -20,6 +20,18 @@
       <progress max="100" value="0" aria-label="Game loading progress"></progress>
       <p id="status">Preparing the battlefield… If it stays here, reload the Play page.</p>
       <button hidden type="button">Try again</button>
+    </div>
+  </div>
+  <div id="turn" role="status" hidden>
+    <div>
+      <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="13" y="30" width="70" height="40" rx="7"/>
+        <path d="M74 45v10M28 19a33 33 0 0 1 43 2m0-11v11H60M68 81a33 33 0 0 1-43-2m0 11V79h11"/>
+        <path d="m44 37 3 10 10 3-10 3-3 10-3-10-10-3 10-3z" stroke="none" fill="currentColor"/>
+      </svg>
+      <h1>Turn to landscape</h1>
+      <p>Rotate your device sideways to play Millbrook Hollow.</p>
+      <small>If the screen stays upright, turn off rotation lock.</small>
     </div>
   </div>
 </body>

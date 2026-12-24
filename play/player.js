@@ -5,31 +5,56 @@
   const status = document.querySelector("#status");
   const progress = document.querySelector("progress");
   const retry = document.querySelector("button");
+  const turn = document.querySelector("#turn");
+  const touch = location.hash === "#landscape" || navigator.maxTouchPoints > 0;
+  const portrait = matchMedia("(orientation: portrait)");
   let failed = false;
 
   function stop(message, canRetry = false) {
     if (failed) return;
     failed = true;
+    turn.hidden = true;
     loading.hidden = false;
     progress.hidden = true;
     status.textContent = message;
     retry.hidden = !canRetry;
   }
 
-  // Below 50 FPS over 60 visible frames, lower the render resolution once.
-  // Ignore suspended tabs and long gaps during startup or rotation.
+  function pixelRatio(quality = 1) {
+    // Bound the framebuffer on tablets and large displays, including after resizing.
+    const edge = Math.max(innerWidth, innerHeight, 1);
+    const limit = Math.min((touch ? 2560 : 3840) / edge,
+      Math.sqrt((touch ? 3200000 : 7200000) / (innerWidth * innerHeight)));
+    const peak = Math.min(window.devicePixelRatio || 1, limit);
+    const floor = (touch ? 1280 : 1600) / edge;
+    return Math.min(peak, Math.max(floor, peak * quality));
+  }
+
   function monitorFrames(player) {
-    let first, last, count = 0;
+    const scales = [1, 0.8, 0.6];
+    let first, last, count = 0, level = 0, streak = 0;
+    function resize() {
+      player.Module.devicePixelRatio = pixelRatio(scales[level]);
+      last = undefined;
+    }
     function measure(now) {
       if (failed) return;
-      if (!last || document.hidden || now - last > 250) {
+      if (!last || document.hidden || !turn.hidden || now - last > 250) {
         first = now;
-        count = 0;
-      } else if (++count === 60) {
-        const limit = 1280 / Math.max(innerWidth, innerHeight);
-        if (now - first > 1200 && player.Module.devicePixelRatio > limit) {
-          player.Module.devicePixelRatio = limit;
-          return;
+        count = streak = 0;
+      } else {
+        count++;
+      }
+      if (now - first >= 2000) {
+        const fps = 1000 * count / (now - first);
+        // Two slow windows lower detail. Five smooth ones earn it back.
+        if (fps < 48 && level < scales.length - 1) streak = Math.min(0, streak) - 1;
+        else if (fps >= 57 && level > 0) streak = Math.max(0, streak) + 1;
+        else streak = 0;
+        if ((streak <= -2 || streak >= 5) && !canvas.matches(":active")) {
+          level += streak < 0 ? 1 : -1;
+          player.Module.devicePixelRatio = pixelRatio(scales[level]);
+          streak = 0;
         }
         first = now;
         count = 0;
@@ -37,6 +62,8 @@
       last = now;
       requestAnimationFrame(measure);
     }
+    window.addEventListener("resize", resize);
+    resize();
     requestAnimationFrame(measure);
   }
 
@@ -60,6 +87,13 @@
     if (typeof millbrookFiles === "undefined" || typeof createUnityInstance !== "function") {
       stop("The browser could not verify the player. Reload the Play page to try again.");
       return;
+    }
+    if (touch && portrait.matches) {
+      loading.hidden = true;
+      turn.hidden = false;
+      await new Promise(resolve => portrait.addEventListener("change", resolve, {once:true}));
+      turn.hidden = true;
+      loading.hidden = false;
     }
     const controller = new AbortController();
     const urls = [];
@@ -110,15 +144,43 @@
       const player = await createUnityInstance(canvas, {
         ...Object.fromEntries(files),
         companyName: "Millbrook", productName: "Village Defender", productVersion: "1.0",
-        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2, 2048 / Math.max(innerWidth, innerHeight)),
+        devicePixelRatio: pixelRatio(),
         unityFileSystemInit() {},
         showBanner(message, type) {
           if (type === "error") stop("The battlefield could not start. Reload the Play page to try again.");
         }
       }, value => { progress.value = 80 + 20 * value; });
       if (!failed) {
+        // Millbrook has one shadow map. WebShadows filters its depth explicitly because
+        // the browser's comparison sampler can return black even in direct sunlight.
+        const gl = canvas.getContext("webgl2");
+        const set = gl.texParameteri.bind(gl);
+        gl.texParameteri = (target, key, value) => {
+          if (key === gl.TEXTURE_COMPARE_MODE && value === gl.COMPARE_REF_TO_TEXTURE) {
+            set(target, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+            set(target, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+            value = gl.NONE;
+          }
+          set(target, key, value);
+        };
         loading.hidden = true;
-        canvas.addEventListener("pointerdown", () => monitorFrames(player), {once:true});
+        if (touch) {
+          turn.querySelector("p").textContent = "Your run is paused. Turn your device sideways to continue.";
+          function orient() {
+            if (failed) return;
+            turn.hidden = !portrait.matches;
+            canvas.inert = portrait.matches;
+            if (portrait.matches) {
+              player.SendMessage("Millbrook Player", "Suspend");
+              player.Module.pauseMainLoop();
+            } else {
+              player.Module.resumeMainLoop();
+            }
+          }
+          portrait.addEventListener("change", orient);
+          if (portrait.matches) orient();
+        }
+        monitorFrames(player);
       }
     } catch {
       controller.abort();

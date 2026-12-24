@@ -39,6 +39,6 @@ In [TestFlight build 18](https://testflight.apple.com/join/bsVrftpp), choose **P
 
 ---
 
-The browser game downloads about 69 MB after you press **Play now**. Use the [official Play page](https://ethical-dyl.github.io/Village-Defender/play/) in a current browser with WebGL 2 enabled. You can also download the [illustrated books](books/) to read offline.
+The browser game downloads about 73 MB after you press **Play now**. On phones and tablets, play in landscape. Turning upright pauses the battle. Use the [official Play page](https://ethical-dyl.github.io/Village-Defender/play/) in a current browser with WebGL 2 enabled. You can also download the [illustrated books](books/) to read offline.
 
 Typefaces are [Cinzel](fonts/cinzel-OFL.txt) and [DM Sans](fonts/dmsans-OFL.txt), distributed under the SIL Open Font License.
