@@ -24,6 +24,7 @@
   fullscreen.addEventListener("click", async () => {
     try {
       await game.requestFullscreen();
+      game.querySelector("iframe").focus({preventScroll:true});
     } catch {
       fullscreen.hidden = true;
     }
