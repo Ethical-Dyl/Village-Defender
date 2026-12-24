@@ -16,6 +16,30 @@
     retry.hidden = !canRetry;
   }
 
+  // Below 50 FPS over 60 visible frames, lower the render resolution once.
+  // Ignore suspended tabs and long gaps during startup or rotation.
+  function monitorFrames(player) {
+    let first, last, count = 0;
+    function measure(now) {
+      if (failed) return;
+      if (!last || document.hidden || now - last > 250) {
+        first = now;
+        count = 0;
+      } else if (++count === 60) {
+        const limit = 1280 / Math.max(innerWidth, innerHeight);
+        if (now - first > 1200 && player.Module.devicePixelRatio > limit) {
+          player.Module.devicePixelRatio = limit;
+          return;
+        }
+        first = now;
+        count = 0;
+      }
+      last = now;
+      requestAnimationFrame(measure);
+    }
+    requestAnimationFrame(measure);
+  }
+
   async function start() {
     const refresh = !retry.hidden;
     retry.hidden = true;
@@ -83,7 +107,7 @@
     try {
       files = await Promise.all(Object.entries(millbrookFiles).map(download));
       status.textContent = "Opening the gates…";
-      await createUnityInstance(canvas, {
+      const player = await createUnityInstance(canvas, {
         ...Object.fromEntries(files),
         companyName: "Millbrook", productName: "Village Defender", productVersion: "1.0",
         devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2, 2048 / Math.max(innerWidth, innerHeight)),
@@ -92,7 +116,10 @@
           if (type === "error") stop("The battlefield could not start. Reload the Play page to try again.");
         }
       }, value => { progress.value = 80 + 20 * value; });
-      if (!failed) loading.hidden = true;
+      if (!failed) {
+        loading.hidden = true;
+        canvas.addEventListener("pointerdown", () => monitorFrames(player), {once:true});
+      }
     } catch {
       controller.abort();
       if (files) stop("The battlefield could not start. Reload the Play page to try again.");
