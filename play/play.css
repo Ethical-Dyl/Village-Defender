@@ -56,6 +56,15 @@ iframe{width:100%;height:100%;display:block;border:0;touch-action:none}
   .orders img{width:72px}
   .session{font-size:.84rem}
 }
+@media(max-width:370px){
+  .playbar .brand span{width:min-content;line-height:1.08}
+}
+@media(max-width:690px) and (max-height:625px) and (orientation:portrait){
+  .invitation{margin:32svh auto 1.5rem}
+  .invitation h1{font-size:2rem;margin:.65rem 0}
+  .invitation p{font-size:1rem;margin:.65rem auto .95rem}
+  #start{min-height:48px}
+}
 @media(max-height:560px) and (orientation:landscape){
   .playbar{height:54px}
   #brief{min-height:0}
@@ -68,4 +77,10 @@ iframe{width:100%;height:100%;display:block;border:0;touch-action:none}
   .invitation p{font-size:1.04rem;margin:.75rem 0 1rem;max-width:20rem}
   #start{min-height:46px}
   .playing .playbar{display:none}
+}
+@media(max-height:350px) and (orientation:landscape){
+  .invitation{margin:1rem 5%;width:65%}
+  .invitation h1{font-size:clamp(1.55rem,4.6vw,2.2rem)}
+  .invitation h1 br{display:none}
+  .invitation p{font-size:1rem;line-height:1.35;max-width:23rem;margin:.6rem 0 .9rem}
 }
