@@ -257,7 +257,7 @@ function towerPage(t,choice) {
     ${back("towers","All towers")}
     <div class="tower-detail">
       <div class="model">
-        <button class="expand" data-photo="stages/${model}.webp" aria-label="Enlarge ${f.title}"><img src="stages/${model}.webp" alt="${f.title} · ${f.step}, in game">${icon("zoom")}</button>
+        <button class="expand" data-photo="stages/${model}.webp" aria-label="Enlarge ${f.title}"><img src="stages/${model}.webp" width="512" height="512" alt="${f.title} · ${f.step}, in game">${icon("zoom")}</button>
         ${turn?`<button class="flip" data-rotate="${model}">${icon("turn")}<span>Back view</span></button>`:""}
       </div>
       <div class="reading">
@@ -290,13 +290,14 @@ function mapPage(m,choice) {
   const views={"":"Overview","Close":"Close-up","Portrait":"Portrait"};
   const view=Object.hasOwn(views,choice)?choice:"";
   const asset="atlas/"+m.id+(view?"-"+view:"")+".webp";
+  const [width,height]=view==="Portrait"?[684,1216]:view==="Close"?[1152,648]:[1440,810];
   return `<article class="wrap content detail map-detail">
     ${back("maps","Map atlas")}
     <div class="section-title">
       <div>${label(m.tier+" · "+m.roads)}<h1>${m.name}</h1></div>
       <div class="chips">${Object.entries(views).map(([v,name])=>`<a href="#map/${m.id}${v?"/"+v:""}" ${view===v?'aria-current="true"':""}>${name}</a>`).join("")}</div>
     </div>
-    <button class="expand panorama" data-photo="${asset}" aria-label="Enlarge ${m.name}"><img src="${asset}" alt="${m.name} · ${views[view]}">${icon("zoom")}</button>
+    <button class="expand panorama" data-photo="${asset}" aria-label="Enlarge ${m.name}"><img src="${asset}" width="${width}" height="${height}" alt="${m.name} · ${views[view]}">${icon("zoom")}</button>
     <div class="field-notes">
       <div>${label("Placement tip")}<p>${m.tip}</p>
         ${m.id==="Orchard"?`<a class="button primary" href="play/">${icon("play")}Play Millbrook Hollow</a>`:""}</div>
@@ -504,7 +505,7 @@ function render() {
 navToggle.onclick=()=>toggleMenu(navToggle.getAttribute("aria-expanded")!=="true");
 document.querySelector("#searchOpen").onclick=search;
 document.querySelector("#closeDialog").onclick=()=>overlay.close();
-overlay.addEventListener("close",()=>{body.replaceChildren()});
+overlay.addEventListener("close",()=>{if(!overlay.open)body.replaceChildren()});
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape")toggleMenu(false);
   if(e.key==="/"&&!overlay.open&&!e.target.matches("input")&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
@@ -537,9 +538,10 @@ document.addEventListener("click",e=>{
     movie.play().catch(()=>{});
   }
   if(d.photo) {
-    const alt=el.querySelector("img").alt;
+    const image=el.querySelector("img"),alt=image.alt;
+    const width=image.getAttribute("width"),height=image.getAttribute("height");
     const title=d.title || el.closest("figure")?.closest("article")?.querySelector("h2")?.textContent || alt;
-    modal(title,`<img src="${d.photo}" alt="${alt}"><a href="${d.photo}" target="_blank" rel="noopener">Open full size ${icon("launch")}</a>`,"viewer");
+    modal(title,`<img src="${d.photo}" width="${width}" height="${height}" alt="${alt}"><a href="${d.photo}" target="_blank" rel="noopener">Open full size ${icon("launch")}</a>`,"viewer");
   }
   if(d.rotate){
     const btn=el.parentElement.querySelector(".expand"), img=btn.querySelector("img");
