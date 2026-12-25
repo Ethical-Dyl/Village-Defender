@@ -76,6 +76,12 @@ function home() {
     </div>
   </section>
   ${crestLine()}
+  <a class="wrap bell-invite" href="#rescue">
+    ${portrait("BellTowerCrown")}
+    <div>${label("Five playable trials")}<h2>The Rescue Bell</h2>
+      <p>Take over a losing wave. Change one tower’s target to save the gate.</p></div>
+    <span class="button primary">Play the trials ${icon("arrow")}</span>
+  </a>
   <a class="wrap meet" href="#bestiary/CinderHare">
     ${portrait("CinderHare")}
     <div>${label("3D Bestiary")}<h2>Meet the creatures of Millbrook</h2>
@@ -370,6 +376,8 @@ function search() {
     ]),
     ...maps.map(m=>[m.name,"Map · "+m.tier,"map/"+m.id,null,m.roads]),
     ...creatures.map(c=>[c.name,c.type,"bestiary/"+c.id,c.id,c.wave?"Wave "+c.wave:""]),
+    ["The Rescue Bell","Five trials","rescue","BellTowerCrown","rescue tactics puzzle challenges"],
+    ...bellCases.map(c=>[c.title,"Rescue Bell","rescue/"+c.id,"BellTowerCrown",c.brief]),
     ["Films and books","Library","library",null,"trailer PDFs designs five towers"]
   ];
   modal("Search the field guide",`<label class="input">${icon("find")}<input id="search" type="search" placeholder="Tower, map, enemy or topic…" aria-label="Search the guide" autocomplete="off"></label><div id="matches"></div>`,"search");
@@ -421,9 +429,11 @@ function render() {
     case "heroes":html=heroPage();headingId=id;break;
     case "bestiary":html=bestiary();if(!creature)headingId=id;break;
     case "library":html=library();break;
+    case "rescue":html='<section class="bell wrap"></section>';title="Rescue Bell";break;
   }
   document.title=html?title+" · Village Defender":"Village Defender · The Field Guide";
   main.innerHTML=html||home();
+  if(page==="rescue")rescueBell(main.firstElementChild,id,view);
   if(page==="bestiary"){
     viewer=turntable(document.querySelector(".turntable"));
     study(creature||byId(creatures,"CinderHare"));

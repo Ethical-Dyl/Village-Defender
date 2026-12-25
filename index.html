@@ -7,7 +7,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#091927">
   <title>Village Defender · The Field Guide</title>
-  <meta name="description" content="Play 50 waves of Village Defender in your browser. Explore 28 towers, 35 maps, seven heroes and an animated 3D Bestiary of the creatures of Millbrook.">
+  <meta name="description" content="Play five Rescue Bell trials or defend Millbrook for 50 waves. Explore 28 towers, 35 maps, seven heroes and the animated 3D Bestiary.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Village Defender · The Field Guide">
   <meta property="og:description" content="Explore every tower path, plan your first defense, and meet the dragons beyond the village gate.">
@@ -21,10 +21,13 @@
   <link rel="preload" as="font" href="fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="pics/cover.webp?v=3">
   <link rel="stylesheet" href="style.css?v=986d98db3941" integrity="sha384-YzFBarcEMuntqIzAnkZ2b2uamqIwYBB/1Q5Udv2TTknUHG2mwL9eQQCvViNB3F7O">
+  <link rel="stylesheet" href="rescue/bell.css?v=5ff7c2e46ed5" integrity="sha384-FMb57B5Ju/495IgNmXQQrAl2BZT6H6QMmhW/tnrgb8N1sJimTaHrFngJQ8C+i3Ij">
   <script defer src="collection.js?v=445f2a86c28f" integrity="sha384-S5hQJoVwwF21bEEbbrh30s9hpgw6wlrJk2s/WppDYz4G0oEpIcKL8/OywsCwD7Cu"></script>
   <script defer src="guide.js?v=4f85a0778972" integrity="sha384-lURU1Bt2eIaGNhpuq5eOc27ztxOa+D4Ge0wouBQbErqlsZnFjUB8VXXKpL6b3/vG"></script>
   <script defer src="turntable.js?v=ffbb99c2a352" integrity="sha384-m/xglkTrUm2pVddJZFG6GRvMoeZD8Td7YEF/hzhLuXcWc6FzPc3Es5wayrQmUCEL"></script>
-  <script defer src="site.js?v=2db32c8802ea" integrity="sha384-GqwUtfD1Wv6BPzX2w6PfZSlCqF39AhyDEjmLj8uMRtofilmVUmRjll4pi31E7TBd"></script>
+  <script defer src="rescue/positions.js?v=9659da887891" integrity="sha384-AsKGJqHk01nsSQk4EkIJQLfjIHiavJoumda7I3bGEgIV+j3r5mAxeFX+Jwtw0fw5"></script>
+  <script defer src="rescue/bell.js?v=a572abc9c41b" integrity="sha384-Gk+Tf81OQzrjnRyd5DjUNDlVDRzYb4VWkCV0e/fdFnsh7OK2KwK/6tDGzpsGhq0s"></script>
+  <script defer src="site.js?v=cacf4d9975b3" integrity="sha384-p8dT3gvdJ0YhkrtD0tl6/I0G/WHqSpHMciWgYKmO92fRe40sjVfdgnWW26f1yex5"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -57,6 +60,7 @@
     <div class="wrap bar">
       <a class="brand" href="#home"><svg aria-hidden="true"><use href="#crest"/></svg><span>Village Defender</span></a>
       <nav aria-label="Primary" id="navigation">
+        <a href="#rescue">Rescue Bell</a>
         <a href="#guide">Field Guide</a>
         <a href="#towers">Towers</a>
         <a href="#maps">Maps</a>

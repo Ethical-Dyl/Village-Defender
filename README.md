@@ -10,12 +10,25 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 
 | Plan your defense | What you’ll find |
 | --- | --- |
+| [Rescue Bell](https://ethical-dyl.github.io/Village-Defender/#rescue) | Five playable one-move defenses. Change a single tower’s target, compare the two outcomes, and share your solution. |
 | [Field guide](https://ethical-dyl.github.io/Village-Defender/#guide) | The first battle, [two opening strategies](https://ethical-dyl.github.io/Village-Defender/#guide/openings), gold, mastery and local saves |
 | [Towers](https://ethical-dyl.github.io/Village-Defender/#towers) | 28 families, 84 upgrade paths, 28 merges and five Megas with in-game models and prices |
 | [Map atlas](https://ethical-dyl.github.io/Village-Defender/#maps) | Road layouts, placement tips and three views of each battlefield |
 | [Heroes](https://ethical-dyl.github.io/Village-Defender/#heroes) | Seven heroes, their powers and [how to recruit them](https://ethical-dyl.github.io/Village-Defender/#guide/recruit) |
 | [3D Bestiary](https://ethical-dyl.github.io/Village-Defender/#bestiary) | Rotate and pause 19 animated models, step through [the Cinder Hare’s leap](https://ethical-dyl.github.io/Village-Defender/#bestiary/CinderHare), replay boss entrances and study [the five dragons](https://ethical-dyl.github.io/Village-Defender/#bestiary/Dragon) |
 | [Library](https://ethical-dyl.github.io/Village-Defender/#library) | Short films, studio renders and illustrated books |
+
+## Rescue Bell
+
+Each position starts one order away from defeat. Choose one tower and one new priority. There’s a single winning move in each trial. Try for five first-try saves, or use a hint and keep practicing. This browser remembers clears and first attempts when local storage is available.
+
+1. [The Last Crossing](https://ethical-dyl.github.io/Village-Defender/#rescue/crossing) · Millbrook Hollow, wave 30
+2. [Whiteout](https://ethical-dyl.github.io/Village-Defender/#rescue/whiteout) · Frostglass Fjord, wave 19
+3. [Under the Shell](https://ethical-dyl.github.io/Village-Defender/#rescue/undertow) · Crownreach, wave 19
+4. [A Hare’s Breadth](https://ethical-dyl.github.io/Village-Defender/#rescue/hare) · Jade Steps, wave 21
+5. [Night Watch](https://ethical-dyl.github.io/Village-Defender/#rescue/nightwatch) · Starfall Keep, wave 28
+
+The game engine plays out every legal choice in advance. Switch between both defenses at the same instant, or watch the original and successful runs. Personal challenge links carry the board and results in the URL fragment. Share them only with people you want to see that position. A returned answer link lets the sender replay that order in the game.
 
 ## Champions of Millbrook
 
