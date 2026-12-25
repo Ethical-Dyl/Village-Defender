@@ -1917,7 +1917,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 2,
     "loss": 1,
-    "tip": "Thorn Beetles travel in packs. Let them bunch up before a Bell Tower sends its ring across the road."
+    "tip": "Thorn Beetles travel in packs. Let them bunch up before a Bell Tower sends its ring across the road.",
+    "trait": "Pack runner",
+    "hp": 11,
+    "counters": [
+      "BellTower",
+      "Frostwell"
+    ]
   },
   {
     "id": "CinderHare",
@@ -1925,7 +1931,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 4,
     "loss": 2,
-    "tip": "The hare sprints between short rests. Put a Frostwell on a bend to give the rest of your towers time to fire."
+    "tip": "The hare sprints between short rests. Put a Frostwell on a bend to give the rest of your towers time to fire.",
+    "trait": "Sprinter",
+    "hp": 19,
+    "counters": [
+      "Frostwell",
+      "Beacon"
+    ]
   },
   {
     "id": "SlateTortoise",
@@ -1933,7 +1945,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 25,
     "loss": 8,
-    "tip": "One layer of armor protects a heavy shell. Break it early and let a Beacon keep its beam on the tortoise."
+    "tip": "One layer of armor protects a heavy shell. Break it early and let a Beacon keep its beam on the tortoise.",
+    "trait": "Armored",
+    "hp": 154,
+    "counters": [
+      "Farwatch/A5",
+      "Beacon"
+    ]
   },
   {
     "id": "GaleMoth",
@@ -1941,7 +1959,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 6,
     "loss": 3,
-    "tip": "Gale Moths fly between brief landings. Skywatch can pursue one beyond its usual reach."
+    "tip": "Gale Moths fly between brief landings. Skywatch can pursue one beyond its usual reach.",
+    "trait": "Flying",
+    "hp": 28,
+    "counters": [
+      "Skywatch",
+      "Beacon/A5"
+    ]
   },
   {
     "id": "VeilFox",
@@ -1949,7 +1973,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 10,
     "loss": 3,
-    "tip": "The fox slips out of sight between stops. Place a Moon Lantern before your busiest bend to light the way."
+    "tip": "The fox slips out of sight between stops. Place a Moon Lantern before your busiest bend to light the way.",
+    "trait": "Hidden",
+    "hp": 44,
+    "counters": [
+      "MoonLantern",
+      "SpiritTotem"
+    ]
   },
   {
     "id": "WardSnail",
@@ -1957,7 +1987,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 12,
     "loss": 4,
-    "tip": "The snail gives nearby allies a protective ward. Break it with a Bell Tower or let Null reverse the spell."
+    "tip": "The snail gives nearby allies a protective ward. Break it with a Bell Tower or let Null reverse the spell.",
+    "trait": "Ward bearer",
+    "hp": 55,
+    "counters": [
+      "BellTower",
+      "BellTower/B5"
+    ]
   },
   {
     "id": "BloomKeeper",
@@ -1965,7 +2001,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 18,
     "loss": 5,
-    "tip": "The keeper restores part of its neighbors’ health. Focus your shots on the healer or send Null to intercept the next spell."
+    "tip": "The keeper restores part of its neighbors’ health. Focus your shots on the healer or send Null to intercept the next spell.",
+    "trait": "Healer",
+    "hp": 75,
+    "counters": [
+      "BellTower/A5",
+      "Farwatch"
+    ]
   },
   {
     "id": "BurrPod",
@@ -1973,7 +2015,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 8,
     "loss": 2,
-    "tip": "The pod splits into two Thorn Beetles when defeated. Save some area damage for the little ones."
+    "tip": "The pod splits into two Thorn Beetles when defeated. Save some area damage for the little ones.",
+    "trait": "Splits on defeat",
+    "hp": 25,
+    "counters": [
+      "BellTower",
+      "EmberKiln"
+    ]
   },
   {
     "id": "DrumToad",
@@ -1981,7 +2029,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 15,
     "loss": 4,
-    "tip": "Its beat speeds up nearby enemies. A Lilywell ripple clears the haste, and Null can turn it into a slow."
+    "tip": "Its beat speeds up nearby enemies. A Lilywell ripple clears the haste, and Null can turn it into a slow.",
+    "trait": "Hastens allies",
+    "hp": 59,
+    "counters": [
+      "Lilywell",
+      "BellTower/A5"
+    ]
   },
   {
     "id": "TrailRam",
@@ -1989,7 +2043,13 @@ const creatures = [
     "type": "Enemy",
     "gold": 20,
     "loss": 6,
-    "tip": "A ram costs six village health if it breaks through. Leave a hard hitter on the final stretch."
+    "tip": "A ram costs six village health if it breaks through. Leave a hard hitter on the final stretch.",
+    "trait": "Heavy charge",
+    "hp": 94,
+    "counters": [
+      "Beacon",
+      "Frostwell"
+    ]
   },
   {
     "id": "ThornQueen",
@@ -1997,7 +2057,13 @@ const creatures = [
     "type": "Boss",
     "gold": 500,
     "loss": 100,
-    "tip": "The queen sheds her armor, sprints and stops to rest. Put sustained damage near her stops and keep a second tower watching the pack."
+    "tip": "The queen sheds her armor, sprints and stops to rest. Put sustained damage near her stops and keep a second tower watching the pack.",
+    "trait": "Stone shell",
+    "hp": 1300,
+    "counters": [
+      "Farwatch/A5",
+      "Beacon"
+    ]
   },
   {
     "id": "TideRegent",
@@ -2005,7 +2071,13 @@ const creatures = [
     "type": "Boss",
     "gold": 500,
     "loss": 100,
-    "tip": "The Regent sends another group every eight seconds. Its call can reach every approach in the second phase. Cover the side roads before focusing on the boss."
+    "tip": "The Regent sends another group every eight seconds. Its call can reach every approach in the second phase. Cover the side roads before focusing on the boss.",
+    "trait": "Summons escorts",
+    "hp": 3980,
+    "counters": [
+      "BellTower",
+      "Farwatch/A5"
+    ]
   },
   {
     "id": "Ashwing",
@@ -2013,7 +2085,24 @@ const creatures = [
     "type": "Boss",
     "gold": 500,
     "loss": 100,
-    "tip": "Ashwing lands between flights and rises again after the first defeat. Keep air defense in reach and save a power for the faster return."
+    "tip": "Ashwing lands between flights. At the first defeat a Cinder Egg takes its place. Break the egg within 6.5 seconds to prevent a faster second flight.",
+    "trait": "Flight and rebirth",
+    "hp": 1120,
+    "counters": [
+      "Skywatch",
+      "Beacon/A5"
+    ]
+  },
+  {
+    "id": "CinderEgg",
+    "name": "Cinder Egg",
+    "type": "Ashwing’s second phase",
+    "trait": "Rebirth",
+    "counters": [
+      "Beacon",
+      "Farwatch/A5"
+    ],
+    "tip": "The shell holds 21.5% of Ashwing’s maximum health. Save a burst of damage for this short window. If it hatches, Ashwing returns with 58% health."
   },
   {
     "id": "BlackDragon",
@@ -2023,7 +2112,12 @@ const creatures = [
     "loss": 100,
     "tip": "The first solitary dragon has one armor layer. Break it early. Give ground towers a clear angle on the landing spots.",
     "wave": 100,
-    "hp": 35000
+    "hp": 35000,
+    "trait": "Flying · 1 armor",
+    "counters": [
+      "Farwatch/A5",
+      "Skywatch"
+    ]
   },
   {
     "id": "RedDragon",
@@ -2033,7 +2127,12 @@ const creatures = [
     "loss": 100,
     "tip": "The Red Dragon flies faster and has two layers of armor. Keep an armor breaker near the start of the route.",
     "wave": 200,
-    "hp": 70000
+    "hp": 70000,
+    "trait": "Flying · 2 armor",
+    "counters": [
+      "Farwatch/A5",
+      "Skywatch"
+    ]
   },
   {
     "id": "BlueDragon",
@@ -2043,7 +2142,12 @@ const creatures = [
     "loss": 100,
     "tip": "Three armor layers protect the Blue Dragon. Aim repeated armor breaks at the same target and keep air attacks nearby.",
     "wave": 300,
-    "hp": 120000
+    "hp": 120000,
+    "trait": "Flying · 3 armor",
+    "counters": [
+      "Farwatch/A5",
+      "Skywatch"
+    ]
   },
   {
     "id": "WhiteDragon",
@@ -2053,7 +2157,12 @@ const creatures = [
     "loss": 100,
     "tip": "Four layers and short landings make the White Dragon difficult to hold. Save a sustained power for a bend with overlapping attacks.",
     "wave": 400,
-    "hp": 185000
+    "hp": 185000,
+    "trait": "Flying · 4 armor",
+    "counters": [
+      "Farwatch/A5",
+      "Skywatch"
+    ]
   },
   {
     "id": "GoldDragon",
@@ -2063,6 +2172,11 @@ const creatures = [
     "loss": 100,
     "tip": "The fastest dragon carries five armor layers. Strip them one at a time before committing your strongest powers. The regular boss rotation returns at wave 510.",
     "wave": 500,
-    "hp": 260000
+    "hp": 260000,
+    "trait": "Flying · 5 armor",
+    "counters": [
+      "Farwatch/A5",
+      "Skywatch"
+    ]
   }
 ];

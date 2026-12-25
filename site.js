@@ -48,7 +48,7 @@ function crestLine() {
   return `<div class="divider" aria-hidden="true"><span>${icon("spark")}</span></div>`;
 }
 function portrait(id,alt="",lazy=true) {
-  return `<img class="portrait" src="portraits/${id}.webp${id.endsWith("Dragon")?"?v=3":""}" alt="${alt}" width="384" height="384" ${lazy?'loading="lazy"':''}>`;
+  return `<img class="portrait" src="portraits/${id}.webp${byId(creatures,id)?"?v=21":""}" alt="${alt}" width="384" height="384" ${lazy?'loading="lazy"':''}>`;
 }
 const arrivals = ["Quillworks","Clockfinch","CrownTreasury","Lilywell","Galewing"];
 function towerCard(t,featured=false) {
@@ -76,6 +76,12 @@ function home() {
     </div>
   </section>
   ${crestLine()}
+  <a class="wrap meet" href="#bestiary/CinderHare">
+    ${portrait("CinderHare")}
+    <div>${label("3D Bestiary")}<h2>Meet the creatures of Millbrook</h2>
+      <p>Catch a hare mid-leap, turn a dragon in your hands and find the towers that can stop them.</p></div>
+    ${portrait("GaleMoth")}${portrait("ThornQueen")}${icon("arrow")}
+  </a>
   <section class="champions" aria-label="Champions of Millbrook">
     <div class="wrap">
       <div id="champion" aria-live="polite">${showHero(featured)}</div>
@@ -102,9 +108,9 @@ function home() {
         <div class="actions">${play("dragons","Watch all five")}${link("bestiary/Dragon","Bestiary")}</div>
       </div>
       <div class="flight-art">${creatures.filter(c=>c.type==="Dragon").map(c=>`
-        <button data-photo="portraits/${c.id}.webp?v=3" aria-label="Enlarge ${c.name}" aria-haspopup="dialog">
+        <a href="#bestiary/${c.id}" aria-label="Study ${c.name} in 3D">
           ${portrait(c.id,c.name+" · Wave "+c.wave)}<span>Wave ${c.wave}</span>
-        </button>`).join("")}</div>
+        </a>`).join("")}</div>
     </div>
   </section>
   <nav class="wrap paths" aria-label="Explore the game">
@@ -258,18 +264,79 @@ function mapPage(m,choice) {
     ${pagination(maps,m,"map")}
   </article>`;
 }
+let viewer;
+function study(c) {
+  const i=creatures.indexOf(c);
+  const next=dir=>creatures[(i+dir+creatures.length)%creatures.length];
+  const egg=c.id==="CinderEgg";
+  const kind=c.wave?"Wave "+c.wave:c.type==="Enemy"?"On the road":c.type==="Boss"?"Regional boss":c.type;
+  const counter=key=>{
+    const [id,path]=key.split("/");
+    const t=byId(towers,id);
+    return `<a href="#tower/${key}">${portrait(id+(path||""))}<span>${path?towerForm(t,path).title:t.name}</span></a>`;
+  };
+  const notes=document.querySelector("#creature-notes");
+  notes.innerHTML=`
+    ${label(kind+" · "+c.trait)}
+    <h2>${c.name}</h2>
+    <div class="facts">${egg?"<span>6.5 seconds to hatch</span>":`
+      <span>${c.hp.toLocaleString("en-US")} base HP</span>${money(c.gold)}
+      <span>${c.type==="Enemy"?"−"+c.loss+" gate HP":"Lethal breach"}</span>`}</div>
+    <p>${c.tip}</p>
+    <h3>Defend with</h3><div class="counters">${c.counters.map(counter).join("")}</div>
+    <div class="actions">
+      ${c.type==="Boss"?play(c.id,"Watch entrance","plain"):c.wave?play("dragons","Watch all five","plain"):""}
+      ${egg?link("bestiary/Ashwing","See Ashwing"):c.id==="Ashwing"?link("bestiary/CinderEgg","See the egg"):""}
+    </div>`;
+  for(const a of document.querySelectorAll("[data-skip]")){
+    const other=next(Number(a.dataset.skip));
+    a.href="#bestiary/"+other.id;
+    a.setAttribute("aria-label",(a.dataset.skip<0?"Previous":"Next")+" model, "+other.name);
+  }
+  document.querySelector("#position").textContent=String(i+1).padStart(2,"0")+" / "+creatures.length;
+  const strip=document.querySelector(".specimens");
+  for(const a of strip.children){
+    if(a.hash==="#bestiary/"+c.id){
+      a.setAttribute("aria-current","true");
+      strip.scrollLeft=a.offsetLeft-(strip.clientWidth-a.offsetWidth)/2;
+    }else a.removeAttribute("aria-current");
+  }
+  document.title=c.name+" · Bestiary · Village Defender";
+  viewer.show(c);
+}
 function bestiary() {
   const categories = [["Enemy","On the road"],["Boss","Regional bosses"],["Dragon","The five dragons"]];
-  return `<section class="wrap content">
-    ${heading("10 enemies · 3 bosses · 5 dragons","Bestiary","Watch for the enemies that heal, shield or hurry their neighbors. A single boss reaching the gate ends your defense.")}
-    <div class="chips">${categories.map(([tag,name])=>`<a href="#bestiary/${tag}">${name}</a>`).join("")}</div>
+  return `<section class="wrap content bestiary">
+    <div class="section-title"><h1>Bestiary</h1>
+      <div class="chips">${categories.map(([tag,name])=>`<a href="#bestiary/${tag}">${name}</a>`).join("")}</div>
+    </div>
+    <section class="exhibit" aria-label="Animated models">
+      <div class="turntable">
+        <div class="studio-view">
+          <div class="plinth" aria-hidden="true"></div>
+          <img alt="">
+          <canvas width="720" height="484" tabindex="-1" aria-hidden="true"></canvas>
+          <span role="status"></span>
+          <div class="turn"><button aria-label="Rotate left" data-turn="-1">${icon("turn")}</button>
+            <button aria-label="Rotate right" data-turn="1">${icon("turn")}</button></div>
+        </div>
+        <div class="motion" hidden><button data-play>Pause</button>
+          <input type="range" min="0" max="119" value="0" aria-label="Animation frame">
+        </div>
+      </div>
+      <div id="creature-notes" aria-live="polite" aria-atomic="true"></div>
+      <nav class="step-model" aria-label="Browse models"><a data-skip="-1">${icon("arrow")}</a>
+        <span id="position"></span><a data-skip="1">${icon("arrow")}</a></nav>
+    </section>
+    <nav class="specimens" aria-label="Choose a creature">${creatures.map(c=>`
+      <a href="#bestiary/${c.id}" aria-label="${c.name}" title="${c.name}">${portrait(c.id)}</a>`).join("")}</nav>
     ${categories.map(([tag,name])=>`<section class="foe-group" id="entry-${tag}">
       <div class="section-title"><h2>${name}</h2>${tag==="Dragon"?play("dragons","Watch all five","plain"):tag==="Boss"?play("Crownreach","Three Crowns","plain"):""}</div>
-      ${tag==="Dragon"?`<p class="hunt">Defeat five of each color to recruit <a href="#heroes/Vorrak">Vorrak</a> in the expanded roster. Select a portrait to study it up close.</p>`:""}
+      ${tag==="Dragon"?`<p class="hunt">Defeat five of each color to recruit <a href="#heroes/Vorrak">Vorrak</a> in the expanded roster. Select a portrait to study it in 3D.</p>`:""}
       <div class="foes">${creatures.filter(c=>c.type===tag).map(c=>`<article class="foe" id="entry-${c.id}">
-        ${tag==="Dragon"?`<button class="expand dragon-art" data-photo="portraits/${c.id}.webp?v=3" aria-label="Enlarge ${c.name}" aria-haspopup="dialog">${portrait(c.id,c.name+" · Wave "+c.wave)}${icon("zoom")}</button>`:portrait(c.id)}
+        <a class="${tag==="Dragon"?"expand dragon-art":"foe-art"}" href="#bestiary/${c.id}" aria-label="Study ${c.name} in 3D">${portrait(c.id)}${icon("turn")}</a>
         <div>${c.wave?label("Wave "+c.wave+" · "+c.hp.toLocaleString("en-US")+" base HP"):""}
-        <h3>${c.name}</h3><p>${c.tip}</p>
+        <h3><a href="#bestiary/${c.id}">${c.name}</a></h3><p>${c.tip}</p>
         <div class="meta">${money(c.gold)} ${c.type==="Enemy"?`<span>−${c.loss} HP at the gate</span>`:c.type==="Boss"?play(c.id,"Introduction","plain"):`<span>${c.wave/100} armor ${c.wave===100?"layer":"layers"}</span>`}</div></div>
       </article>`).join("")}</div>
     </section>`).join("")}
@@ -283,10 +350,11 @@ function modal(title,html,mode) {
   if(!overlay.open)overlay.showModal();
 }
 function showFilm(id) {
-  modal(films[id],`<video controls playsinline autoplay preload="metadata" src="films/${id}.mp4" aria-label="${films[id]}">
+  const source="films/"+id+".mp4"+(Object.hasOwn(rulers,id)?"?v=21":"");
+  modal(films[id],`<video controls playsinline autoplay preload="metadata" src="${source}" aria-label="${films[id]}">
     ${id==="the-last-bell"?'<track kind="captions" label="English" srclang="en" src="films/the-last-bell.vtt">':""}</video>
     <div class="video-links">${id==="five-towers"?["Dragonvault","Clockfinch","Lilywell","Quillworks","Galewing"].map((t,i)=>`<button data-start="${i*8}">${t}</button>`).join(""):""}
-    <a href="films/${id}.mp4">Open MP4 ${icon("launch")}</a></div>`,"cinema");
+    <a href="${source}">Open MP4 ${icon("launch")}</a></div>`,"cinema");
   body.querySelector("video").play().catch(()=>{});
 }
 function search() {
@@ -324,6 +392,19 @@ function toggleMenu(open) {
 }
 function render() {
   const [page,id,view]=location.hash.slice(1).split("/");
+  const creature=page==="bestiary" && byId(creatures,id);
+  if(viewer && page==="bestiary"){
+    overlay.close();
+    toggleMenu(false);
+    const anchor=document.getElementById("entry-"+id);
+    if(!creature && anchor){anchor.scrollIntoView();return}
+    study(creature||byId(creatures,"CinderHare"));
+    const exhibit=document.querySelector(".exhibit");
+    if(exhibit.getBoundingClientRect().top< -32)exhibit.scrollIntoView();
+    return;
+  }
+  viewer?.dispose();
+  viewer=null;
   const tower=byId(towers,id), map=byId(maps,id);
   const titles={guide:"Field guide",towers:"Towers",maps:"Map atlas",bestiary:"Bestiary",heroes:"Heroes",library:"Library"};
   let html, title=titles[page], headingId, active=page;
@@ -338,11 +419,15 @@ function render() {
     case "map":if(map){html=mapPage(map,view);title=map.name;active="maps"}break;
     case "guide":html=chapter(id);if(Object.hasOwn(chapters,id))title=chapters[id];break;
     case "heroes":html=heroPage();headingId=id;break;
-    case "bestiary":html=bestiary();headingId=id;break;
+    case "bestiary":html=bestiary();if(!creature)headingId=id;break;
     case "library":html=library();break;
   }
   document.title=html?title+" · Village Defender":"Village Defender · The Field Guide";
   main.innerHTML=html||home();
+  if(page==="bestiary"){
+    viewer=turntable(document.querySelector(".turntable"));
+    study(creature||byId(creatures,"CinderHare"));
+  }
   if(document.querySelector("#filter")){
     const input=document.querySelector("#filter");
     input.oninput=filterResults;

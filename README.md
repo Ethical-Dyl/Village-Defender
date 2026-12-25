@@ -14,7 +14,7 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 | [Towers](https://ethical-dyl.github.io/Village-Defender/#towers) | 28 families, 84 upgrade paths, 28 merges and five Megas with in-game models and prices |
 | [Map atlas](https://ethical-dyl.github.io/Village-Defender/#maps) | Road layouts, placement tips and three views of each battlefield |
 | [Heroes](https://ethical-dyl.github.io/Village-Defender/#heroes) | Seven heroes, their powers and [how to recruit them](https://ethical-dyl.github.io/Village-Defender/#guide/recruit) |
-| [Bestiary](https://ethical-dyl.github.io/Village-Defender/#bestiary) | Enemy counters, regional bosses and [the dragons of waves 100–500](https://ethical-dyl.github.io/Village-Defender/#bestiary/Dragon) |
+| [3D Bestiary](https://ethical-dyl.github.io/Village-Defender/#bestiary) | Rotate and pause 19 animated models, step through [the Cinder Hare’s leap](https://ethical-dyl.github.io/Village-Defender/#bestiary/CinderHare), replay boss entrances and study [the five dragons](https://ethical-dyl.github.io/Village-Defender/#bestiary/Dragon) |
 | [Library](https://ethical-dyl.github.io/Village-Defender/#library) | Short films, studio renders and illustrated books |
 
 ## Champions of Millbrook
