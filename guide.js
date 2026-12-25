@@ -1,12 +1,32 @@
 "use strict";
 
 const chapters = {
-  start:"Your first defense", openings:"Two openings", timing:"Battle controls", recruit:"Recruiting heroes", merges:"Upgrades & Megas",
-  treasury:"The bank", mastery:"Tower mastery", village:"Village upgrades", endless:"Campaign & Endless", saves:"Saves & retries"
+  start:"Your first defense", updates:"What’s new", openings:"Two openings", timing:"Tower placement & controls",
+  scouting:"Wave preview & inspection", practice:"Practice any wave", stats:"Battle statistics", rescue:"Rescue Bell",
+  recruit:"Recruiting heroes", merges:"Upgrades & Megas", treasury:"The bank", mastery:"Tower mastery",
+  village:"Village upgrades", prestige:"Sky Gardens & prestige", endless:"Campaign & Endless", saves:"Maps, saves & retries", settings:"Settings"
 };
+const guideKeywords = {
+  updates:"iOS TestFlight beta builds 21 22 23 Village Hall",
+  timing:"drag finger placement assist coverage targeting sidebar picks",
+  scouting:"scout enemy details routes health defenses gate damage",
+  practice:"pick wave single enemy finale",
+  stats:"stats damage assists defeats gate saves gold",
+  rescue:"trial order priority puzzle paste share answer retry",
+  prestige:"observatory level 400 ranks XP",
+  saves:"navigation favorites medals filters active unfinished maps",
+  settings:"music sound effects haptics placement assist battery frame rate fps adaptive"
+};
+const skyBuildings = [
+  ["Windspire","Windspire","+3% tower damage against airborne enemies"],
+  ["SunForge","Sun Forge","+3% tower damage against armored enemies"],
+  ["StarArchive","Star Archive","+2% tower damage against bosses"],
+  ["Moonwell","Moonwell","Restore 1 HP every fifth wave, up to full health"],
+  ["SkyOrchard","Sky Orchard","Earn 15 gold every fifth wave"]
+];
 
-function plate(file,caption) {
-  return `<figure><button class="expand" data-photo="pics/${file}.webp" aria-label="Enlarge ${caption}"><img loading="lazy" src="pics/${file}.webp" alt="${caption}">${icon("zoom")}</button><figcaption>${caption}</figcaption></figure>`;
+function plate(file,caption,width=1704,height=786) {
+  return `<figure><button class="expand" data-photo="pics/${file}.webp" aria-label="Enlarge ${caption}"><img loading="lazy" width="${width}" height="${height}" src="pics/${file}.webp" alt="${caption}">${icon("zoom")}</button><figcaption>${caption}</figcaption></figure>`;
 }
 function table(headers,rows) {
   return `<div class="scroll-table"><table><thead><tr>${headers.map(c=>`<th scope="col">${c}</th>`).join("")}</tr></thead>
@@ -18,27 +38,43 @@ function chapter(id) {
     start:`
       <aside><a href="play/">Play Millbrook Hollow in your browser</a> with all 28 towers unlocked. Choose <a href="#guide/openings">an opening</a> and defend through wave 50. Your run ends if you reload or close the page.</aside>
       <p>On iPhone or iPad, open the Village Hall and choose <b>Quick play</b> and <b>Normal</b>. The mill bridge gives you one encounter, 100 health and 520 gold to spend. Leave the hero slot empty for this opening.</p>
-      ${plate("Guides-Bridge","Quick play on Normal. The blue arrows show the route to the gate.")}
+      ${plate("Guides-Bridge","Quick play on Normal. The blue arrows show the route to the gate.",1580,729)}
       <ol>
         <li>Choose <a href="#tower/BellTower">Bell Tower</a> and tap the grass beside the bridge. Keep the road inside its circle. Tap <b>Build</b> to spend 240 gold.</li>
         <li>Build a <a href="#tower/Beacon">Beacon</a> for 220 on the opposite bank. You have 60 left. The bell breaks the snail’s ward and the beam grows stronger as it follows one enemy.</li>
         <li>Tap <b>Defend</b>. Watch the tortoise cross the bridge. Try 2× or 4× speed once both towers have it in reach.</li>
         <li>After the win, choose <b>Play Endless</b> or return to the Hall for your first campaign. Try <a href="#map/Orchard">Millbrook Hollow</a> for one road or <a href="#map/TwinCauseways">Twin Causeways</a> for two.</li>
       </ol>
-      ${plate("First-Peal","The Bell Tower’s first ring reaches the Ward Snail at the bridge.")}
+      ${plate("First-Peal","The Bell Tower’s first ring reaches the Ward Snail at the bridge.",1560,878)}
       <aside><b>Try a tower for free.</b> Open Practice in the Hall and choose any track. All families are available and the first three copies arrive at level 5 on different paths. Practice leaves campaign saves, XP and records alone.</aside>`,
+    updates:`
+      <p>Across builds 21–23, the <a href="https://testflight.apple.com/join/bsVrftpp">iPhone and iPad beta</a> adds a second home for your village, a way to replay a loss and new tools for planning each wave.</p>
+      <h3>Build 23 · A village in the clouds</h3>
+      ${plate("Hall","The redesigned Village Hall, with its gilded sign and shortcuts to the map, towers and trials.",1920,886)}
+      <p>Visit the cliffside observatory at twilight, then switch back to the river. Once your level 400 village has all 40 upgrades, <a href="#guide/prestige">prestige</a> opens 200 levels and 20 upgrades across five new buildings. You keep your existing village and saves.</p>
+      <h3>Build 22 · One order to save the gate</h3>
+      ${plate("Defeat","The results screen names the enemy that broke through. Check your stats, look for a rescue or use your free retry.",1760,812)}
+      <p>Try the <a href="#rescue">five Rescue Bell trials</a> here or in the Hall. After a campaign loss, <a href="#guide/rescue">replay a solvable wave</a> and share it with a friend. The tower sidebar, upgrades, map cards, menus and battle reports have a new look.</p>
+      <h3>Build 21 · Scout the roads</h3>
+      ${plate("Scouting","Select a creature in Wave preview to see its route before the first enemy arrives.")}
+      <p><a href="#guide/scouting">Inspect an enemy</a>, <a href="#guide/timing">drag a tower above your finger</a> and check the green road coverage. Try a wave or a single enemy in <a href="#guide/practice">Practice</a>, then compare your towers in <a href="#guide/stats">Stats</a>.</p>
+      <p>Star a map, <a href="#guide/saves">filter your saves</a> and adjust <a href="#guide/settings">sound, haptics and frame rate</a>. The <a href="#bestiary/CinderHare">3D Bestiary</a> shows the redesigned creatures, including the Cinder Hare’s new leap.</p>
+      <aside><b>Playing in a browser?</b> The <a href="play/">Millbrook demo</a> is a separate 50-wave run. You can also <a href="#rescue">play Rescue Bell</a> here. Your village and campaign saves stay on your device.</aside>`,
     openings:`
       <p>Try these on Normal with 520 gold, no hero and no village or mastery bonuses. The results below are from the first five waves of each opening.</p>
       <h3><a href="#map/Orchard">Millbrook Hollow</a></h3>
-      ${plate("Opening-Hollow","Galewing covers the bridge. Quillworks waits by the gate.")}
+      ${plate("Opening-Hollow","Galewing covers the bridge. Quillworks waits by the gate.",1660,783)}
       <p>Put <a href="#tower/Galewing">Galewing</a> at the left end of the central bridge and <a href="#tower/Quillworks">Quillworks</a> near the gate. Its default patch covers the final stretch. This leaves 40 gold.</p>
       <p>After wave 4, spend 160 of your 260 gold on a <a href="#tower/MoonLantern">Moon Lantern</a> behind Galewing. Both return curves finished wave 5 at 100 health. Without the Lantern, a runner slipped by and left 97 health.</p>
-      ${plate("Return-Paths","Compare the two return curves before you flip Galewing.")}
+      ${plate("Return-Paths","Compare the two return curves before you flip Galewing.",1600,1120)}
       <h3><a href="#map/GlassCaldera">Glass Caldera</a></h3>
-      ${plate("Opening-Caldera","Lilywell supplies the Pearl Mortar on the inside bend.")}
+      ${plate("Opening-Caldera","Lilywell supplies the Pearl Mortar on the inside bend.",1660,783)}
       <p>Place <a href="#tower/Lilywell">Lilywell</a> inside the lower turn. Build a <a href="#tower/PearlMortar">Pearl Mortar</a> on the dry spot just to its left. The pair finished wave 5 at full health with 320 gold remaining. Plan space for an air attacker before facing Ashwing.</p>`,
     timing:`
       <p>Follow the arrows from each entrance to the gate. Look for a bend where one tower can cover two stretches of road. Use the circular preview to check reach before spending gold.</p>
+      <p>On iPhone or iPad, drag from the tower list. The base floats above your finger and moves closer near the screen edges. Green stretches show which parts of the road the tower can reach.</p>
+      ${plate("Placement","Check how much of the bend falls inside the Beacon’s range before you tap Build.")}
+      <p><b>Placement assist</b> finds a nearby valid spot if your drag just misses. Tap the ground for exact placement. Only <b>Build</b> spends gold. You can turn assist off in <a href="#guide/settings">Settings</a>.</p>
       <h3>Pick a site</h3>
       <ul>
         <li><b>Dry ground.</b> Keep the foundation off the path and clear of landmarks. Heroes also need dry ground.</li>
@@ -50,9 +86,49 @@ function chapter(id) {
       <h3>Give orders</h3>
       <p>Pause to place, upgrade, sell or queue a power. Queued powers fire before enemies move again. Inspect a tower to change targeting or switch its power between Auto and manual. A sale returns 75% of the actual cost, rounded down.</p>
       <p><b>Auto-play</b> moves straight to the next wave. Switch it off for planning time after the current wave. Boss introductions, rewards and tactical pause still wait for you.</p>`,
+    scouting:`
+      <p>While planning, tap the incoming portraits at the top of the battlefield. Choose an enemy in <b>Wave preview</b> to see its count, the roads it will take and a defense tip.</p>
+      ${plate("Scouting","On Twin Causeways, both Gale Moths take the upper bridge. Put an air tower within reach of that road.")}
+      <h3>Read a wave</h3>
+      <p>Try wave 6 of <a href="#map/Orchard">Millbrook Hollow</a> on Normal in <a href="#guide/practice">Practice</a>. Expect 14 Thorn Beetles, six Cinder Hares, three Burr Pods and two Gale Moths. Can the same tower catch both the hares and the moths?</p>
+      <h3>Inspect an enemy</h3>
+      <p>Once the wave starts, pause and tap a creature on the road. Check its remaining health, armor and gate damage. Tap <b>Back to towers</b> to change your defense before resuming.</p>
+      ${plate("Inspect","A paused Gale Moth shows its health, flying trait and damage at the gate.")}
+      ${link("bestiary/GaleMoth","Study the Gale Moth in 3D")}`,
+    practice:`
+      <p>Choose <b>Practice</b> in the Village Hall, then a map and difficulty. Try any hero or tower for free. The first three copies of each tower family arrive at level 5 on different paths, ready for a <a href="#guide/merges">merge</a>.</p>
+      ${plate("Practice","Pick wave gives you a number pad, a shortcut to the finale and a choice of individual enemies.")}
+      <ol>
+        <li>Tap <b>Pick wave</b> beside the heart. Enter a number from 1 to 1,000,000 or tap <b>Finale</b>.</li>
+        <li>Choose <b>Full wave</b> for the whole group. To study one runner, choose <a href="#bestiary/CinderHare">Cinder Hare</a> and tap <b>Set up Cinder Hare</b>. Dragons use their milestone waves.</li>
+        <li>Start the wave. Try a Frostwell on the bend, then pause to inspect the hare mid-leap.</li>
+      </ol>
+      <aside>Changing waves while planning keeps the current setup. During combat, it restores the setup from the start of that wave. Practice leaves your campaign saves, XP, medals and records alone.</aside>`,
+    stats:`
+      <p>Tap <b>Stats</b> below the tower list or <b>Battle statistics</b> on the results screen. Choose a column to rank tower families. Totals include towers you sold.</p>
+      ${plate("Stats","Tap a column heading to find your biggest damage dealer or the family that saved the gate most often.")}
+      <ul>
+        <li><b>Damage</b> counts health removed. <b>Defeats</b> counts finishing blows.</li>
+        <li><b>Assists</b> credit each other contributing family once per defeat, even if several copies helped.</li>
+        <li><b>Gate saves</b> count defeats in the last 10% of a route. A tower near the gate can save a run with very little total damage.</li>
+        <li><b>Gold made</b> shows how much each family added to your funds.</li>
+      </ul>
+      <p>Older saves retain recorded totals. Assists and contributions from towers sold before tracking began may be missing.</p>`,
+    rescue:`
+      <p>One tower. One new targeting priority. Each of the <a href="#rescue">five trials</a> has exactly one winning order. Start with <a href="#rescue/crossing">The Last Crossing</a> or try the four roads of <a href="#rescue/nightwatch">Night Watch</a>.</p>
+      ${plate("Rescue","Night Watch at Starfall Keep. Which tower should change its orders before wave 28?",1760,812)}
+      <ol>
+        <li>Watch the original defense to see where it fails. Pick a tower, change its priority and choose <b>Test order</b>.</li>
+        <li>Switch between <b>Original</b> and <b>Your order</b> at the same instant to see who gets through.</li>
+        <li>For a first-try mark, solve it without a hint, a failed order or a pasted answer. The browser and the app keep separate scorecards.</li>
+      </ol>
+      <h3>Rescue your own battle</h3>
+      <p>After a loss on iOS, Rescue Bell checks the defense you had at the start of the wave. If one order can save it, try that change on a copy. Your campaign and your free retry stay intact.</p>
+      <p>Choose <b>Copy trial</b> to send a friend your layout and the simulated results. They can solve it in a browser and send back <b>Copy answer</b>. Open the same rescue in the game and tap <b>Paste</b> to replay their order.</p>
+      ${link("rescue","Play all five trials")}`,
     recruit:`
       <p>At the start of a map, choose one hero or <b>No hero</b>. Holy Priest, Null and Stewcules are always available. Set aside enough gold to deploy your hero on dry ground. The Hero Lodge cuts deployment costs by 10 gold per rank.</p>
-      <aside>In TestFlight build 18, tap <b>Field Guide</b> in the Village Hall to open this handbook. Return to the game to pick up where you left off.</aside>
+      <aside>On iPhone or iPad, tap <b>Field Guide</b> in the Village Hall to open this handbook. Return to the game to pick up where you left off.</aside>
       <h3>Check your progress</h3>
       <p>Select <b>View unlock</b> on a locked portrait. Your village keeps these counters across maps and runs. A new recruit is available when you next choose a hero.</p>
       <p>Updating an older village? Your medals, earned Black Dragon outfits and recorded defeats in saved battles count toward recruitment. Earlier builds didn’t track each dragon color, so some past victories may be missing.</p>
@@ -65,10 +141,10 @@ function chapter(id) {
       ${link("heroes","Compare all seven heroes")}`,
     merges:`
       <p>Build one family three times. At level 3 give each copy a different path. At level 5 each gains its own power. Inspect any path in the <a href="#towers">tower collection</a> to see how much gold to save.</p>
-      ${plate("Upgrade-Paths","Twelve paths for Clockfinch, Lilywell, Quillworks and Galewing.")}
+      ${plate("Upgrade-Paths","Twelve paths for Clockfinch, Lilywell, Quillworks and Galewing.",1660,1183)}
       <h3>Merge three level 5 towers</h3>
       <p>Select one copy and tap <b>Merge</b>. Check one tower from each path. Pick <b>Choose location</b> and tap a free site or reuse a contributor’s base. Confirm the merge for 1,500 gold before discounts. The new tower keeps the longest remaining cooldown and starts its ultimate on Auto.</p>
-      ${plate("Merges","The merged forms of the four new families alongside Dragonvault.")}
+      ${plate("Merges","The merged forms of the four new families alongside Dragonvault.",1860,665)}
       <h3>Forge a Mega</h3>
       <p>Combine three merges of the same family, nine original towers in all. Choose <b>Mega</b>, confirm the three contributors, choose a location and tap <b>Forge</b>. The forge costs another 10,000 gold.</p>
       ${table(["Family","Mega","Power"],towers.filter(t=>t.mega).map(t=>[t.name,`<a href="#tower/${t.id}/Mega">${t.mega.name}</a>`,t.mega.ability]))}
@@ -80,7 +156,7 @@ function chapter(id) {
       <p>Interest uses up to 1,500 gold held at wave clear, before any bank pays. A Toll House counts the first 40 different enemies in reach. At level 5, Double Shift adds 60 gold, Compound doubles interest, and Market Day doubles tolls.</p>
       <h3>From Grand Reserve to Dragonvault</h3>
       <p><a href="#tower/CrownTreasury/Crown">Grand Reserve</a> combines the three incomes. Royal Dividend doubles the payout. Forge three Reserves and spend 10,000 gold to wake <a href="#tower/CrownTreasury/Mega">Dragonvault</a>.</p>
-      ${plate("Dragonvault","Three emeralds above the bank mark a full hoard.")}
+      ${plate("Dragonvault","Three emeralds above the bank mark a full hoard.",740,740)}
       <p>Dragonvault pays three Royal Dividends each wave and earns one emerald per full wave. Select <b>Collect</b> for 400, 1,000 or 1,800 extra gold at one, two or three gems. Auto waits for all three.</p>${play("bank","Watch a payout")}`,
     mastery:`
       <p>Open <b>Towers</b> in the Hall. Pick a family, a path and a rank. Switch between <b>Current</b> and <b>Preview</b> to compare a single enemy with a pack. Support towers train beside a Beacon.</p>
@@ -92,6 +168,7 @@ function chapter(id) {
       <aside>For a support experiment, place <a href="#tower/SpiritTotem">Spirit Totem</a> near an attacker. Its range boosts stack up to 100%, speed and damage up to 75% each. Select the attacker to see which bonuses are active.</aside>`,
     village:`
       <p>You start with 19 tower families. After waves 10 and 20, and after the final boss briefing, pick an unlock until all nine remaining families are yours. The choice is permanent across campaigns.</p>
+      ${plate("VillageHall","The village at level 400. Tap the selected district below the island to see its upgrades.",1920,886)}
       <h3>Improve the village</h3>
       <p>Win on three different campaign tracks to claim the Workshop, Watchtower and Shrine in your chosen order. They discount the first level 2 purchase by 10%, extend attacking tower reach by 3% and shorten ability cooldowns by 5% in future battles.</p>
       <p>Each defeat earns 1 village XP, bosses add 100, and every cleared wave adds 30. Earn a level every 200 XP up to level 400. Each tenth level gives you a permanent upgrade to spend under <b>Village</b>. Each building has four upgrades.</p>
@@ -102,20 +179,47 @@ function chapter(id) {
         ["Treasury","20 starting gold"],["Infirmary","5 starting health"],
         ["Hero Lodge","10 gold off hero deployment"],["Harbor","3 percentage points of aquatic reach"],
         ["Gatehouse","3 percentage points of crossing damage"],["Foundry","50 gold off the first ordinary merge"],["Festival Hall","Half a second of extra chant time"]
-      ])}`,
+      ])}
+      ${link("guide/prestige","See what opens at level 400")}`,
+    prestige:`
+      <p>Tap <b>Sky Gardens</b> below the island in the Village Hall to visit the observatory at twilight. You can preview it at any level. Tap the selected district again to open its upgrades.</p>
+      ${gardenView()}
+      <h3>When to prestige</h3>
+      <p>Reach village level 400, claim the Workshop, Watchtower and Shrine, and fill all 40 <a href="#guide/village">village ranks</a>. Open Sky Gardens and choose <b>Prestige</b> when you’re ready.</p>
+      <aside><b>Prestige is permanent.</b> You keep your level 400 village, bonuses, heroes, medals, tower mastery and saved battles. New village XP goes to the gardens, starting at prestige level 1.</aside>
+      <h3>Five buildings, four ranks each</h3>
+      <p>Every tenth prestige level gives you one upgrade. Each rank changes the scenery and adds the following bonus to new campaign runs.</p>
+      <ul class="sky-ranks">${skyBuildings.map(([id,name,bonus])=>`<li>${portrait(id)}<div><b>${name}</b>${bonus}</div></li>`).join("")}</ul>
+      <p>Active battles and their retries keep their original bonuses. You can change the view in the Hall without changing those bonuses. Practice and Rescue Bell keep their own rules.</p>
+      <h3>The climb to level 200</h3>
+      <p>The first level costs 1,000 XP. The price rises by 500 XP every 40 levels, up to 3,000 XP per level. Reaching level 200 takes 397,000 XP and gives you all 20 ranks.</p>
+      ${plate("Prestige","Fully upgraded Sky Gardens. The last rank brings the Sky Orchard harvest to 60 gold every fifth wave.",1920,886)}
+      ${play("sky-gardens","Watch the village transform")}`,
     endless:`
       <p>All four map tiers are open from the start. The tier describes the layout. The difficulty you choose separately sets wave count, enemy strength and starting gold.</p>
       ${table(["Difficulty","Waves","Gold","Early bosses"],[["Easy",30,700,"None"],["Normal",50,520,"None"],["Hard",70,460,"15"],["Insane",100,400,"10 and 20"]])}
       <p>Hard adds a reinforcement eight seconds into the final fight. Insane adds another at sixteen seconds. On Insane the regional finale comes at wave 90, followed by the Black Dragon at 100. A boss that reaches the gate ends the attempt.</p>
-      ${plate("Wave-30","Several towers cover the bridge in Millbrook Hollow at wave 30.")}
+      ${plate("Wave-30","Several towers cover the bridge in Millbrook Hollow at wave 30.",1660,830)}
       <h3>Beyond victory</h3>
       <p>Choose <b>Play Endless</b> to keep your defense, health, gold, cooldowns and any unused retry. The bridge resumes at wave 2. Campaigns continue at 31, 51, 71 or 101. A boss returns every tenth wave from wave 40, or 30 on the bridge.</p>
       <p>At waves 100, 200, 300, 400 and 500, one dragon takes the entire road. Each color adds a layer of armor. Keep air defense ready and overlap your ground attacks at landing spots. The boss rotation resumes at wave 510.</p>
       ${link("bestiary/Dragon","Study the five dragons")}`,
+    settings:`
+      <p>Open <b>Settings</b> in the Village Hall or pause a campaign. Your choices apply across maps.</p>
+      ${plate("Settings","Set music and sound effects independently, from silent to full volume.")}
+      <ul>
+        <li><b>Placement assist</b> looks for valid ground near the end of a drag. Tap to choose an exact spot with either setting.</li>
+        <li>Toggle <b>Haptics</b> and <b>Reduced effects</b> separately.</li>
+        <li><b>Battery</b> caps rendering at 30 fps. Choose 60 fps for a higher cap, or <b>Adaptive</b> to use the display’s refresh rate when combat runs smoothly. Battle speed stays the same.</li>
+      </ul>
+      ${link("guide/timing","Practice tower placement")}`,
     saves:`
+      <p>In <b>Maps</b>, star any battlefield to add it to <b>Favorites</b>. Browse all tiers or pick one, then filter by <b>Active saves</b>, <b>Unfinished</b>, <b>Missing medals</b> or <b>Favorites</b>.</p>
+      ${plate("Maps","Favorites keeps the maps you’ve starred together across tiers.")}
       <p>Tap the house to pause and return to the Hall. Each of the 35 maps holds one local battle, including its Endless continuation. Choose a saved card and tap <b>Continue</b> to return in tactical pause.</p>
       <h3>Retry a wave</h3>
       <p>Once per battle, a free retry restores the start of a failed wave. Only village XP beyond the previous attempt’s total for that wave is added. Your retry carries into Endless if you still have it.</p>
+      <p>Tap <b>Battle statistics</b> to check what went wrong. If <a href="#guide/rescue">Rescue Bell</a> finds a way through with one order, you can test that move on a copy before spending your retry.</p>
       <h3>Change a hero or difficulty</h3>
       <p>Choose <b>Restart</b> on the saved card. Pick the new settings, then choose <b>Replace save &amp; start</b> to replace just that battle. <b>Keep save</b> cancels. Medals, permanent progress and other maps stay with your village.</p>
       <p>Each map tracks medals and the best completed Endless wave separately for each difficulty. Earlier 30-wave saves keep Classic timing until restarted.</p>
@@ -209,6 +313,7 @@ function heroPage() {
 }
 function library() {
   const videos = [
+    ["sky-gardens","0:15","Watch the river village give way to the observatory, then see all five terraces in bloom."],
     ["the-last-bell","1:12","The village at dusk, from the first warning to the dragon’s arrival."],
     ["five-towers","0:40","Five close encounters, from Dragonvault’s payout to Galewing’s return pass."],
     ["spin","0:08","A studio view of all five designs from every side."],
@@ -225,7 +330,7 @@ function library() {
   return `<section class="wrap content library">
     ${heading("Films & illustrated books","The library","Watch the village come to life, study a battle up close or keep a copy of an illustrated guide.")}
     <div class="library-videos">${videos.map(([id,time,desc])=>`<button class="film" data-film="${id}" aria-haspopup="dialog">
-      <span class="still"><img src="films/${id}.${id==="the-last-bell"?"webp":"jpg"}" alt="" loading="lazy"><span class="play-round">${icon("play")}</span><time>${time}</time></span>
+      <span class="still"><img src="films/${id}.${id==="the-last-bell"||id==="sky-gardens"?"webp":"jpg"}" alt="" loading="lazy"><span class="play-round">${icon("play")}</span><time>${time}</time></span>
       <strong>${films[id]}</strong><span>${desc}</span></button>`).join("")}</div>
     <div class="section-title"><h2>Illustrated guides</h2>${link("guide","Read online")}</div>
     <div class="books">${books.map(([file,title,size,tag,desc,id])=>`<a class="book-card" href="books/Village-Defender-${file}.pdf">
@@ -233,9 +338,10 @@ function library() {
       <div>${label(tag)}<h3>${title}</h3><p>${desc}</p><span>Open PDF ${icon("launch")}</span><small>${size}</small></div>
       </a>`).join("")}</div>
     <h2>From the studio</h2>
-    <p>See each new tower up close. Choose a model to enlarge the studio render.</p>
-    <div class="studio">${["Quillworks","Clockfinch","Dragonvault","Lilywell","Galewing"].map(n=>plate(n,n)).join("")}</div>
-    ${plate("Showcase","Quillworks, Clockfinch, Dragonvault, Lilywell and Galewing.")}
-    <p class="note">The short films use staged encounters and close cameras. Galewing’s pass in Five New Towers plays at half speed. The films show earlier builds. The illustrated hero guide covers all seven heroes in build 18.</p>
+    <p>Compare the village and the gardens, then select a scene or a tower to see it full size.</p>
+    ${gardenView()}
+    <div class="studio">${["Quillworks","Clockfinch","Dragonvault","Lilywell","Galewing"].map(n=>plate(n,n,740,740)).join("")}</div>
+    ${plate("Showcase","Quillworks, Clockfinch, Dragonvault, Lilywell and Galewing.",1860,665)}
+    <p class="note">The short films use staged encounters and close cameras. Galewing’s pass in Five New Towers plays at half speed. The Sky Gardens film shows build 23. Earlier films and books preserve their original designs.</p>
     </section>`;
 }

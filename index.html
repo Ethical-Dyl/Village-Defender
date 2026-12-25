@@ -7,10 +7,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#091927">
   <title>Village Defender · The Field Guide</title>
-  <meta name="description" content="Play five Rescue Bell trials or defend Millbrook for 50 waves. Explore 28 towers, 35 maps, seven heroes and the animated 3D Bestiary.">
+  <meta name="description" content="Explore the Sky Gardens, learn village prestige and scout your next wave. Play five Rescue Bell trials, defend Millbrook and meet 19 animated creatures.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Village Defender · The Field Guide">
-  <meta property="og:description" content="Explore every tower path, plan your first defense, and meet the dragons beyond the village gate.">
+  <meta property="og:description" content="Visit the Sky Gardens, solve five Rescue Bell trials and plan a defense with 28 towers across 35 maps.">
   <meta property="og:url" content="https://ethical-dyl.github.io/Village-Defender/">
   <meta property="og:image" content="https://ethical-dyl.github.io/Village-Defender/pics/share.jpg?v=3">
   <meta property="og:image:alt" content="The Gold Dragon dives over Millbrook with fire between its fangs.">
@@ -20,14 +20,14 @@
   <link rel="preload" as="font" href="fonts/cinzel.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="fonts/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="pics/cover.webp?v=3">
-  <link rel="stylesheet" href="style.css?v=986d98db3941" integrity="sha384-YzFBarcEMuntqIzAnkZ2b2uamqIwYBB/1Q5Udv2TTknUHG2mwL9eQQCvViNB3F7O">
-  <link rel="stylesheet" href="rescue/bell.css?v=5ff7c2e46ed5" integrity="sha384-FMb57B5Ju/495IgNmXQQrAl2BZT6H6QMmhW/tnrgb8N1sJimTaHrFngJQ8C+i3Ij">
+  <link rel="stylesheet" href="style.css?v=205e16fe96eb" integrity="sha384-RZN06n/i8jYFH0Pd5veqRIrSoZbEvUksYe71sXhPJp97+D1NGql+5WjzDFdMYmAd">
+  <link rel="stylesheet" href="rescue/bell.css?v=266ecbf2c373" integrity="sha384-xuLqygj3w1kTnqxuHpMDpvZzTxDBYzxi/SgeF/6EDPCx4E44wJUwCd/bWi0ihxmE">
   <script defer src="collection.js?v=445f2a86c28f" integrity="sha384-S5hQJoVwwF21bEEbbrh30s9hpgw6wlrJk2s/WppDYz4G0oEpIcKL8/OywsCwD7Cu"></script>
-  <script defer src="guide.js?v=4f85a0778972" integrity="sha384-lURU1Bt2eIaGNhpuq5eOc27ztxOa+D4Ge0wouBQbErqlsZnFjUB8VXXKpL6b3/vG"></script>
+  <script defer src="guide.js?v=0c7c00b97794" integrity="sha384-K2ovcuaVCeNC3ESci1cZ/JIm8dQn50LeHr7WumT5L3N/8A8ulv7xQZvsrmBPIpUk"></script>
   <script defer src="turntable.js?v=ffbb99c2a352" integrity="sha384-m/xglkTrUm2pVddJZFG6GRvMoeZD8Td7YEF/hzhLuXcWc6FzPc3Es5wayrQmUCEL"></script>
   <script defer src="rescue/positions.js?v=9659da887891" integrity="sha384-AsKGJqHk01nsSQk4EkIJQLfjIHiavJoumda7I3bGEgIV+j3r5mAxeFX+Jwtw0fw5"></script>
   <script defer src="rescue/bell.js?v=a572abc9c41b" integrity="sha384-Gk+Tf81OQzrjnRyd5DjUNDlVDRzYb4VWkCV0e/fdFnsh7OK2KwK/6tDGzpsGhq0s"></script>
-  <script defer src="site.js?v=cacf4d9975b3" integrity="sha384-p8dT3gvdJ0YhkrtD0tl6/I0G/WHqSpHMciWgYKmO92fRe40sjVfdgnWW26f1yex5"></script>
+  <script defer src="site.js?v=0d16a9f07cf8" integrity="sha384-t81hgHxfpEMwqsA+421FqOCNvuXAqJ/Ms7kI7tWvxPuZi+7dqm8p+gjnCzk+DsIn"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,7 @@
   </svg>
   <header class="mast">
     <div class="wrap bar">
-      <a class="brand" href="#home"><svg aria-hidden="true"><use href="#crest"/></svg><span>Village Defender</span></a>
+      <a class="brand" href="#home"><img src="pics/StarTitle.webp" width="880" height="189" alt="Village Defender"></a>
       <nav aria-label="Primary" id="navigation">
         <a href="#rescue">Rescue Bell</a>
         <a href="#guide">Field Guide</a>
@@ -81,6 +81,7 @@
     <article class="wrap">
       <img src="pics/cover.webp?v=3" alt="The Gold Dragon bares its fangs over Millbrook">
       <h1>Village Defender</h1>
+      <p>The <a href="https://testflight.apple.com/join/bsVrftpp">iPhone and iPad beta</a> includes wave scouting, Practice, Rescue Bell and village prestige in the Sky Gardens.</p>
       <p><a href="play/">Play Millbrook Hollow</a> with JavaScript and WebGL 2 enabled. Enable JavaScript to explore the interactive collection. You can also read <a href="books/Village-Defender-Champions.pdf">Champions of Millbrook</a> and <a href="books/Village-Defender-Five-Towers.pdf">Five Towers</a>, browse the original <a href="books/Village-Defender-Field-Guide.pdf">Field Guide</a> and <a href="books/Village-Defender-Heroes.pdf">Hero Studies</a>, or watch <a href="films/the-last-bell.mp4">The Last Bell</a>.</p>
     </article>
   </noscript>
@@ -89,6 +90,7 @@
       <a class="brand" href="#home"><svg aria-hidden="true"><use href="#crest"/></svg>Village Defender</a>
       <a href="play/">Play in Browser</a>
       <a href="#guide">How to play</a>
+      <a href="#guide/updates">What’s new</a>
       <a href="#library">Films &amp; books</a>
       <a href="https://github.com/Ethical-Dyl/Village-Defender">GitHub <svg class="icon" aria-hidden="true"><use href="#launch"/></svg></a>
     </div>

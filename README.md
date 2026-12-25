@@ -2,7 +2,7 @@
 
 # Village Defender
 
-[**Play in your browser →**](https://ethical-dyl.github.io/Village-Defender/play/) · [Open the field guide](https://ethical-dyl.github.io/Village-Defender/) · [Join the Beta on TestFlight](https://testflight.apple.com/join/bsVrftpp) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
+[**Play in your browser →**](https://ethical-dyl.github.io/Village-Defender/play/) · [Open the field guide](https://ethical-dyl.github.io/Village-Defender/) · [What’s new in builds 21–23](https://ethical-dyl.github.io/Village-Defender/#guide/updates) · [Join the Beta on TestFlight](https://testflight.apple.com/join/bsVrftpp) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
 
 A single-player tower defense game for iPhone and iPad. Start with a bell and a sun lens beside the river. Follow the road across 35 battlefields, forge three towers into one, and protect the village against the five dragons of Endless.
 
@@ -10,6 +10,11 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 
 | Plan your defense | What you’ll find |
 | --- | --- |
+| [Sky Gardens](https://ethical-dyl.github.io/Village-Defender/#guide/prestige) | Compare the village and the observatory at twilight, explore all five buildings and see how prestige works. |
+| [Wave preview](https://ethical-dyl.github.io/Village-Defender/#guide/scouting) | Scout enemy routes, inspect a creature while paused and check [road coverage](https://ethical-dyl.github.io/Village-Defender/#guide/timing) before you build. |
+| [Practice](https://ethical-dyl.github.io/Village-Defender/#guide/practice) | Choose any wave from 1 to 1,000,000, jump to a finale or test one enemy. |
+| [Battle statistics](https://ethical-dyl.github.io/Village-Defender/#guide/stats) | Compare tower families by damage, defeats, assists, gate saves or gold earned. |
+| [Maps and settings](https://ethical-dyl.github.io/Village-Defender/#guide/saves) | Star maps, filter active saves and missing medals, and tune [sound, placement and display settings](https://ethical-dyl.github.io/Village-Defender/#guide/settings). |
 | [Rescue Bell](https://ethical-dyl.github.io/Village-Defender/#rescue) | Five playable one-move defenses. Change a single tower’s target, compare the two outcomes, and share your solution. |
 | [Field guide](https://ethical-dyl.github.io/Village-Defender/#guide) | The first battle, [two opening strategies](https://ethical-dyl.github.io/Village-Defender/#guide/openings), gold, mastery and local saves |
 | [Towers](https://ethical-dyl.github.io/Village-Defender/#towers) | 28 families, 84 upgrade paths, 28 merges and five Megas with in-game models and prices |
@@ -17,6 +22,16 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 | [Heroes](https://ethical-dyl.github.io/Village-Defender/#heroes) | Seven heroes, their powers and [how to recruit them](https://ethical-dyl.github.io/Village-Defender/#guide/recruit) |
 | [3D Bestiary](https://ethical-dyl.github.io/Village-Defender/#bestiary) | Rotate and pause 19 animated models, step through [the Cinder Hare’s leap](https://ethical-dyl.github.io/Village-Defender/#bestiary/CinderHare), replay boss entrances and study [the five dragons](https://ethical-dyl.github.io/Village-Defender/#bestiary/Dragon) |
 | [Library](https://ethical-dyl.github.io/Village-Defender/#library) | Short films, studio renders and illustrated books |
+
+## Sky Gardens and village prestige
+
+[![The observatory, blossom trees and waterfalls of the Sky Gardens](pics/Gardens.webp)](https://ethical-dyl.github.io/Village-Defender/#guide/prestige)
+
+Visit **Sky Gardens** from the Village Hall at any level. At village level 400 with all 40 upgrades, you can choose prestige. The choice is permanent. Your village, bonuses, heroes, medals, tower mastery and saved battles stay with you.
+
+The climb from prestige level 1 to 200 takes 397,000 XP. Every tenth level gives you one upgrade for Windspire, Sun Forge, Star Archive, Moonwell or Sky Orchard. Each building has four ranks. Every rank changes the scenery and gives new campaign runs a bonus.
+
+[Compare the three scenes](https://ethical-dyl.github.io/Village-Defender/#guide/prestige) · [Watch the 15-second transformation](films/sky-gardens.mp4)
 
 ## Rescue Bell
 
@@ -28,6 +43,8 @@ Each position starts one order away from defeat. Choose one tower and one new pr
 4. [A Hare’s Breadth](https://ethical-dyl.github.io/Village-Defender/#rescue/hare) · Jade Steps, wave 21
 5. [Night Watch](https://ethical-dyl.github.io/Village-Defender/#rescue/nightwatch) · Starfall Keep, wave 28
 
+On iPhone and iPad, [Rescue Bell](https://ethical-dyl.github.io/Village-Defender/#guide/rescue) also checks a lost campaign wave for a winning order. You can send a friend a solvable position with **Copy trial**. They can use **Copy answer** to send their solution back. Tap **Paste** in the same rescue to replay it. Your campaign and free retry stay intact.
+
 The game engine plays out every legal choice in advance. Switch between both defenses at the same instant, or watch the original and successful runs. Personal challenge links carry the board and results in the URL fragment. Share them only with people you want to see that position. A returned answer link lets the sender replay that order in the game.
 
 ## Champions of Millbrook
@@ -36,9 +53,9 @@ Holy Priest, Null and Stewcules are always available. Defeat five dragons of eac
 
 [Read the illustrated hero guide (PDF)](books/Village-Defender-Champions.pdf) · [Explore all seven heroes](https://ethical-dyl.github.io/Village-Defender/#heroes)
 
-In [TestFlight build 18](https://testflight.apple.com/join/bsVrftpp), choose **Practice** to try any hero for free. Tap **Field Guide** in the Village Hall to open the handbook in your browser.
+In the [TestFlight beta](https://testflight.apple.com/join/bsVrftpp), choose **Practice** to try any hero for free. Tap **Field Guide** in the Village Hall to open the handbook in your browser.
 
-## New to the village
+## Tower spotlight
 
 [![Quillworks, Clockfinch, Dragonvault, Lilywell and Galewing](pics/Showcase.webp)](https://ethical-dyl.github.io/Village-Defender/#library)
 

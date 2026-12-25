@@ -7,7 +7,7 @@ const schools = ["Vanguard", "Arcane", "Wild", "Support"];
 const tiers = ["Beginner", "Intermediate", "Advanced", "Expert"];
 const rulers = {ThornQueen: "Thorn Queen", Ashwing: "Ashwing", TideRegent: "Tide Regent", Crownreach: "The Three Crowns"};
 const films = {
-  "the-last-bell": "The Last Bell", "five-towers": "Five new towers", spin: "Studio turntable",
+  "sky-gardens": "From the village to the Sky Gardens", "the-last-bell": "The Last Bell", "five-towers": "Five new towers", spin: "Studio turntable",
   dragons: "The five dragons", "null-and-iris": "Null and Iris", bank: "Inside Crown Treasury",
   Dawnspire: "Dawnspire", Northstar: "Northstar", Jet: "Jet",
   ...rulers
@@ -48,7 +48,8 @@ function crestLine() {
   return `<div class="divider" aria-hidden="true"><span>${icon("spark")}</span></div>`;
 }
 function portrait(id,alt="",lazy=true) {
-  return `<img class="portrait" src="portraits/${id}.webp${byId(creatures,id)?"?v=21":""}" alt="${alt}" width="384" height="384" ${lazy?'loading="lazy"':''}>`;
+  const height=["HallRescue","HallArsenal","HallRoads"].includes(id)?236:384;
+  return `<img class="portrait" src="portraits/${id}.webp${byId(creatures,id)?"?v=21":""}" alt="${alt}" width="384" height="${height}" ${lazy?'loading="lazy"':''}>`;
 }
 const arrivals = ["Quillworks","Clockfinch","CrownTreasury","Lilywell","Galewing"];
 function towerCard(t,featured=false) {
@@ -63,6 +64,22 @@ function towerCard(t,featured=false) {
     </div>
   </a>`;
 }
+const districts = [
+  ["Village","Village","The completed village on the river, with the mill, shrine and waterfront."],
+  ["FirstLight","Prestige 1","The observatory and its first terraces above the clouds at twilight."],
+  ["Gardens","Prestige 200","All five Sky Gardens buildings in bloom around the observatory."]
+];
+function gardenView() {
+  const [file,name,description]=districts[2];
+  return `<div class="garden-view">
+    <button class="expand" data-photo="pics/${file}.webp" aria-haspopup="dialog" aria-label="Enlarge ${name} scene" data-title="${name} · Sky Gardens">
+      <img src="pics/${file}.webp" width="1960" height="1225" loading="lazy" alt="${description}">${icon("zoom")}
+    </button>
+    <div class="districts" role="group" aria-label="Compare village scenes">
+      ${districts.map(([,name],i)=>`<button data-district="${i}" aria-pressed="${i===2}">${name}</button>`).join("")}
+    </div>
+  </div>`;
+}
 function home() {
   const featured=byId(heroes,"Vorrak");
   return `<section class="hero">
@@ -70,14 +87,33 @@ function home() {
     <div class="wrap">
       <div class="hero-copy">
         <h1><img src="pics/title.webp" width="1632" height="653" alt="Village Defender" fetchpriority="high"></h1>
-        <p>Build your towers. Hold the roads.<br>Keep the village bell ringing.</p>
+        <p>Hold the bridge. Face five dragons.<br>Raise a village above the clouds.</p>
         <div class="actions"><a class="button primary" href="play/">Play in Browser ${icon("arrow")}</a>${play("the-last-bell","Watch trailer")}</div>
+        <a class="beta-news" href="#guide/updates">${icon("spark")} What’s new in the iOS beta ${icon("arrow")}</a>
       </div>
     </div>
   </section>
   ${crestLine()}
+  <section class="garden" aria-labelledby="gardenTitle">
+    <div class="wrap">
+      ${gardenView()}
+      <div class="garden-copy">
+        ${label("Village prestige · iOS build 23")}
+        <h2 id="gardenTitle">The Sky Gardens</h2>
+        <p>Grow an orchard above the clouds, light the Sun Forge and watch the cliffs change with every upgrade.</p>
+        <p>Reach village level 400 and fill all 40 ranks to unlock 200 prestige levels. Everything you’ve built stays yours.</p>
+        <div class="actions">${link("guide/prestige","Explore all five buildings")}${play("sky-gardens","Watch the climb","plain")}</div>
+      </div>
+      <nav class="battle-guides" aria-label="New iOS controls in the Field Guide">
+        ${[
+          ["scouting","GaleMoth","Wave preview"],["timing","HallArsenal","Placement"],["practice","PracticeTarget","Practice"],
+          ["stats","HallMedal","Battle stats"],["saves","HallRoads","Map filters"],["settings","HallGear","Settings"]
+        ].map(([id,art,title])=>`<a href="#guide/${id}">${portrait(art)}${title}</a>`).join("")}
+      </nav>
+    </div>
+  </section>
   <a class="wrap bell-invite" href="#rescue">
-    ${portrait("BellTowerCrown")}
+    ${portrait("HallRescue")}
     <div>${label("Five playable trials")}<h2>The Rescue Bell</h2>
       <p>Take over a losing wave. Change one tower’s target to save the gate.</p></div>
     <span class="button primary">Play the trials ${icon("arrow")}</span>
@@ -115,7 +151,7 @@ function home() {
       </div>
       <div class="flight-art">${creatures.filter(c=>c.type==="Dragon").map(c=>`
         <a href="#bestiary/${c.id}" aria-label="Study ${c.name} in 3D">
-          ${portrait(c.id,c.name+" · Wave "+c.wave)}<span>Wave ${c.wave}</span>
+          ${portrait(c.id)}<strong>${c.name.split(" ")[0]}</strong><span>Wave ${c.wave}</span>
         </a>`).join("")}</div>
     </div>
   </section>
@@ -143,7 +179,7 @@ const landmarks = ["Orchard","Glowcap","Corsair","Starfall","GlassCaldera"];
 function feature(index) {
   const m=byId(maps,landmarks[index]);
   const hollow=m.id==="Orchard";
-  return `<img class="scene" src="${hollow?"pics/millbrook.webp":"atlas/"+m.id+".webp"}" alt="${hollow?"Sunrise over the watermill and bell tower of Millbrook Hollow":m.name+" from above"}" loading="lazy">
+  return `<img class="scene" width="${hollow?1881:1440}" height="${hollow?836:810}" src="${hollow?"pics/millbrook.webp":"atlas/"+m.id+".webp"}" alt="${hollow?"Sunrise over the watermill and bell tower of Millbrook Hollow":m.name+" from above"}" loading="lazy">
     <div class="wrap">
       <div class="feature-copy">${label("Map atlas · 35 battlefields")}
         <h2>${m.name}</h2>
@@ -304,8 +340,11 @@ function study(c) {
   for(const a of strip.children){
     if(a.hash==="#bestiary/"+c.id){
       a.setAttribute("aria-current","true");
-      strip.scrollLeft=a.offsetLeft-(strip.clientWidth-a.offsetWidth)/2;
     }else a.removeAttribute("aria-current");
+  }
+  for(const a of document.querySelectorAll(".bestiary .chips a")){
+    if(a.hash==="#bestiary/"+c.type)a.setAttribute("aria-current","true");
+    else a.removeAttribute("aria-current");
   }
   document.title=c.name+" · Bestiary · Village Defender";
   viewer.show(c);
@@ -366,7 +405,8 @@ function showFilm(id) {
 function search() {
   toggleMenu(false);
   const index=[
-    ...Object.entries(chapters).map(([k,title])=>[title,"Field guide","guide/"+k]),
+    ...Object.entries(chapters).map(([k,title])=>[title,"Field guide","guide/"+k,null,guideKeywords[k]]),
+    ...skyBuildings.map(([id,name,bonus])=>[name,"Sky Gardens","guide/prestige",id,bonus]),
     ...heroes.map(h=>[h.name,"Hero","heroes/"+h.id,h.id,[h.role,h.unlock??"Starter",...h.powers.flat(),h.id==="Stewcules"?"Storm Guardian":""].join(" ")]),
     ...towers.flatMap(t=>[
       [t.name,t.school,"tower/"+t.id,t.id,t.attack+" "+t.site],
@@ -401,11 +441,12 @@ function toggleMenu(open) {
 function render() {
   const [page,id,view]=location.hash.slice(1).split("/");
   const creature=page==="bestiary" && byId(creatures,id);
+  const group=page==="bestiary" && creatures.find(c=>c.type===id);
   if(viewer && page==="bestiary"){
     overlay.close();
     toggleMenu(false);
     const anchor=document.getElementById("entry-"+id);
-    if(!creature && anchor){anchor.scrollIntoView();return}
+    if(group && anchor){study(group);anchor.scrollIntoView();return}
     study(creature||byId(creatures,"CinderHare"));
     const exhibit=document.querySelector(".exhibit");
     if(exhibit.getBoundingClientRect().top< -32)exhibit.scrollIntoView();
@@ -436,7 +477,7 @@ function render() {
   if(page==="rescue")rescueBell(main.firstElementChild,id,view);
   if(page==="bestiary"){
     viewer=turntable(document.querySelector(".turntable"));
-    study(creature||byId(creatures,"CinderHare"));
+    study(creature||group||byId(creatures,"CinderHare"));
   }
   if(document.querySelector("#filter")){
     const input=document.querySelector("#filter");
@@ -497,7 +538,8 @@ document.addEventListener("click",e=>{
   }
   if(d.photo) {
     const alt=el.querySelector("img").alt;
-    modal(alt,`<img src="${d.photo}" alt="${alt}"><a href="${d.photo}" target="_blank" rel="noopener">Open full size ${icon("launch")}</a>`,"viewer");
+    const title=d.title || el.closest("figure")?.closest("article")?.querySelector("h2")?.textContent || alt;
+    modal(title,`<img src="${d.photo}" alt="${alt}"><a href="${d.photo}" target="_blank" rel="noopener">Open full size ${icon("launch")}</a>`,"viewer");
   }
   if(d.rotate){
     const btn=el.parentElement.querySelector(".expand"), img=btn.querySelector("img");
@@ -509,6 +551,16 @@ document.addEventListener("click",e=>{
   if(d.champion && el.getAttribute("aria-pressed")!=="true"){
     document.querySelector("#champion").innerHTML=showHero(byId(heroes,d.champion));
     for(const button of document.querySelectorAll("[data-champion]"))button.setAttribute("aria-pressed",String(button===el));
+  }
+  if(d.district) {
+    const panel=el.closest(".garden-view"), expand=panel.querySelector(".expand");
+    const [file,name,description]=districts[d.district];
+    const image=expand.querySelector("img");
+    image.src=expand.dataset.photo="pics/"+file+".webp";
+    image.alt=description;
+    expand.setAttribute("aria-label","Enlarge "+name+" scene");
+    expand.dataset.title=file==="Village"?"Village · Level 400":name+" · Sky Gardens";
+    for(const b of panel.querySelectorAll("[data-district]"))b.setAttribute("aria-pressed",String(b===el));
   }
   if(d.scene) {
     document.querySelector("#feature").innerHTML=feature(Number(d.scene));
