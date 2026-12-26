@@ -10,11 +10,14 @@ const films = {
   "sky-gardens": "From the village to the Sky Gardens", "the-last-bell": "The Last Bell", "five-towers": "Five new towers", spin: "Studio turntable",
   dragons: "The five dragons", "null-and-iris": "Null and Iris", bank: "Inside Crown Treasury",
   Dawnspire: "Dawnspire", Northstar: "Northstar", Jet: "Jet",
+  Battery: "Mountain Brute and Royal Salute", Grimoire: "Hungry Grimoire",
+  SpiritChorus: "Worldheart Totem", Eclipse: "Eclipse Engine",
   ...rulers
 };
-const motion = {BeaconMega:"Dawnspire", FarwatchMega:"Northstar", Jet:"Jet"};
+const motion = {BeaconMega:"Dawnspire", FarwatchMega:"Northstar", Jet:"Jet", Skywatch:"Battery",
+  RoyalSalute:"Battery", MoonLantern:"Grimoire", SpiritTotemMega:"SpiritChorus", SunDialMega:"Eclipse"};
 for (const t of towers) {
-  if (["Clockfinch","Galewing","EmberKiln","MossHall","PearlMortar","Skywatch"].includes(t.id)) {
+  if (["Clockfinch","Galewing","EmberKiln","MossHall","PearlMortar"].includes(t.id)) {
     motion[t.id+"Crown"] = t.id+"Crown";
     films[t.id+"Crown"] = t.ultimate.name;
   }
@@ -47,14 +50,17 @@ function back(href,text) {
 function crestLine() {
   return `<div class="divider" aria-hidden="true"><span>${icon("spark")}</span></div>`;
 }
+function portraitSource(id) {
+  return `portraits/${id}.webp?v=24`;
+}
 function portrait(id,alt="",lazy=true) {
   const height=["HallRescue","HallArsenal","HallRoads"].includes(id)?236:384;
-  return `<img class="portrait" src="portraits/${id}.webp${byId(creatures,id)?"?v=21":""}" alt="${alt}" width="384" height="${height}" ${lazy?'loading="lazy"':''}>`;
+  return `<img class="portrait" src="${portraitSource(id)}" alt="${alt}" width="384" height="${height}" ${lazy?'loading="lazy"':''}>`;
 }
-const arrivals = ["Quillworks","Clockfinch","CrownTreasury","Lilywell","Galewing"];
+const arrivals = ["Skywatch","RoyalSalute","SpiritTotem","MoonLantern","SunDial"];
 function towerCard(t,featured=false) {
-  const mega = featured && t.id==="CrownTreasury";
-  const category = mega ? "Bank Mega" : t.school;
+  const mega = featured && t.mega;
+  const category = mega ? "Mega" : t.school;
   return `<a class="tower-card ${mega?"special":t.school}" href="#tower/${t.id}${mega?"/Mega":""}">
     <div class="display"><div class="arch"></div>${portrait(t.id+(mega?"Mega":""),"",!featured)}</div>
     <div class="card-info">
@@ -89,7 +95,7 @@ function home() {
         <h1><img src="pics/title.webp" width="1632" height="653" alt="Village Defender" fetchpriority="high"></h1>
         <p>Hold the bridge. Face five dragons.<br>Raise a village above the clouds.</p>
         <div class="actions"><a class="button primary" href="play/">Play in Browser ${icon("arrow")}</a>${play("the-last-bell","Watch trailer")}</div>
-        <a class="beta-news" href="#guide/updates">${icon("spark")} What’s new in the iOS beta ${icon("arrow")}</a>
+        <a class="beta-news" href="#guide/updates">${icon("spark")} What’s new in iOS build 24 ${icon("arrow")}</a>
       </div>
     </div>
   </section>
@@ -98,7 +104,7 @@ function home() {
     <div class="wrap">
       ${gardenView()}
       <div class="garden-copy">
-        ${label("Village prestige · iOS build 23")}
+        ${label("Village prestige · iPhone & iPad")}
         <h2 id="gardenTitle">The Sky Gardens</h2>
         <p>Grow an orchard above the clouds, light the Sun Forge and watch the cliffs change with every upgrade.</p>
         <p>Reach village level 400 and fill all 40 ranks to unlock 200 prestige levels. Everything you’ve built stays yours.</p>
@@ -135,11 +141,11 @@ function home() {
   <section class="atlas-feature" aria-label="Featured maps" id="feature">${feature(0)}</section>
   <section class="wrap arrivals">
     <div class="section-title">
-      <div>${label("Tower spotlight")}<h2>Defenders of the realm</h2></div>
-      ${link("towers","All 28 towers")}
+      <div>${label("Tower spotlight · iOS build 24")}<h2>Defenders of the realm</h2></div>
+      ${link("towers",`All ${towers.length} towers`)}
     </div>
     <div class="lineup">${arrivals.map(id=>towerCard(byId(towers,id),true)).join("")}</div>
-    <div class="spot-links">${play("five-towers","See all five in action","plain")}<span></span><a href="books/Village-Defender-Five-Towers.pdf">${icon("book")}Five towers <small>PDF</small></a></div>
+    <div class="spot-links">${play("Battery","Brute & Salute","plain")}<span></span>${link("guide/updates","Explore build 24")}</div>
   </section>
   <section class="flight">
     <div class="wrap">
@@ -196,7 +202,7 @@ function mapCard(m) {
 }
 function collection(type) {
   const tower=type==="towers";
-  const title=tower?heading("28 families · 84 paths","Towers","Choose a tower to see its levels, compare the three paths and discover what they become when merged."):
+  const title=tower?heading(`${towers.length} families · ${towers.length*3} paths`,"Towers","Choose a tower to see its levels, compare the three paths and discover what they become when merged."):
     heading("34 campaigns · 1 quick play","Map atlas","Choose a battlefield to study its roads, get a placement tip and see who guards the final wave.");
   const tabs=tower?[...schools,"Megas"]:tiers;
   return `<section class="wrap content">${title}
@@ -257,7 +263,7 @@ function towerPage(t,choice) {
     ${back("towers","All towers")}
     <div class="tower-detail">
       <div class="model">
-        <button class="expand" data-photo="stages/${model}.webp" aria-label="Enlarge ${f.title}"><img src="stages/${model}.webp" width="512" height="512" alt="${f.title} · ${f.step}, in game">${icon("zoom")}</button>
+        <button class="expand" data-photo="stages/${model}.webp?v=24" aria-label="Enlarge ${f.title}"><img src="stages/${model}.webp?v=24" width="512" height="512" alt="${f.title} · ${f.step}, in game">${icon("zoom")}</button>
         ${turn?`<button class="flip" data-rotate="${model}">${icon("turn")}<span>Back view</span></button>`:""}
       </div>
       <div class="reading">
@@ -527,7 +533,7 @@ document.addEventListener("click",e=>{
   if(d.skin){
     const bust=el.closest(".hero-bust");
     const image=bust.querySelector("img");
-    image.src="portraits/"+d.skin+".webp";
+    image.src=portraitSource(d.skin);
     image.alt=d.skin==="Stewcules"?"Stewcules":"Stewcules in his blue Storm Guardian appearance";
     for(const button of bust.querySelectorAll("button"))button.setAttribute("aria-pressed",String(button===el));
   }
@@ -545,8 +551,8 @@ document.addEventListener("click",e=>{
   }
   if(d.rotate){
     const btn=el.parentElement.querySelector(".expand"), img=btn.querySelector("img");
-    const front=img.src.endsWith("-back.webp");
-    btn.dataset.photo=img.src="stages/"+d.rotate+(front?"":"-back")+".webp";
+    const front=new URL(img.src).pathname.endsWith("-back.webp");
+    btn.dataset.photo=img.src="stages/"+d.rotate+(front?"":"-back")+".webp?v=24";
     el.querySelector("span").textContent=front?"Back view":"Front view";
     img.alt=img.alt.split(" · ")[0]+(front?" · front view":" · back view");
   }

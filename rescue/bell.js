@@ -60,7 +60,7 @@ function rescueBell(root,id,reply) {
     </header>
     <div class="bell-cases">
       ${cases.map((c,i)=>`<a class="bell-case" href="#rescue/${c.id}">
-        <div class="bell-cover"><img src="rescue/${c.id}-cover.jpg" alt="" width="1024" height="512">
+        <div class="bell-cover"><img src="rescue/${c.id}-cover.jpg?v=24" alt="" width="1024" height="512">
           <span>${i+1} &nbsp; / &nbsp; 5</span>
           ${status(c)?`<strong>${solved(c)?status(c)==="first"?"First try":"Saved":"In progress"}</strong>`:""}
         </div>
@@ -120,7 +120,7 @@ function rescueBell(root,id,reply) {
   const angles={crossing:[90,50,90],whiteout:[160,76,0],undertow:[15,162,92,28],
     hare:[154,25,155,12,92],nightwatch:[-37,94,178,180,22,155]};
   if(!curated)board.classList.add("personal");
-  const art=curated?path+"-board.jpg":"atlas/"+c.map.id+"-mini.webp";
+  const art=curated?path+"-board.jpg?v=24":"atlas/"+c.map.id+"-mini.webp";
   function pin(t) {
     if(curated)return [c.pins[2*t.index]/10,c.pins[2*t.index+1]/10];
     // The guide atlas uses the same orthographic overview as the game.
@@ -139,7 +139,7 @@ function rescueBell(root,id,reply) {
       board.append(mark);
       if(!t.active){
         mark.className="bell-fixed";
-        mark.src="portraits/"+t.art+".webp";
+        mark.src=portraitSource(t.art);
         mark.alt=t.form.title+" · Fixed";
         continue;
       }
@@ -154,7 +154,7 @@ function rescueBell(root,id,reply) {
         mark.style.marginTop=(24*Math.sin(angle))+"px";
         mark.style.setProperty("--tilt",(angle+Math.PI)+"rad");
       } else {
-        mark.append(Object.assign(document.createElement("img"),{src:"portraits/"+t.art+".webp",alt:""}));
+        mark.append(Object.assign(document.createElement("img"),{src:portraitSource(t.art),alt:""}));
       }
     }
   }
@@ -205,7 +205,7 @@ function rescueBell(root,id,reply) {
     const tick=Math.min(outcome.ticks,c.original.ticks)-1;
     const original=tick===c.original.ticks-1?"original":"base-"+tick;
     const changed=outcome.health?"rescue":outcome.code;
-    if(curated)board.innerHTML=`<img src="${path}-${before?original:changed}.jpg" alt="${before?"Original defense":"Changed defense"} at ${format(tick)}">`;
+    if(curated)board.innerHTML=`<img src="${path}-${before?original:changed}.jpg?v=24" alt="${before?"Original defense":"Changed defense"} at ${format(tick)}">`;
     else {
       if(!board.querySelector("img"))position();
       for(const b of board.querySelectorAll("[data-tower]")){
@@ -255,12 +255,12 @@ function rescueBell(root,id,reply) {
   async function watch() {
     const replay=outcome && !before;
     const branch=replay?"rescue":"original";
-    board.innerHTML=`<video controls playsinline muted preload="metadata" aria-label="${replay?"Rescue":"Original"} replay at six times speed" poster="${path}-board.jpg" src="${path}-${branch}.mp4"></video>`;
+    board.innerHTML=`<video controls playsinline muted preload="metadata" aria-label="${replay?"Rescue":"Original"} replay at six times speed" poster="${path}-board.jpg?v=24" src="${path}-${branch}.mp4?v=24"></video>`;
     bar.innerHTML=`${button("stop",outcome?"Compare frames":"Back to board")}<span>${replay?"Rescue":"Original"} &nbsp;·&nbsp; 6×</span>`;
     const movie=board.firstChild;
     movie.onerror=()=>{
       if(!movie.isConnected)return;
-      board.innerHTML=`<img src="${path}-${branch}.jpg" alt="Replay unavailable. The defense just before the breach.">`;
+      board.innerHTML=`<img src="${path}-${branch}.jpg?v=24" alt="Replay unavailable. The defense just before the breach.">`;
       bar.querySelector("span").textContent="Still frame";
     };
     try {await movie.play()} catch {} // Native controls remain available.

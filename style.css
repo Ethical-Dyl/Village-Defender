@@ -530,11 +530,11 @@ dialog video,.viewer img{display:block;width:100%;min-height:0;max-height:70dvh;
   .arrivals .section-title .text-link{min-height:32px;font-size:.845rem;gap:.25rem;white-space:nowrap}
   .lineup,.listing,.heroes,.foes,.studio{gap:.8rem}
   .lineup,.towers{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .lineup .special{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:center;padding:0 5% 2% 2%;gap:2%}
-  .lineup .special .display{width:46%;max-width:198px}
-  .lineup .special .card-info{min-width:46%;padding-bottom:0}
-  .lineup .special .type .icon{display:inline-block}
-  .lineup .special h3{font-size:clamp(1.4rem,6.1vw,2rem)}
+  .lineup .tower-card:nth-child(3){grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:center;padding:0 5% 2% 2%;gap:2%}
+  .lineup .tower-card:nth-child(3) .display{width:46%;max-width:198px}
+  .lineup .tower-card:nth-child(3) .card-info{min-width:46%;padding-bottom:0}
+  .lineup .tower-card:nth-child(3) .type .icon{display:inline-block}
+  .lineup .tower-card:nth-child(3) h3{font-size:clamp(1.4rem,6.1vw,2rem)}
   .lineup .card-info h3,.card-info h3{font-size:clamp(1.18rem,5vw,1.6rem)}
   .card-info{padding:.8rem .4rem 1rem}
   .spot-links{gap:.5rem 1rem;flex-wrap:wrap;margin-bottom:2.25rem}

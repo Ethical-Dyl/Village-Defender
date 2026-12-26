@@ -7,7 +7,8 @@ const chapters = {
   village:"Village upgrades", prestige:"Sky Gardens & prestige", endless:"Campaign & Endless", saves:"Maps, saves & retries", settings:"Settings"
 };
 const guideKeywords = {
-  updates:"iOS TestFlight beta builds 21 22 23 Village Hall",
+  updates:"iOS TestFlight beta builds 21 22 23 24 Village Hall Skywatch Moon Lantern Mountain Brute Royal Salute Hungry Grimoire Worldheart Eclipse",
+  merges:"Quick Megas prestige favorites masks Dawn Dusk Worldheart forge",
   timing:"drag finger placement assist coverage targeting sidebar picks",
   scouting:"scout enemy details routes health defenses gate damage",
   practice:"pick wave single enemy finale",
@@ -15,7 +16,7 @@ const guideKeywords = {
   rescue:"trial order priority puzzle paste share answer retry",
   prestige:"observatory level 400 ranks XP",
   saves:"navigation favorites medals filters active unfinished maps",
-  settings:"music sound effects haptics placement assist battery frame rate fps adaptive"
+  settings:"music sound effects haptics placement assist battery frame rate fps adaptive Watch Mode Picture in Picture PiP Auto-play boss pause tower unlock"
 };
 const skyBuildings = [
   ["Windspire","Windspire","+3% tower damage against airborne enemies"],
@@ -48,7 +49,19 @@ function chapter(id) {
       ${plate("First-Peal","The Bell Tower’s first ring reaches the Ward Snail at the bridge.",1560,878)}
       <aside><b>Try a tower for free.</b> Open Practice in the Hall and choose any track. All families are available and the first three copies arrive at level 5 on different paths. Practice leaves campaign saves, XP and records alone.</aside>`,
     updates:`
-      <p>Across builds 21–23, the <a href="https://testflight.apple.com/join/bsVrftpp">iPhone and iPad beta</a> adds a second home for your village, a way to replay a loss and new tools for planning each wave.</p>
+      <h3>Build 24 · Spears, spirits & a royal salute</h3>
+      <p>In the <a href="https://testflight.apple.com/join/bsVrftpp">iPhone and iPad beta</a>, a Cyclops guards the skies and a goblin gunner takes aim at the next bend. Try them together in <a href="#guide/practice">Practice</a>.</p>
+      ${plate("Artillery","Mountain Brute with his spear and the Royal Salute gunner at his cannon.",1920,1080)}
+      <p><a href="#tower/Skywatch">Mountain Brute</a> can hit a flyer and skewer a ground enemy underneath it with one throw. Give <a href="#tower/RoyalSalute">Royal Salute</a> room to fire. The gunner leads moving targets. Tap <b>Pin spot</b> to cover a bend between the orange and mint rings, then <b>Auto aim</b> to let him choose again.</p>
+      ${play("Battery","Watch the pair defend the bridge")}
+      <p><a href="#tower/MoonLantern">Hungry Grimoire</a> sends a bat spirit after hidden enemies. Follow its flight back to the book to see which enemy it revealed.</p>
+      ${play("Grimoire","Watch the spirit hunt")}
+      <aside><b>Returning to a save?</b> Your Skywatch becomes Mountain Brute. Moon Lantern becomes Hungry Grimoire. Both keep their upgrades, picks and mastery.</aside>
+      <h3>One shrine, three places</h3>
+      <p>Forge <a href="#tower/SpiritTotem/Mega">Worldheart Totem</a> to send two masks across the map. With Spirit Chorus, an idle attacker wearing a mask can fire back toward the shrine. On <a href="#tower/SunDial/Mega">Eclipse Engine</a>, follow the glowing shadow hand to see which enemies Stolen Noon can rewind.</p>
+      ${play("SpiritChorus","See Spirit Chorus")} ${play("Eclipse","Watch Stolen Noon")}
+      <p>At Prestige 10, pin your first <a href="#guide/merges">Quick Mega</a> to build the entire recipe in one go. You can also follow an Auto-play battle in Picture in Picture with <a href="#guide/settings">Watch Mode</a>.</p>
+      <p>Playing with friends? <a href="#guide/rescue">Rescue Bell</a> now opens shared positions with Royal Salute and Worldheart. Try the updated <a href="#rescue/undertow">Under the Shell</a> trial.</p>
       <h3>Build 23 · A village in the clouds</h3>
       ${plate("Hall","The redesigned Village Hall, with its gilded sign and shortcuts to the map, towers and trials.",1920,886)}
       <p>Visit the cliffside observatory at twilight, then switch back to the river. Once your level 400 village has all 40 upgrades, <a href="#guide/prestige">prestige</a> opens 200 levels and 20 upgrades across five new buildings. You keep your existing village and saves.</p>
@@ -65,7 +78,7 @@ function chapter(id) {
       <h3><a href="#map/Orchard">Millbrook Hollow</a></h3>
       ${plate("Opening-Hollow","Galewing covers the bridge. Quillworks waits by the gate.",1660,783)}
       <p>Put <a href="#tower/Galewing">Galewing</a> at the left end of the central bridge and <a href="#tower/Quillworks">Quillworks</a> near the gate. Its default patch covers the final stretch. This leaves 40 gold.</p>
-      <p>After wave 4, spend 160 of your 260 gold on a <a href="#tower/MoonLantern">Moon Lantern</a> behind Galewing. Both return curves finished wave 5 at 100 health. Without the Lantern, a runner slipped by and left 97 health.</p>
+      <p>After wave 4, spend 160 of your 260 gold on <a href="#tower/MoonLantern">Hungry Grimoire</a> behind Galewing to reveal hidden runners. In the browser demo, use Moon Lantern here. Both return curves finished wave 5 at 100 health in the demo.</p>
       ${plate("Return-Paths","Compare the two return curves before you flip Galewing.",1600,1120)}
       <h3><a href="#map/GlassCaldera">Glass Caldera</a></h3>
       ${plate("Opening-Caldera","Lilywell supplies the Pearl Mortar on the inside bend.",1660,783)}
@@ -148,7 +161,12 @@ function chapter(id) {
       <h3>Forge a Mega</h3>
       <p>Combine three merges of the same family, nine original towers in all. Choose <b>Mega</b>, confirm the three contributors, choose a location and tap <b>Forge</b>. The forge costs another 10,000 gold.</p>
       ${table(["Family","Mega","Power"],towers.filter(t=>t.mega).map(t=>[t.name,`<a href="#tower/${t.id}/Mega">${t.mega.name}</a>`,t.mega.ability]))}
-      <aside>In Practice, choose <b>Use a merged copy</b> while previewing each contributor. Place three, then forge for free.</aside>`,
+      <aside>In Practice, choose <b>Use a merged copy</b> while previewing each contributor. Place three, then forge for free.</aside>
+      <h3>Move Worldheart’s masks</h3>
+      <p>Forge three Solar Idols into <a href="#tower/SpiritTotem/Mega">Worldheart Totem</a>. Dawn and Dusk seek out two well-spaced attackers. Between waves, tap a mask and a highlighted tower to move it for free. Tap the other host to swap masks or <b>Recall</b> to bring one home.</p>
+      <h3>Quick Megas</h3>
+      <p>You earn a permanent favorite slot every ten <a href="#guide/prestige">prestige levels</a> from 10 through 60. Open <b>Megas → Pin a Mega</b> in battle or <b>Quick Megas</b> in Sky Gardens. Pick a family and tap <b>Done</b>.</p>
+      <p>Tap or drag a favorite and check the price before you <b>Forge</b>. Use it as often as you like. Each placement costs the full recipe of nine level 5 towers, three merges and the forge, with any remaining discounts. Cancel a preview for free.</p>`,
     treasury:`
       <p>Build a <a href="#tower/CrownTreasury">Crown Treasury</a> for 340 gold on dry ground. Each bank pays separately after a full wave. A vault placed during combat or tactical pause starts earning on the next wave.</p>
       <p>Level 1 earns 30 gold, level 2 earns 45. At level 3, decide whether you prefer steady income, savings interest or tolls. These base payouts exclude boosts and mastery.</p>
@@ -162,12 +180,12 @@ function chapter(id) {
       <p>Open <b>Towers</b> in the Hall. Pick a family, a path and a rank. Switch between <b>Current</b> and <b>Preview</b> to compare a single enemy with a pack. Support towers train beside a Beacon.</p>
       <h3>Where the XP goes</h3>
       <p>Defeats pay 6 XP, assists pay 3 and bosses pay five times as much. Each qualifying Crown Treasury payout earns 12 XP per contributing vault. The three paths split credit evenly until level 3. From then on, XP goes to the chosen path.</p>
-      <p>Each of the 84 paths has its own balance, shared across maps and copies. Merged attacks keep earning on their original paths. A merged Plasma Portal splits each crossing between the three.</p>
+      <p>Each of the ${towers.length*3} paths has its own balance, shared across maps and copies. Merged attacks keep earning on their original paths. A merged Plasma Portal splits each crossing between the three.</p>
       <h3>Learn a rank</h3>
       <p>Tap <b>Learn</b> to spend 90, then 270, then 600 path XP. The permanent bonuses apply once a tower specializes. In-battle upgrades still cost gold.</p>
       <aside>For a support experiment, place <a href="#tower/SpiritTotem">Spirit Totem</a> near an attacker. Its range boosts stack up to 100%, speed and damage up to 75% each. Select the attacker to see which bonuses are active.</aside>`,
     village:`
-      <p>You start with 19 tower families. After waves 10 and 20, and after the final boss briefing, pick an unlock until all nine remaining families are yours. The choice is permanent across campaigns.</p>
+      <p>You start with ${towers.filter(t=>!t.unlock).length} tower families. After waves 10 and 20, and after the final boss briefing, pick an unlock until all nine remaining families are yours. The choice is permanent across campaigns.</p>
       ${plate("VillageHall","The village at level 400. Tap the selected district below the island to see its upgrades.",1920,886)}
       <h3>Improve the village</h3>
       <p>Win on three different campaign tracks to claim the Workshop, Watchtower and Shrine in your chosen order. They discount the first level 2 purchase by 10%, extend attacking tower reach by 3% and shorten ability cooldowns by 5% in future battles.</p>
@@ -191,6 +209,7 @@ function chapter(id) {
       <p>Every tenth prestige level gives you one upgrade. Each rank changes the scenery and adds the following bonus to new campaign runs.</p>
       <ul class="sky-ranks">${skyBuildings.map(([id,name,bonus])=>`<li>${portrait(id)}<div><b>${name}</b>${bonus}</div></li>`).join("")}</ul>
       <p>Active battles and their retries keep their original bonuses. You can change the view in the Hall without changing those bonuses. Practice and Rescue Bell keep their own rules.</p>
+      <p>Prestige 10 through 60 also gives you one <a href="#guide/merges">Quick Mega</a> favorite every ten levels. These slots cost no garden points.</p>
       <h3>The climb to level 200</h3>
       <p>The first level costs 1,000 XP. The price rises by 500 XP every 40 levels, up to 3,000 XP per level. Reaching level 200 takes 397,000 XP and gives you all 20 ranks.</p>
       ${plate("Prestige","Fully upgraded Sky Gardens. The last rank brings the Sky Orchard harvest to 60 gold every fifth wave.",1920,886)}
@@ -206,6 +225,12 @@ function chapter(id) {
       ${link("bestiary/Dragon","Study the five dragons")}`,
     settings:`
       <p>Open <b>Settings</b> in the Village Hall or pause a campaign. Your choices apply across maps.</p>
+      <h3>Watch Mode</h3>
+      <p>On a supported iPhone or iPad, open <b>Watch Mode</b> and turn on <b>Picture in Picture</b>. It starts off. Resume combat with <b>Auto-play</b> on and close any open panels. When <b>Swipe Home</b> appears, swipe Home or tap the small map beside Auto-play.</p>
+      ${plate("Watch","Watch Mode follows the fight and keeps health, wave, gold and speed in view.",960,540)}
+      <p>Choose when to pause. By default, the battle stops at 10 HP or less, before a fatal hit, before a boss or dragon and at a tower unlock. <b>Choose later</b> saves your tower picks until you return. <b>Allow defeat</b> lets a fatal hit land.</p>
+      <p>Tap <b>Restore Full Screen</b> to take over. Returning or closing the window pauses combat. Turn on <b>Reduced effects</b> for a steady view of the whole map.</p>
+      <h3>Sound, controls & display</h3>
       ${plate("Settings","Set music and sound effects independently, from silent to full volume.")}
       <ul>
         <li><b>Placement assist</b> looks for valid ground near the end of a drag. Tap to choose an exact spot with either setting.</li>
@@ -313,6 +338,10 @@ function heroPage() {
 }
 function library() {
   const videos = [
+    ["Battery","0:16","Follow the Cyclops’s spear and the goblin’s shell across the mill bridge."],
+    ["Grimoire","0:10","A bat spirit bites a hidden foe and returns to its book."],
+    ["SpiritChorus","0:12","Dawn and Dusk bring distant defenders into the shrine’s fight."],
+    ["Eclipse","0:09","Follow the shadow hand as Stolen Noon winds a wave back."],
     ["sky-gardens","0:15","Watch the river village give way to the observatory, then see all five terraces in bloom."],
     ["the-last-bell","1:12","The village at dusk, from the first warning to the dragon’s arrival."],
     ["five-towers","0:40","Five close encounters, from Dragonvault’s payout to Galewing’s return pass."],
@@ -323,7 +352,7 @@ function library() {
   ];
   const books=[
     ["Champions","Champions of Millbrook","8 pages · 5.3 MB","Hero guide","A profile for every hero, with unlock requirements, deployment costs and abilities at levels 1, 3, 10 and 20.","Vorrak"],
-    ["Five-Towers","Five new towers","17 pages · 46 MB","Current guide","Five designs, two opening strategies, all twelve new paths and the original art studies.","CrownTreasuryMega"],
+    ["Five-Towers","Five new towers","17 pages · 46 MB","Tower guide","Five designs, two opening strategies, all twelve new paths and the original art studies.","CrownTreasuryMega"],
     ["Field-Guide","The original field guide","35 pages · 13 MB","Design archive","Early proposals for the campaign, maps and Mega towers. Some of these plans changed during development.","BellTower"],
     ["Heroes","Null & Iris","10 pages · 8 MB","Design archive","An early playtest and hero concepts. In the current roster Null is a hero and Iris belongs to Arcane.","Null"]
   ];

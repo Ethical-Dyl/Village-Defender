@@ -2,7 +2,7 @@
 
 # Village Defender
 
-[**Play in your browser →**](https://ethical-dyl.github.io/Village-Defender/play/) · [Open the field guide](https://ethical-dyl.github.io/Village-Defender/) · [What’s new in builds 21–23](https://ethical-dyl.github.io/Village-Defender/#guide/updates) · [Join the Beta on TestFlight](https://testflight.apple.com/join/bsVrftpp) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
+[**Play in your browser →**](https://ethical-dyl.github.io/Village-Defender/play/) · [Open the field guide](https://ethical-dyl.github.io/Village-Defender/) · [What’s new in iOS build 24](https://ethical-dyl.github.io/Village-Defender/#guide/updates) · [Join the Beta on TestFlight](https://testflight.apple.com/join/bsVrftpp) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
 
 A single-player tower defense game for iPhone and iPad. Start with a bell and a sun lens beside the river. Follow the road across 35 battlefields, forge three towers into one, and protect the village against the five dragons of Endless.
 
@@ -10,6 +10,9 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 
 | Plan your defense | What you’ll find |
 | --- | --- |
+| [Build 24](https://ethical-dyl.github.io/Village-Defender/#guide/updates) | Meet Mountain Brute, Royal Salute and Hungry Grimoire. Watch Worldheart Totem and Eclipse Engine in action. |
+| [Watch Mode](https://ethical-dyl.github.io/Village-Defender/#guide/settings) | Follow an Auto-play battle in Picture in Picture and set pause rules. |
+| [Quick Megas](https://ethical-dyl.github.io/Village-Defender/#guide/merges) | Pin favorite Megas starting at Prestige 10. Each placement costs the full recipe. |
 | [Sky Gardens](https://ethical-dyl.github.io/Village-Defender/#guide/prestige) | Compare the village and the observatory at twilight, explore all five buildings and see how prestige works. |
 | [Wave preview](https://ethical-dyl.github.io/Village-Defender/#guide/scouting) | Scout enemy routes, inspect a creature while paused and check [road coverage](https://ethical-dyl.github.io/Village-Defender/#guide/timing) before you build. |
 | [Practice](https://ethical-dyl.github.io/Village-Defender/#guide/practice) | Choose any wave from 1 to 1,000,000, jump to a finale or test one enemy. |
@@ -17,7 +20,7 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 | [Maps and settings](https://ethical-dyl.github.io/Village-Defender/#guide/saves) | Star maps, filter active saves and missing medals, and tune [sound, placement and display settings](https://ethical-dyl.github.io/Village-Defender/#guide/settings). |
 | [Rescue Bell](https://ethical-dyl.github.io/Village-Defender/#rescue) | Five playable one-move defenses. Change a single tower’s target, compare the two outcomes, and share your solution. |
 | [Field guide](https://ethical-dyl.github.io/Village-Defender/#guide) | The first battle, [two opening strategies](https://ethical-dyl.github.io/Village-Defender/#guide/openings), gold, mastery and local saves |
-| [Towers](https://ethical-dyl.github.io/Village-Defender/#towers) | 28 families, 84 upgrade paths, 28 merges and five Megas with in-game models and prices |
+| [Towers](https://ethical-dyl.github.io/Village-Defender/#towers) | 29 families, 87 upgrade paths, 29 merges and six Megas with in-game models and prices |
 | [Map atlas](https://ethical-dyl.github.io/Village-Defender/#maps) | Road layouts, placement tips and three views of each battlefield |
 | [Heroes](https://ethical-dyl.github.io/Village-Defender/#heroes) | Seven heroes, their powers and [how to recruit them](https://ethical-dyl.github.io/Village-Defender/#guide/recruit) |
 | [3D Bestiary](https://ethical-dyl.github.io/Village-Defender/#bestiary) | Rotate and pause 19 animated models, step through [the Cinder Hare’s leap](https://ethical-dyl.github.io/Village-Defender/#bestiary/CinderHare), replay boss entrances and study [the five dragons](https://ethical-dyl.github.io/Village-Defender/#bestiary/Dragon) |
@@ -56,6 +59,14 @@ Holy Priest, Null and Stewcules are always available. Defeat five dragons of eac
 In the [TestFlight beta](https://testflight.apple.com/join/bsVrftpp), choose **Practice** to try any hero for free. Tap **Field Guide** in the Village Hall to open the handbook in your browser.
 
 ## Tower spotlight
+
+[![Mountain Brute and Royal Salute](pics/Artillery.webp)](https://ethical-dyl.github.io/Village-Defender/#guide/updates)
+
+[Mountain Brute](https://ethical-dyl.github.io/Village-Defender/#tower/Skywatch) throws a spear through a flyer and into the enemy below. [Royal Salute](https://ethical-dyl.github.io/Village-Defender/#tower/RoyalSalute) can lead a moving target or hold fire for a bend you pick. [Hungry Grimoire](https://ethical-dyl.github.io/Village-Defender/#tower/MoonLantern) sends a spirit to bite hidden enemies and reveal them to the rest of your defense.
+
+[Watch the new pair](films/Battery.mp4) · [Follow the spirit](films/Grimoire.mp4) · [See Worldheart’s masks](films/SpiritChorus.mp4) · [Watch the Eclipse Engine rewind a wave](films/Eclipse.mp4)
+
+### Five more towers to try
 
 [![Quillworks, Clockfinch, Dragonvault, Lilywell and Galewing](pics/Showcase.webp)](https://ethical-dyl.github.io/Village-Defender/#library)
 

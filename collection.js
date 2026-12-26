@@ -235,16 +235,16 @@ const towers = [
   },
   {
     "id": "MoonLantern",
-    "name": "Moon Lantern",
+    "name": "Hungry Grimoire",
     "price": 160,
     "second": 120,
-    "attack": "Spirit moths reveal hidden enemies and leave a glowing mark that other towers can follow.",
+    "attack": "A bat spirit hunts hidden foes first. It bites, reveals its prey and flies back to the book.",
     "paths": [
       {
-        "name": "Moon Observatory",
-        "three": "A silver dome sends moths farther along the path.",
-        "four": "Its light follows a revealed group around a bend.",
-        "ability": "Moonrise",
+        "name": "Soul Seeker",
+        "three": "The spirit hunts 25% farther from the book.",
+        "four": "A bite reveals its prey for 6.4 seconds.",
+        "ability": "All-seeing eye",
         "action": "Reveal hidden enemies on every road at once.",
         "rule": "Revealing a hidden enemy would let a tower hit it now.",
         "prices": [
@@ -254,11 +254,11 @@ const towers = [
         ]
       },
       {
-        "name": "Moth Garden",
-        "three": "A ring of lanterns draws a cloud of moths to the first returning enemy.",
-        "four": "The cloud passes its glow to the nearest companion.",
-        "ability": "Luminous trail",
-        "action": "Light the footprints of a group so nearby towers can follow its next dash.",
+        "name": "Brood Binder",
+        "three": "Each bite reveals nearby enemies too.",
+        "four": "A second spirit bites a nearby foe for 60% damage.",
+        "ability": "Night hunt",
+        "action": "Reveal every Veil Fox in range for 8 seconds.",
         "rule": "A group of Veil Foxes is about to dash.",
         "prices": [
           224,
@@ -267,12 +267,12 @@ const towers = [
         ]
       },
       {
-        "name": "Dream Shrine",
-        "three": "A hanging crescent turns a fading mark into a brief slow.",
-        "four": "Enemies leaving a dash stumble when they touch the crescent’s light.",
-        "ability": "Still night",
-        "action": "Delay the next dash or sprint of every marked creature.",
-        "rule": "A marked enemy starts winding up for a dash or sprint.",
+        "name": "Gravebite",
+        "three": "A cold bite slows its prey for 1.2 seconds.",
+        "four": "Each bite also stops its prey for half a second.",
+        "ability": "Hush",
+        "action": "Silence and slow all revealed enemies in range.",
+        "rule": "A revealed hare or fox is in range.",
         "prices": [
           272,
           448,
@@ -281,9 +281,9 @@ const towers = [
       }
     ],
     "ultimate": {
-      "name": "Moon Palace",
-      "ability": "Dream tide",
-      "action": "Reveal, silence and hold every enemy in the moonlight.",
+      "name": "Devourer’s Codex",
+      "ability": "Soul feast",
+      "action": "Reveal, silence and hold every foe in range as the spirits descend.",
       "rule": "A group of 3, an armored enemy, a boss or a threat near the gate."
     },
     "school": "Support",
@@ -577,18 +577,18 @@ const towers = [
   },
   {
     "id": "Skywatch",
-    "name": "Skywatch",
+    "name": "Mountain Brute",
     "price": 340,
     "second": 240,
-    "attack": "Trained falcons intercept flying enemies and chase them beyond the tower’s usual reach.",
+    "attack": "A one-eyed Cyclops skewers flyers and one ground enemy beneath them. Pair him with Reef Choir.",
     "paths": [
       {
-        "name": "Falcon Keep",
-        "three": "A diving perch lets returning falcons swoop over the ground.",
-        "four": "A successful swoop shortens the return flight.",
-        "ability": "Dive",
-        "action": "Send the whole flock down onto one ground target.",
-        "rule": "A ground enemy is nearing the gate and no flyers need pursuit.",
+        "name": "Titanbreaker",
+        "three": "Throw at ground enemies when the sky is clear.",
+        "four": "Recover faster after a ground throw.",
+        "ability": "Earthsplitter",
+        "action": "Drive a heavy spear into one ground target.",
+        "rule": "A ground enemy nears the gate with no flyers in reach.",
         "prices": [
           264,
           440,
@@ -596,12 +596,12 @@ const towers = [
         ]
       },
       {
-        "name": "Wind Roost",
-        "three": "A weather vane directs falcons toward the fastest flyers.",
-        "four": "A falcon can pass its target to another bird before returning.",
+        "name": "Hundred Hands",
+        "three": "Hunt the fastest flyers first.",
+        "four": "Throw spears in quicker succession.",
         "ability": "Headwind",
-        "action": "Turn the flock into a moving barrier that slows incoming flyers.",
-        "rule": "At least two approaching flyers can be slowed together.",
+        "action": "Drive flyers back and slow them for six seconds.",
+        "rule": "At least two flyers are in reach.",
         "prices": [
           248,
           384,
@@ -609,12 +609,12 @@ const towers = [
         ]
       },
       {
-        "name": "Eagle’s Rest",
-        "three": "An enormous nest houses one eagle that carries light flyers away.",
-        "four": "The eagle drops captives at the previous bend.",
+        "name": "Sky Hunter",
+        "three": "Hook flyers and drag them to the ground.",
+        "four": "Pull light flyers back toward the last bend.",
         "ability": "Forced landing",
-        "action": "Ground a chosen flyer where nearby land towers can reach it.",
-        "rule": "A flyer crosses a landing within reach of ground defenses.",
+        "action": "Pin a flyer to the road and expose it to allies.",
+        "rule": "A flyer passes within reach of ground defenses.",
         "prices": [
           300,
           460,
@@ -623,9 +623,9 @@ const towers = [
       }
     ],
     "ultimate": {
-      "name": "Sky Palace",
-      "ability": "Starfall flock",
-      "action": "Call a flock to strike the pack and ground flying enemies.",
+      "name": "Atlas the Skybreaker",
+      "ability": "Bring Down the Sky",
+      "action": "Rain spears onto the pack and ground every flyer in reach.",
       "rule": "A group of 3, an armored enemy, a boss or a threat near the gate."
     },
     "school": "Vanguard",
@@ -1110,7 +1110,13 @@ const towers = [
     },
     "school": "Support",
     "unlock": false,
-    "site": "Dry ground"
+    "site": "Dry ground",
+    "mega": {
+      "name": "Worldheart Totem",
+      "ability": "Spirit Chorus",
+      "action": "Two masks carry Solar Idol auras. For 8 s, idle hosts fire at enemies near the shrine.",
+      "rule": "When enemies enter the shrine’s aura, idle hosts join the fight for 8 s."
+    }
   },
   {
     "id": "Silkspan",
@@ -1624,6 +1630,63 @@ const towers = [
     "school": "Vanguard",
     "unlock": false,
     "site": "Dry ground"
+  },
+  {
+    "id": "RoyalSalute",
+    "name": "Royal Salute",
+    "price": 440,
+    "second": 280,
+    "attack": "A goblin gunner leads ground targets. Pin a road bend to shell it as enemies arrive. Cannot fire up close.",
+    "paths": [
+      {
+        "name": "Powder Monkey",
+        "three": "Reload 20% sooner.",
+        "four": "Reload 36% sooner.",
+        "ability": "Triple salute",
+        "action": "Fire three shells in quick succession.",
+        "rule": "A pair, a boss or a group enters range.",
+        "prices": [
+          310,
+          505,
+          790
+        ]
+      },
+      {
+        "name": "Siegebreaker",
+        "three": "Hit armored enemies 50% harder.",
+        "four": "Deal double damage against armor.",
+        "ability": "King’s ransom",
+        "action": "Burst wards and break one armor layer before the blast.",
+        "rule": "A shielded or armored foe or boss is in range.",
+        "prices": [
+          345,
+          540,
+          860
+        ]
+      },
+      {
+        "name": "Thunderclap",
+        "three": "Increase the blast radius to 1.8.",
+        "four": "Increase the blast radius to 2.2.",
+        "ability": "Rattle the ranks",
+        "action": "Stun enemies in the blast. Bosses recover sooner.",
+        "rule": "Three foes or a boss enter range.",
+        "prices": [
+          325,
+          515,
+          810
+        ]
+      }
+    ],
+    "ultimate": {
+      "name": "King’s Battery",
+      "ability": "Royal barrage",
+      "action": "Fire three wide blasts that break defenses and stun the pack.",
+      "rule": "A group of 3, a boss, an armored foe or a threat near the gate."
+    },
+    "school": "Vanguard",
+    "unlock": false,
+    "site": "Dry ground"
   }
 ];
 
@@ -1634,7 +1697,7 @@ const maps = [
     "tier": "Beginner",
     "roads": "1 road",
     "boss": "ThornQueen",
-    "tip": "Stand Galewing at the left end of the bridge. Aim Quillworks at the final stretch. A Moon Lantern behind Galewing will expose the first hidden runners."
+    "tip": "Stand Galewing at the left end of the bridge. Aim Quillworks at the final stretch. A Hungry Grimoire behind Galewing will reveal the first hidden runners."
   },
   {
     "id": "Honeyglass",
@@ -1786,7 +1849,7 @@ const maps = [
     "tier": "Advanced",
     "roads": "XL · 2 roads",
     "boss": "Ashwing",
-    "tip": "Use the space between the two winding tracks to cover more road. Give Skywatch a clear shot at Ashwing above the railway."
+    "tip": "Use the space between the two winding tracks to cover more road. Give Mountain Brute a clear shot at Ashwing above the railway."
   },
   {
     "id": "Frostglass",
@@ -1959,7 +2022,7 @@ const creatures = [
     "type": "Enemy",
     "gold": 6,
     "loss": 3,
-    "tip": "Gale Moths fly between brief landings. Skywatch can pursue one beyond its usual reach.",
+    "tip": "Gale Moths fly between brief landings. Put Mountain Brute where a spear can hit a moth and a ground enemy beneath it.",
     "trait": "Flying",
     "hp": 28,
     "counters": [
@@ -1973,7 +2036,7 @@ const creatures = [
     "type": "Enemy",
     "gold": 10,
     "loss": 3,
-    "tip": "The fox slips out of sight between stops. Place a Moon Lantern before your busiest bend to light the way.",
+    "tip": "The fox slips out of sight between stops. Place a Hungry Grimoire ahead of your busiest bend to reveal the fox.",
     "trait": "Hidden",
     "hp": 44,
     "counters": [
