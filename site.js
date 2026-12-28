@@ -95,11 +95,21 @@ function home() {
         <h1><img src="pics/title.webp" width="1632" height="653" alt="Village Defender" fetchpriority="high"></h1>
         <p>Hold the bridge. Face five dragons.<br>Raise a village above the clouds.</p>
         <div class="actions"><a class="button primary" href="play/">Play in Browser ${icon("arrow")}</a>${play("the-last-bell","Watch trailer")}</div>
-        <a class="beta-news" href="#guide/updates">${icon("spark")} What’s new in iOS build 24 ${icon("arrow")}</a>
+        <a class="beta-news" href="#guide/updates">${icon("spark")} Explore the build 32 preview ${icon("arrow")}</a>
       </div>
     </div>
   </section>
   ${crestLine()}
+  <section class="wrap next-build" aria-labelledby="previewTitle">
+    <div class="section-title">
+      <div>${label("Build 32 · In testing")}<h2 id="previewTitle">The Daily Bell</h2></div>
+      ${link("guide/updates","See what’s new")}
+    </div>
+    <div class="preview-row">
+      <div>${dailyCard()}${link("guide/daily","How the Daily Bell works")}</div>
+      ${previewLinks()}
+    </div>
+  </section>
   <section class="garden" aria-labelledby="gardenTitle">
     <div class="wrap">
       ${gardenView()}
@@ -141,11 +151,11 @@ function home() {
   <section class="atlas-feature" aria-label="Featured maps" id="feature">${feature(0)}</section>
   <section class="wrap arrivals">
     <div class="section-title">
-      <div>${label("Tower spotlight · iOS build 24")}<h2>Defenders of the realm</h2></div>
+      <div>${label("Tower spotlight")}<h2>Defenders of the realm</h2></div>
       ${link("towers",`All ${towers.length} towers`)}
     </div>
     <div class="lineup">${arrivals.map(id=>towerCard(byId(towers,id),true)).join("")}</div>
-    <div class="spot-links">${play("Battery","Brute & Salute","plain")}<span></span>${link("guide/updates","Explore build 24")}</div>
+    <div class="spot-links">${play("Battery","Brute & Salute","plain")}<span></span>${link("guide/synergy","Find tower partners")}</div>
   </section>
   <section class="flight">
     <div class="wrap">
@@ -402,7 +412,7 @@ function modal(title,html,mode) {
   if(!overlay.open)overlay.showModal();
 }
 function showFilm(id) {
-  const source="films/"+id+".mp4"+(Object.hasOwn(rulers,id)?"?v=21":"");
+  const source="films/"+id+".mp4"+(id==="Grimoire"?"?v=32":Object.hasOwn(rulers,id)?"?v=21":"");
   modal(films[id],`<video controls playsinline autoplay preload="metadata" src="${source}" aria-label="${films[id]}">
     ${id==="the-last-bell"?'<track kind="captions" label="English" srclang="en" src="films/the-last-bell.vtt">':""}</video>
     <div class="video-links">${id==="five-towers"?["Dragonvault","Clockfinch","Lilywell","Quillworks","Galewing"].map((t,i)=>`<button data-start="${i*8}">${t}</button>`).join(""):""}
@@ -505,7 +515,7 @@ function render() {
   const anchor=headingId?document.getElementById("entry-"+headingId):null;
   if(history.state?.y && document.querySelector("#filter"))window.scrollTo(0,history.state.y);
   else if(anchor)anchor.scrollIntoView();
-  else if (page==="guide"&&id&&window.innerWidth<=800) main.querySelector("article").scrollIntoView();
+  else if (page==="guide"&&id&&window.innerWidth<=800) main.querySelector(".pages").scrollIntoView();
   else window.scrollTo(0,0);
 }
 navToggle.onclick=()=>toggleMenu(navToggle.getAttribute("aria-expanded")!=="true");
@@ -529,6 +539,7 @@ document.addEventListener("click",e=>{
     if(el.hash===location.hash){e.preventDefault();render()}
     return;
   }
+  if(el.matches(".chapter-toggle"))el.setAttribute("aria-expanded",String(el.getAttribute("aria-expanded")!=="true"));
   const d=el.dataset;
   if(d.skin){
     const bust=el.closest(".hero-bust");

@@ -68,7 +68,7 @@ function rescueBell(root,id,reply) {
           <span>${c.hp} HP &nbsp;·&nbsp; ${c.outcomes.size-1} possible orders</span></div>${icon("arrow")}</div>
         </a>`).join("")}
     </div>
-    <p class="bell-note">Keep trying as often as you like. A hint or a missed order counts as practice. Progress stays in this browser when local storage is available.</p>`;
+    <p class="bell-note">Keep trying as often as you like. A hint or a missed order counts as practice. Progress stays in this browser when local storage is available. <a href="#guide/daily">Preview today’s Daily Bell in build 32</a>.</p>`;
     return;
   }
   const index=cases.findIndex(c=>c.id===id);
