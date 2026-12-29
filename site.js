@@ -95,16 +95,18 @@ function home() {
         <h1><img src="pics/title.webp" width="1632" height="653" alt="Village Defender" fetchpriority="high"></h1>
         <p>Hold the bridge. Face five dragons.<br>Raise a village above the clouds.</p>
         <div class="actions"><a class="button primary" href="play/">Play in Browser ${icon("arrow")}</a>${play("the-last-bell","Watch trailer")}</div>
-        <a class="beta-news" href="#guide/updates">${icon("spark")} Explore the build 32 preview ${icon("arrow")}</a>
+        <a class="beta-news" href="#guide/updates">${icon("spark")} What’s new in build 26 ${icon("arrow")}</a>
       </div>
     </div>
   </section>
   ${crestLine()}
   <section class="wrap next-build" aria-labelledby="previewTitle">
     <div class="section-title">
-      <div>${label("Build 32 · In testing")}<h2 id="previewTitle">The Daily Bell</h2></div>
-      ${link("guide/updates","See what’s new")}
+      <div>${label("Build 26 · TestFlight")}<h2 id="previewTitle">Village League</h2></div>
+      ${link("guide/league","How to join the League")}
     </div>
+    <p class="league-intro">Three weekly challenges on iPhone and iPad. Open League in the Village Hall to browse standings or join this week’s competition.</p>
+    ${leagueBoards()}
     <div class="preview-row">
       <div>${dailyCard()}${link("guide/daily","How the Daily Bell works")}</div>
       ${previewLinks()}
@@ -195,19 +197,19 @@ const landmarks = ["Orchard","Glowcap","Corsair","Starfall","GlassCaldera"];
 function feature(index) {
   const m=byId(maps,landmarks[index]);
   const hollow=m.id==="Orchard";
-  return `<img class="scene" width="${hollow?1881:1440}" height="${hollow?836:810}" src="${hollow?"pics/millbrook.webp":"atlas/"+m.id+".webp"}" alt="${hollow?"Sunrise over the watermill and bell tower of Millbrook Hollow":m.name+" from above"}" loading="lazy">
+  return `<img class="scene" width="${hollow?1881:1440}" height="${hollow?836:810}" src="${hollow?"pics/millbrook.webp":"atlas/"+m.id+".webp?v=26"}" alt="${hollow?"Sunrise over the watermill and bell tower of Millbrook Hollow":m.name+" from above"}" loading="lazy">
     <div class="wrap">
       <div class="feature-copy">${label("Map atlas · 35 battlefields")}
         <h2>${m.name}</h2>
         <p>${hollow?"The Thorn Queen is coming for the bridge. Start with 520 gold and all 28 towers unlocked. Can you hold out for 50 waves?":m.tip}</p>
         <div class="actions">${hollow?`<a class="button primary" href="play/">${icon("play")}Play in Browser</a>${link("map/Orchard","Study the map")}`:`<a class="button primary" href="#map/${m.id}">${icon("map")}Explore map</a>${link("maps","All maps")}`}</div>
       </div>
-      <div class="scenes">${landmarks.map((id,i)=>`<button data-scene="${i}" aria-label="Show ${byId(maps,id).name}" aria-pressed="${index===i}"><img alt="" loading="lazy" src="atlas/${id}-mini.webp"></button>`).join("")}</div>
+      <div class="scenes">${landmarks.map((id,i)=>`<button data-scene="${i}" aria-label="Show ${byId(maps,id).name}" aria-pressed="${index===i}"><img alt="" loading="lazy" src="atlas/${id}-mini.webp?v=26"></button>`).join("")}</div>
     </div>`;
 }
 function mapCard(m) {
   return `<a class="map-card" href="#map/${m.id}">
-    <img class="map-img" loading="lazy" width="800" height="432" src="atlas/${m.id}-mini.webp" alt="">
+    <img class="map-img" loading="lazy" width="800" height="432" src="atlas/${m.id}-mini.webp?v=26" alt="">
     <div>${label(m.tier+" · "+m.roads)}<h3>${m.name}${icon("arrow")}</h3></div></a>`;
 }
 function collection(type) {
@@ -305,7 +307,7 @@ function pagination(list,item,prefix) {
 function mapPage(m,choice) {
   const views={"":"Overview","Close":"Close-up","Portrait":"Portrait"};
   const view=Object.hasOwn(views,choice)?choice:"";
-  const asset="atlas/"+m.id+(view?"-"+view:"")+".webp";
+  const asset="atlas/"+m.id+(view?"-"+view:"")+".webp?v=26";
   const [width,height]=view==="Portrait"?[684,1216]:view==="Close"?[1152,648]:[1440,810];
   return `<article class="wrap content detail map-detail">
     ${back("maps","Map atlas")}
@@ -320,6 +322,7 @@ function mapPage(m,choice) {
       <div>${label(m.boss?"Regional finale":"Quick play · Normal")}<h3>${rulers[m.boss]||"Ward Snail & Slate Tortoise"}</h3>
       ${m.boss?play(m.boss,"Watch introduction","plain"):link("guide","Try the opening")}</div>
     </div>
+    ${link("guide/relay","How to earn this map’s Gilded Crest")}
     ${pagination(maps,m,"map")}
   </article>`;
 }

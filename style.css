@@ -269,6 +269,56 @@ footer{background:var(--deep);border-top:1px solid #c6974c42}
 /* Build preview and the daily Rescue Bell position */
 .next-build{padding-block:clamp(2.2rem,4vw,4rem) clamp(2.2rem,3.5vw,3.5rem)}
 .next-build .section-title{align-items:end}
+.league-intro{max-width:64ch;font-size:1.12rem;line-height:1.6}
+.league-boards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.8rem,1.6vw,1.5rem);margin-block:1.45rem}
+.league-boards>div{display:flex;align-items:center;overflow:hidden;border:1px solid var(--rim);border-radius:var(--radius);background:linear-gradient(120deg,#1e3948,#0d1f2f);container-type:inline-size}
+.league-boards img{width:40%;aspect-ratio:1;object-fit:cover;flex:none}
+.league-boards>div>div{padding:.75rem clamp(.75rem,5cqi,1.3rem)}
+.league-boards b,.award-goal b{display:block;color:var(--paper);font:500 clamp(1.22rem,7.2cqi,1.82rem)/1.16 var(--serif);letter-spacing:-.028em}
+.league-boards small,.award-goal small{display:block;margin-top:.4rem;font-size:clamp(.92rem,4.15cqi,1.03rem);line-height:1.44;color:var(--body)}
+.next-build .league-boards{margin-bottom:clamp(2rem,4vw,3rem)}
+.pages .league-boards>div{display:block}
+.pages .league-boards img{width:100%}
+.pages .league-boards>div>div{padding:1rem}
+.pages .league-boards b{font-size:clamp(1.3rem,10cqi,1.72rem)}
+.award-book{margin-top:1.5rem;border-block:1px solid var(--line)}
+.award-book details+details{border-top:1px solid var(--rim)}
+.award-book summary{display:flex;align-items:center;gap:.7rem;cursor:pointer;padding:1rem .25rem;color:var(--paper);font:500 clamp(1.25rem,5cqi,1.72rem)/1.2 var(--serif);list-style:none}
+.award-book summary::-webkit-details-marker{display:none}
+.award-book summary span{margin-left:auto;color:var(--gold);font:600 .93rem/1.34 "DM Sans",sans-serif;text-align:right}
+.award-book summary::after{content:"";width:.38em;height:.38em;border:solid var(--gold);border-width:0 2px 2px 0;rotate:45deg;margin:0 .35rem .22em;flex:none}
+.award-book details[open] summary::after{rotate:225deg;margin-block:.22em 0}
+.award-book summary:hover{color:var(--gold)}
+.award-goal{display:grid;align-items:center;grid-template-columns:clamp(3.1rem,14cqi,5rem) minmax(0,1fr) auto;gap:clamp(.6rem,3cqi,1.15rem);padding:.95rem .3rem;border-top:1px solid var(--rim)}
+.award-goal svg{display:block;width:100%;aspect-ratio:1;overflow:hidden}
+.award-goal strong{color:var(--gold);font-size:.92rem;white-space:nowrap}
+.award-goal b{font-size:clamp(1.22rem,5cqi,1.42rem)}
+.award-goal small{margin-top:.2rem}
+@media(max-width:1120px){
+  .next-build .league-boards>div{display:block}
+  .next-build .league-boards img{width:100%}
+  .next-build .league-boards>div>div{padding:1rem}
+}
+@media(max-width:720px){
+  .next-build .league-boards{grid-template-columns:1fr}
+  .next-build .league-boards>div{display:flex}
+  .next-build .league-boards img{width:min(38%,9rem)}
+  .next-build .league-boards>div>div{padding:.7rem 4cqi}
+}
+.pages article{container-name:chapter}
+@container chapter (max-width:38rem){
+  .pages .league-boards{grid-template-columns:1fr}
+  .pages .league-boards>div{display:flex}
+  .pages .league-boards img{width:min(38%,9rem)}
+  .pages .league-boards>div>div{padding:.7rem 4cqi}
+  .pages .league-boards b{font-size:clamp(1.2rem,7cqi,1.72rem)}
+}
+@container(max-width:26rem){
+  .award-goal{grid-template-columns:3.1rem 1fr;grid-template-rows:auto 1fr;gap:.2rem .85rem;align-items:start}
+  .award-goal>div{grid-area:1/2/3}
+  .award-goal strong{font-size:.8rem;text-align:center}
+  .award-book summary span{font-size:.83rem}
+}
 .preview-row{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(18rem,1fr);gap:clamp(1.6rem,4vw,4rem)}
 .preview-row>div,.pages article{container-type:inline-size}
 .preview-row>div>.text-link{margin-top:1rem}

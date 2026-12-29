@@ -1,13 +1,110 @@
 "use strict";
 
 const chapters = {
-  start:"Your first defense", updates:"What’s new", tutorial:"Village tutorial", openings:"Two openings", timing:"Tower placement & controls",
+  start:"Your first defense", updates:"What’s new", league:"Village League", achievements:"Achievements", relay:"Living Villages & Dragon Relay",
+  tutorial:"Village tutorial", openings:"Two openings", timing:"Tower placement & controls",
   scouting:"Wave preview & inspection", practice:"Practice any wave", stats:"Battle statistics", synergy:"Tower synergy", rescue:"Rescue Bell", daily:"Daily Bell",
   recruit:"Recruiting heroes", merges:"Upgrades & Megas", treasury:"The bank", mastery:"Tower mastery",
   village:"Village upgrades", prestige:"Sky Gardens & prestige", endless:"Campaign & Endless", saves:"Maps, saves & retries", transfer:"Village backups", settings:"Settings"
 };
+const awards=[
+  ["First Light","Win a map to light your first village lantern.",5],
+  ["Founding Day","Claim all three village buildings.",5],
+  ["Watchfires","Light lanterns on five different maps.",10],
+  ["Crossroads","Light lanterns on 15 different maps.",10],
+  ["Lamplighter","Light lanterns on 25 different maps.",15],
+  ["No Village in the Dark","Light all 35 village lanterns.",25],
+  ["Council Seat","Reach village level 50.",5],
+  ["Bustling Streets","Reach village level 200.",10],
+  ["Above the Clouds","Enter Prestige to open the Sky Gardens.",15],
+  ["Cloud Orchard","Reach Prestige 50.",10],
+  ["High Noon","Reach Prestige 100.",15],
+  ["Crown of the Sky","Max out all five Sky Garden buildings.",30],
+  ["Ribbon Box","Earn 10 different map medals.",5],
+  ["A Shelf of Silver","Earn 35 different map medals.",10],
+  ["Half the Treasury","Earn 70 different map medals.",15],
+  ["Room for One More","Earn 105 different map medals.",20],
+  ["Every Last Medal","Earn all 140 map medals.",35],
+  ["Four Ribbons","Win one map on all four difficulties.",10],
+  ["Through the Thorns","Win your first map on Insane.",5],
+  ["Three Crowns Fall","Win Crownreach on Insane.",10],
+  ["Lotus in the Storm","Win Lotus Delta on Insane.",10],
+  ["Checkmate","Win Rook’s Gambit on Insane.",15],
+  ["Laurel Grove","Win all four difficulties on 10 maps.",20],
+  ["Fearless","Earn the Insane medal on every map.",30],
+  ["Midnight Scale","Defeat a Black Dragon outside Relay.",5],
+  ["Red Sky","Defeat a Red Dragon in Endless.",10],
+  ["Blue Horizon","Defeat a Blue Dragon in Endless.",10],
+  ["Winter’s End","Defeat a White Dragon in Endless.",15],
+  ["Heart of Gold","Defeat a Gold Dragon in Endless.",20],
+  ["A Thousand Waves","Clear wave 1,000 in Endless.",30],
+  ["Wings at the Gate","Win your first Dragon Relay.",10],
+  ["Five Flights","Win Dragon Relay on five different maps.",15],
+  ["Wing Commander","Win Dragon Relay on 15 different maps.",20],
+  ["Every Sky","Win Dragon Relay on all 35 maps.",30],
+  ["Gilded Crest","Earn all four medals and win Relay on one map.",15],
+  ["The Golden Atlas","Collect the Gilded Crest on all 35 maps.",40],
+  ["All Aboard","Defeat the Tide Regent on five different maps.",10],
+  ["Keeper of Souls","Defeat 100,000 enemies to recruit Grimm.",15],
+  ["Queen of the Vale","Win Honeyglass Vale on all four difficulties.",10],
+  ["Five of Each","Defeat five dragons of each color outside Relay.",25],
+  ["Storm Guardian","Defeat a Black Dragon with Stewcules deployed.",10],
+  ["The Magnificent Seven","Win a full map with each hero deployed.",25],
+  ["Apprentice","Buy your first tower mastery rank.",5],
+  ["Open Arsenal","Unlock all nine tower families earned in battle.",10],
+  ["Branching Out","Buy all three ranks on one tower path.",5],
+  ["Threefold","Buy all nine ranks for one tower family.",10],
+  ["Guildmaster","Master all nine ranks in 10 tower families.",20],
+  ["Master of All Trades","Buy all 261 tower mastery ranks.",35],
+  ["Morning Drill","Complete your first tutorial lesson.",5],
+  ["Cover to Cover","Complete all 25 tutorial lessons.",10],
+  ["Last Crossing","Save The Last Crossing in Rescue Bell.",5],
+  ["Snow Patrol","Save Whiteout in Rescue Bell.",5],
+  ["Night Watch","Save Night Watch in Rescue Bell.",10],
+  ["Answer Every Call","Save all five Rescue Bell trials.",15],
+  ["Bell Ringer","Solve your first Daily Bell puzzle.",5],
+  ["Seven Chimes","Solve seven Daily Bells. Archive days count.",5],
+  ["A Month of Bells","Solve 30 Daily Bells. Archive days count.",10],
+  ["The Full Cycle","Solve 56 Daily Bells. Archive days count.",15],
+  ["A Season of Service","Solve 90 Daily Bells. Archive days count.",20],
+  ["The Long Watch","Solve 180 Daily Bells. Archive days count.",35]
+];
+
+function leagueBoards() {
+  const boards=[
+    ["dragonslayer","Dragonslayer","Slay dragons in campaign and Endless."],
+    ["defender","Defender","Defeat enemies in campaign and Endless."],
+    ["medalhunt","Medal Hunt","Win each map on each difficulty once a week."]
+  ];
+  return `<div class="league-boards">${boards.map(([id,title,goal])=>`<div>
+    <img src="pics/weekly-${id}.webp" width="480" height="480" alt="" loading="lazy">
+    <div><b>${title}</b><small>${goal}</small></div>
+  </div>`).join("")}</div>`;
+}
+
+function awardBook() {
+  const groups=["Village","Campaign","Dragons","Mastery","Rescue"];
+  return `<div class="award-book">${groups.map((title,chapter)=>{
+    const goals=awards.slice(chapter*12,chapter*12+12);
+    const total=goals.reduce((sum,goal)=>sum+goal[2],0);
+    return `<details ${chapter===0?"open":""}>
+      <summary>${title}<span>12 goals · ${total} pts</span></summary>
+      ${goals.map(([name,goal,points],i)=>{
+        const n=chapter*12+i;
+        return `<div class="award-goal">
+          <svg aria-hidden="true" viewBox="${n%10*160} ${Math.floor(n/10)*160} 160 160"><image width="1600" height="960" href="pics/league-awards.webp"/></svg>
+          <div><b>${name}</b><small>${goal}</small></div><strong>${points} pts</strong>
+        </div>`;
+      }).join("")}
+    </details>`;
+  }).join("")}</div>`;
+}
+
 const guideKeywords = {
-  updates:"iOS TestFlight beta builds 21 22 23 24 build 32 preview Watch Mode Grimoire Village Hall Skywatch Moon Lantern Mountain Brute Royal Salute Hungry Grimoire Worldheart Eclipse",
+  league:"Game Center weekly leaderboards scores Dragonslayer enemies Defender Medal Hunt standings join opt in opt out private rankings",
+  achievements:"Game Center sync badges goals 880 points "+awards.map(a=>a[0]).join(" "),
+  relay:"Gilded Crest Complete lantern wings laurel medals wave 500 Stewcules Northstar Dragon Relay village gate",
+  updates:"iOS TestFlight beta builds 21 22 23 24 25 build 26 Daily Bell tutorial synergy iCloud village backups Watch Mode Grimoire Village Hall Skywatch Moon Lantern Mountain Brute Royal Salute Hungry Grimoire Worldheart Eclipse",
   tutorial:"first steps first run training exercises lessons beginner learn placement merge forge Mega",
   synergy:"partners Clockfinch Dragonvault mega gold Crown Treasury Spirit Totem Worldheart Lilywell aura ally ability cooldown support",
   daily:"Daily Rescue Bell today puzzle challenges streak archive masked Dawn Royal Salute pin Hungry Grimoire",
@@ -103,7 +200,7 @@ function dailyCard() {
   const date=new Date(day*86400000).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
   return `<div class="bell-date" data-day="${day}">
     <a class="daily-map" href="#map/${id}" aria-label="Study the roads of ${map.name}">
-      <img src="atlas/${id}-mini.webp" width="800" height="432" alt="">
+      <img src="atlas/${id}-mini.webp?v=26" width="800" height="432" alt="">
     </a>
     <div class="daily-copy">
       ${label("Daily Bell · "+date+" UTC")}
@@ -117,9 +214,9 @@ function dailyCard() {
 
 function previewLinks() {
   const features=[
-    ["tutorial","BellTower","Village tutorial","Try four hands-on exercises"],
-    ["synergy","Clockfinch","Tower synergy","See which allies benefit"],
-    ["transfer","SkyOrchard","Village backups","Move between devices"]
+    ["achievements","HallMedal","60 achievements","Browse five chapters worth 880 points"],
+    ["relay","GoldDragon","Dragon Relay","Earn wings and a Gilded Crest"],
+    ["settings","HallGear","Watch Mode","Keep playing as you return from PiP"]
   ];
   return `<div class="new-guides">${features.map(([page,art,title,copy])=>`<a href="#guide/${page}">
     ${portrait(art)}<span><b>${title}</b><small>${copy}</small></span>${icon("arrow")}</a>`).join("")}</div>`;
@@ -143,7 +240,7 @@ function chapter(id) {
   const k=Object.hasOwn(chapters,id)?id:"start";
   const sections={
     start:`
-      <p>New to the game? Follow the opening below or preview the <a href="#guide/tutorial">four playable lessons</a> in build 32.</p>
+      <p>New to the game? Follow the opening below or try the <a href="#guide/tutorial">four playable lessons</a> in the TestFlight beta.</p>
       <aside><a href="play/">Play Millbrook Hollow in your browser</a> with all 28 towers unlocked. Choose <a href="#guide/openings">an opening</a> and defend through wave 50. Your run ends if you reload or close the page.</aside>
       <p>On iPhone or iPad, open the Village Hall and choose <b>Quick play</b> and <b>Normal</b>. The mill bridge gives you one encounter, 100 health and 520 gold to spend. Leave the hero slot empty for this opening.</p>
       ${plate("Guides-Bridge","Quick play on Normal. The blue arrows show the route to the gate.",1580,729)}
@@ -156,17 +253,27 @@ function chapter(id) {
       ${plate("First-Peal","The Bell Tower’s first ring reaches the Ward Snail at the bridge.",1560,878)}
       <aside><b>Try a tower for free.</b> Open Practice in the Hall and choose any track. All families are available and the first three copies arrive at level 5 on different paths. Practice leaves campaign saves, XP and records alone.</aside>`,
     updates:`
-      ${label("Build 32 · In testing")}
-      <h3>A new defense every day</h3>
+      ${label("Build 26 · TestFlight")}
+      <h3>How many dragons can you bring down in a week?</h3>
+      <p>Build 26 is live for iPhone and iPad on TestFlight. Open <a href="#guide/league">Village League</a> for three weekly Game Center boards. Choose whether to compete each week, or work through <a href="#guide/achievements">60 achievements</a> at your own pace.</p>
+      ${leagueBoards()}
+      <p><a href="https://testflight.apple.com/join/bsVrftpp">Join the iPhone and iPad beta on TestFlight</a> and open <b>Village Hall → League</b>.</p>
+      ${plate("field-hall","In Village Hall, tap League just below Rescue Bell to see weekly standings and achievements.")}
+      <h3>Light all 35 gates</h3>
+      <p>Look for the emblem above each village gate. Earn four medals and win <a href="#guide/relay">Dragon Relay</a> on the same map to give its card a Gilded Crest.</p>
+      ${plate("village-gate","Millbrook Hollow’s apple lantern with its laurel and dragon wings.",1056,704)}
+      <h3>Back on the battlefield</h3>
+      <p>Follow the new riverbanks and stone edges around the bends. Zoom in for a closer look at the trees, towers, heroes and enemies.</p>
+      ${plate("millbrook-bend","The river bend and the shaded road through Millbrook Hollow.")}
+      <p>With Auto-play on, your music can keep playing while you go Home. Swipe back from <a href="#guide/settings">Picture in Picture</a> to continue the fight at the same speed.</p>
+      <h3>Build 25 · A new defense every day</h3>
       <p>The gate is about to fall. You can change one thing. The <a href="#guide/daily">Daily Bell</a> adds a 56-day rotation to Rescue Bell. Study today’s map here or <a href="#rescue">play the five original trials</a> in your browser.</p>
       ${dailyCard()}
-      <p>The new features are in private testing. The <a href="https://testflight.apple.com/join/bsVrftpp">public iPhone and iPad beta</a> is on build 24.</p>
       <h3>From first placement to a full village</h3>
-      ${previewLinks()}
-      <p>Practice the bridge, paths, merges and Mega forge with training gold. When you build a support tower, check which neighbors can benefit and tap a row to find them on the road.</p>
+      <p>Practice placing towers and forging Megas in the <a href="#guide/tutorial">village tutorial</a>. Check <a href="#guide/synergy">Tower synergy</a> to see which neighbors a support tower can help.</p>
       ${plate("Partners","Pinned, ready or excluded? The Synergy panel tells you what Clockfinch does for each neighbor.",2622,1206)}
-      <p>Drag a tower into place without saving the view at every step. Building and selling still save the change immediately. A damaged checkpoint can fall back to an earlier copy.</p>
-      <p><a href="#guide/transfer">Village backups</a> add optional iCloud support for iPhone, iPad and Mac testing. You can also move a whole village by file. Review both saves before choosing one.</p>
+      <p>Tower placement is smoother on crowded maps. Building and selling still save each change immediately. A damaged checkpoint can fall back to an earlier copy.</p>
+      <p><a href="#guide/transfer">Village backups</a> let you move between iPhone and iPad with iCloud. You can also move a whole village by file. Review both saves before choosing one.</p>
       <h3>A steadier Watch Mode</h3>
       <p>The Picture in Picture camera holds its position when towers fire. Build a tower or sell one and the little map refreshes after you finish placing it.</p>
       <p>Each <a href="#tower/MoonLantern">Hungry Grimoire</a> bat now bites once, reveals its prey and vanishes. The next bat flies straight from the book.</p>
@@ -194,8 +301,41 @@ function chapter(id) {
       <p><a href="#guide/scouting">Inspect an enemy</a>, <a href="#guide/timing">drag a tower above your finger</a> and check the green road coverage. Try a wave or a single enemy in <a href="#guide/practice">Practice</a>, then compare your towers in <a href="#guide/stats">Stats</a>.</p>
       <p>Star a map, <a href="#guide/saves">filter your saves</a> and adjust <a href="#guide/settings">sound, haptics and frame rate</a>. The <a href="#bestiary/CinderHare">3D Bestiary</a> shows the redesigned creatures, including the Cinder Hare’s new leap.</p>
       <aside><b>Playing in a browser?</b> The <a href="play/">Millbrook demo</a> is a separate 50-wave run. You can also <a href="#rescue">play Rescue Bell</a> here. The browser demo never opens your village save.</aside>`,
+    league:`
+      <p>Open <b>Village Hall → League</b> on iPhone or iPad. Connect to Game Center to browse the standings. Your scores stay private until you choose <b>Join this week</b>.</p>
+      ${leagueBoards()}
+      <h3>What counts this week?</h3>
+      <p>Joining shares your Game Center nickname and scores on the boards currently open. Each board runs for seven days. Check its countdown and join again after it resets. If a board opens later, join from its tab.</p>
+      <ul>
+        <li><b>Dragonslayer and Defender.</b> Play campaign or Endless after joining. Auto-play and Picture in Picture count. Practice, Dragon Relay and repeated kills on a wave retry don’t add to your total.</li>
+        <li><b>Medal Hunt.</b> A medal from a past week can count again. Win on Easy and Normal on one map for two points. Win Normal there again this week and your score stays at two. Across 35 maps and four difficulties, the weekly maximum is 140.</li>
+      </ul>
+      ${plate("field-league","Connect to Game Center to browse. You can look at all three boards before you decide to join.")}
+      <p>Playing on two devices? Game Center keeps the higher weekly score on each board. Restoring a village leaves the decision to join up to you.</p>
+      <aside>Choose <b>Settings → Leave this week</b> in League to stop sending scores early. Game Center keeps scores already submitted. You can <a href="#guide/achievements">sync achievements</a> separately.</aside>`,
+    achievements:`
+      <p>Open <b>Village Hall → League → Achievements</b> to see which goals you’ve met. You can earn all 60 awards offline for a total of 880 points. Milestones your save can verify count too.</p>
+      <aside><b>Sync achievements</b> sends your progress to Game Center, even if you skip the weekly boards. Choose <b>Stop syncing</b> to stop future updates. Awards already shared stay on Game Center.</aside>
+      <p>Open a chapter to see each badge, goal and point value. For <b>The Long Watch</b>, solve 180 different <a href="#guide/daily">Daily Bell</a> dates. Archive dates count once each. No streak is required.</p>
+      ${k==="achievements"?awardBook():""}`,
+    relay:`
+      <p>Open <b>Maps</b> and tap <b>Village</b> or <b>Relay</b> on a card. The Living Village panel shows which medals and gate decorations you’ve earned. Your earlier victories count.</p>
+      ${plate("village-gate","An apple lantern, gold laurel and dragon wings above the gate at Millbrook Hollow.",1056,704)}
+      <h3>Earn a Gilded Crest</h3>
+      <ul>
+        <li><b>Lantern.</b> Win your first medal on the map to light its emblem.</li>
+        <li><b>Laurel.</b> Earn all four medals on that map, one each for Easy, Normal, Hard and Insane.</li>
+        <li><b>Wings.</b> Win Dragon Relay at this gate.</li>
+      </ul>
+      <p>With all four medals and a Relay win on the same map, its card gains a Gilded Crest and a checked <b>Complete</b> label. You can still return to your saved wave or try another flight order.</p>
+      ${plate("field-crest","Millbrook Hollow wears a Gilded Crest and a Complete badge. Honeyglass Vale still needs two medals.")}
+      <h3>Survive three flights</h3>
+      <p>Clear <a href="#guide/endless">Endless wave 500</a> on any map. Dragon Relay opens wherever you’ve lit a lantern. Choose three different dragons in flight order. Northstar and level 20 Stewcules defend the gate for all three fights.</p>
+      ${plate("field-relay","The Black Dragon flies first, then White and Gold. Tap a selected dragon to change the order.")}
+      <p>Each dragon takes 24 seconds to cross, plus any time pinned. Fire <b>Constellation</b> early. Its five shots take 36 seconds to recharge. Save <b>Swamp Stomp</b> for the toughest flight to take off 40% of the dragon’s maximum health and pin it for three seconds.</p>
+      <p>Cooldowns carry over and freeze between flights. Tap <b>Next dragon</b> when you’re ready. One breach ends the Relay. Retry all three or return to the Hall. Your regular defense, gold, XP and free retry stay intact.</p>`,
     tutorial:`
-      <aside><b>Build 32 preview.</b> A new village opens at the mill bridge. Choose <b>Start tutorial</b>, <b>Browse lessons</b> or <b>Skip for now</b>. Moving an existing village? Choose <a href="#guide/transfer">Restore a save</a>.</aside>
+      <aside>A new village opens at the mill bridge. Choose <b>Start tutorial</b>, <b>Browse lessons</b> or <b>Skip for now</b>. Moving an existing village? Choose <a href="#guide/transfer">Restore a save</a>.</aside>
       ${plate("Training-Bridge","Move the Bell Tower until its circle covers the bridge. Build spends training gold.",2622,1206)}
       <h3>From a first tower to a Mega</h3>
       <ol>
@@ -209,7 +349,7 @@ function chapter(id) {
       <p>Open <b>Tutorial</b> in the Village Hall or from Settings during a battle. The 25 lessons cover first steps, tactics, forging, village progress and play modes. Turn the pages of the tower, Mega and hero galleries or repeat any exercise. Your battle and campaign gold stay where you left them.</p>
       ${plate("Lessons","Five chapters keep track of completed lessons. Choose any topic to revisit it.",2622,1206)}`,
     synergy:`
-      <aside><b>Build 32 preview.</b> Select a support tower and open <b>Synergy</b>. Choose a row to inspect that ally on the battlefield.</aside>
+      <aside>Select a support tower and open <b>Synergy</b>. Choose a row to inspect that ally on the battlefield.</aside>
       <h3>Try this with a Clockfinch</h3>
       <p>Raise a Beacon to level 5 and use its ability. Move a <a href="#tower/Clockfinch">Clockfinch</a> preview along the road. The count above <b>Build</b> tells you when the Beacon is in reach. Try moving closer to a second level 5 attacker.</p>
       ${plate("Partner-Preview","Before you spend 300 gold, the Clockfinch preview counts eligible level 5 powers in reach.",2622,1206)}
@@ -223,7 +363,7 @@ function chapter(id) {
         <li>Check the support paths of <a href="#tower/BellTower">Bell Tower</a>, <a href="#tower/Frostwell">Frostwell</a>, <a href="#tower/OrchardHive">Orchard Hive</a> and <a href="#tower/Beacon">Beacon</a> to see which effects are active.</li>
       </ul>`,
     daily:`
-      <aside><b>Build 32 preview.</b> Open <b>Rescue Bell</b> in the Village Hall to play the daily challenge. The guide shows today’s position. You can play the <a href="#rescue">five original trials</a> here in your browser.</aside>
+      <aside>Open <b>Rescue Bell</b> in the Village Hall to play the daily challenge. The guide shows today’s position. You can play the <a href="#rescue">five original trials</a> here in your browser.</aside>
       ${dailyCard()}
       <h3>One move to save the gate</h3>
       <p>Watch the original defense first. Find the exact stretch of road where it fails. Your one move might change a tower’s priority, pin a Royal Salute shell, send the Dawn mask to an ally or place Hungry Grimoire.</p>
@@ -234,7 +374,7 @@ function chapter(id) {
       <p>Everyone gets the same challenge on a 56-day rotation. Solve today’s before midnight UTC to grow your streak. Open <b>Archive</b> to revisit the previous 55 days. An archive win counts toward that puzzle, while only today’s win advances the streak.</p>
       ${plate("Daily-Bell","The Daily Bell sits above the five original trials. Archive opens past challenges.",2622,1206)}`,
     transfer:`
-      <aside><b>Build 32 preview.</b> Village Defender saves locally by default. In the Village Hall open <b>Settings → Backups</b>. On the welcome screen, choose <b>Restore a save</b>.</aside>
+      <aside>Village Defender saves locally by default. In the Village Hall open <b>Settings → Backups</b>. On the welcome screen, choose <b>Restore a save</b>.</aside>
       ${plate("Transfer","Use iCloud, keep a local snapshot or move your entire village by file.",1560,878)}
       <h3>Take your village to another Apple device</h3>
       <ol>
@@ -245,10 +385,16 @@ function chapter(id) {
       </ol>
       ${plate("Compare","Check both villages together. In this example, the level 114 village is in iCloud.",1560,878)}
       <h3>When both devices have played</h3>
-      <p>The game asks which village to keep. If you see <b>Next iCloud copy</b>, inspect each version. <b>Keep this device</b> asks again before replacing the iCloud copy. <b>Cancel</b> leaves both alone. All maps and village progress move as one save.</p>
+      <p>Compare <b>This device</b> with <b>iCloud village</b>. A new level 1 village can have the more recent date. Check the level, saved maps and wave before choosing. If you see <b>Next iCloud copy</b>, inspect each version.</p>
+      <ul>
+        <li>If the village you want is on this device, choose <b>Keep this device</b>, then <b>Replace iCloud copy</b>.</li>
+        <li>If the village you want is in iCloud, choose <b>Use iCloud save</b>. This replaces all maps on this device together.</li>
+        <li>If you’re unsure, choose <b>Cancel</b>. Both villages stay as they are.</li>
+      </ul>
+      <p>After a restore, <b>Undo restore</b> lets you review the village you replaced.</p>
       <h3>Move by file or undo a restore</h3>
       <p>Choose <b>Export village</b> on the original device. Move that JSON file with Files, Finder or AirDrop. Choose <b>Import village</b> on the destination, review the summary and confirm <b>Restore village</b>. This also works without iCloud.</p>
-      <p><b>Save local copy</b> keeps a snapshot inside the app. <b>Undo restore</b> lets you inspect the village you just replaced. Each restore replaces the last undo copy. A file or undo restore turns off iCloud on that device until you reconnect.</p>
+      <p><b>Save local copy</b> keeps a snapshot inside the app. Each restore replaces the last undo copy. A file or undo restore turns off iCloud on that device until you reconnect.</p>
       <aside>Autosaves keep a previous copy and pair the current battle with its other maps. If the newest checkpoint is damaged, the game looks for an earlier one. Export a file before removing the app. The browser demo stays separate.</aside>`,
     openings:`
       <p>Try these on Normal with 520 gold, no hero and no village or mastery bonuses. The results below are from the first five waves of each opening.</p>
@@ -261,7 +407,7 @@ function chapter(id) {
       ${plate("Opening-Caldera","Lilywell supplies the Pearl Mortar on the inside bend.",1660,783)}
       <p>Place <a href="#tower/Lilywell">Lilywell</a> inside the lower turn. Build a <a href="#tower/PearlMortar">Pearl Mortar</a> on the dry spot just to its left. The pair finished wave 5 at full health with 320 gold remaining. Plan space for an air attacker before facing Ashwing.</p>`,
     timing:`
-      <p>In the <a href="#guide/synergy">build 32 preview</a>, check how many partners a Clockfinch or Lilywell can reach before committing your gold.</p>
+      <p>Check the <a href="#guide/synergy">partner preview</a> to see how many allies a Clockfinch or Lilywell can reach before you spend gold.</p>
       <p>Follow the arrows from each entrance to the gate. Look for a bend where one tower can cover two stretches of road. Use the circular preview to check reach before spending gold.</p>
       <p>On iPhone or iPad, drag from the tower list. The base floats above your finger and moves closer near the screen edges. Green stretches show which parts of the road the tower can reach.</p>
       ${plate("Placement","Check how much of the bend falls inside the Beacon’s range before you tap Build.")}
@@ -306,7 +452,7 @@ function chapter(id) {
       </ul>
       <p>Older saves retain recorded totals. Assists and contributions from towers sold before tracking began may be missing.</p>`,
     rescue:`
-      <p>For a new puzzle at midnight UTC, see the <a href="#guide/daily">Daily Bell preview</a> in build 32.</p>
+      <p>The <a href="#guide/daily">Daily Bell</a> brings a new puzzle at midnight UTC.</p>
       <p>One tower. One new targeting priority. Each of the <a href="#rescue">five trials</a> has exactly one winning order. Start with <a href="#rescue/crossing">The Last Crossing</a> or try the four roads of <a href="#rescue/nightwatch">Night Watch</a>.</p>
       ${plate("Rescue","Night Watch at Starfall Keep. Which tower should change its orders before wave 28?",1760,812)}
       <ol>
@@ -401,15 +547,17 @@ function chapter(id) {
       <h3>Beyond victory</h3>
       <p>Choose <b>Play Endless</b> to keep your defense, health, gold, cooldowns and any unused retry. The bridge resumes at wave 2. Campaigns continue at 31, 51, 71 or 101. A boss returns every tenth wave from wave 40, or 30 on the bridge.</p>
       <p>At waves 100, 200, 300, 400 and 500, one dragon takes the entire road. Each color adds a layer of armor. Keep air defense ready and overlap your ground attacks at landing spots. The boss rotation resumes at wave 510.</p>
+      ${plate("gold-flight","A Gold Dragon approaches the mill bridge.",1440,810)}
+      <p>Once you clear wave 500, try <a href="#guide/relay">Dragon Relay</a> on any map with a medal.</p>
       ${link("bestiary/Dragon","Study the five dragons")}`,
     settings:`
-      <p>Build 32 adds <a href="#guide/transfer">Backups</a> in the Hall and a way to reopen the <a href="#guide/tutorial">tutorial</a> during battle.</p>
+      <p>From the Hall, open <a href="#guide/transfer">Backups</a> to move a village. During battle, you can reopen the <a href="#guide/tutorial">tutorial</a>.</p>
       <p>Open <b>Settings</b> in the Village Hall or pause a campaign. Your choices apply across maps.</p>
       <h3>Watch Mode</h3>
-      <p>On a supported iPhone or iPad, open <b>Watch Mode</b> and turn on <b>Picture in Picture</b>. It starts off. Resume combat with <b>Auto-play</b> on and close any open panels. When <b>Swipe Home</b> appears, swipe Home or tap the small map beside Auto-play.</p>
+      <p>On a supported iPhone or iPad, open <b>Watch Mode</b> and turn on <b>Picture in Picture</b>. It starts off. Resume combat with <b>Auto-play</b> on and close any open panels. The small map beside Auto-play is a preview. When <b>Swipe Home</b> appears, go Home or switch apps to start PiP. If PiP can’t open, the game pauses.</p>
       ${plate("Watch","Watch Mode follows the fight and keeps health, wave, gold and speed in view.",960,540)}
       <p>Choose when to pause. By default, the battle stops at 10 HP or less, before a fatal hit, before a boss or dragon and at a tower unlock. <b>Choose later</b> saves your tower picks until you return. <b>Allow defeat</b> lets a fatal hit land.</p>
-      <p>Tap <b>Restore Full Screen</b> to take over. Returning or closing the window pauses combat. Turn on <b>Reduced effects</b> for a steady view of the whole map.</p>
+      <p>Swipe back into the game or tap <b>Restore Full Screen</b> to continue at the same speed. If you pause in PiP, close it with <b>×</b> or reach a Watch Mode stop, the battle stays paused. Turn on <b>Reduced effects</b> for a steady view of the whole map.</p>
       <h3>Sound, controls & display</h3>
       ${plate("Settings","Set music and sound effects independently, from silent to full volume.")}
       <ul>
@@ -419,9 +567,10 @@ function chapter(id) {
       </ul>
       ${link("guide/timing","Practice tower placement")}`,
     saves:`
-      <aside>Changing devices? See the <a href="#guide/transfer">build 32 backup and transfer guide</a> for iCloud, export, import and undo.</aside>
+      <aside>Changing devices? See the <a href="#guide/transfer">backup and transfer guide</a> for iCloud, export, import and undo.</aside>
       <p>In <b>Maps</b>, star any battlefield to add it to <b>Favorites</b>. Browse all tiers or pick one, then filter by <b>Active saves</b>, <b>Unfinished</b>, <b>Missing medals</b> or <b>Favorites</b>.</p>
       ${plate("Maps","Favorites keeps the maps you’ve starred together across tiers.")}
+      <p>Tap <b>Village</b> or <b>Relay</b> on a card to see which <a href="#guide/relay">Gilded Crest</a> goals remain.</p>
       <p>Tap the house to pause and return to the Hall. Each of the 35 maps holds one local battle, including its Endless continuation. Choose a saved card and tap <b>Continue</b> to return in tactical pause.</p>
       <h3>Retry a wave</h3>
       <p>Once per battle, a free retry restores the start of a failed wave. Only village XP beyond the previous attempt’s total for that wave is added. Your retry carries into Endless if you still have it.</p>
@@ -521,7 +670,7 @@ function heroPage() {
 function library() {
   const videos = [
     ["Battery","0:16","Follow the Cyclops’s spear and the goblin’s shell across the mill bridge."],
-    ["Grimoire","0:10","Build 32 preview. A bat bites and vanishes. The next spirit flies from the book."],
+    ["Grimoire","0:10","A bat bites and vanishes. The next spirit flies from the book."],
     ["SpiritChorus","0:12","Dawn and Dusk bring distant defenders into the shrine’s fight."],
     ["Eclipse","0:09","Follow the shadow hand as Stolen Noon winds a wave back."],
     ["sky-gardens","0:15","Watch the river village give way to the observatory, then see all five terraces in bloom."],

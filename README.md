@@ -2,7 +2,7 @@
 
 # Village Defender
 
-[**Play in your browser →**](https://ethical-dyl.github.io/Village-Defender/play/) · [Open the field guide](https://ethical-dyl.github.io/Village-Defender/) · [What’s new · Build 32 preview](https://ethical-dyl.github.io/Village-Defender/#guide/updates) · [Join the Beta on TestFlight](https://testflight.apple.com/join/bsVrftpp) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
+[**Play in your browser →**](https://ethical-dyl.github.io/Village-Defender/play/) · [Open the field guide](https://ethical-dyl.github.io/Village-Defender/) · [What’s new · Build 26](https://ethical-dyl.github.io/Village-Defender/#guide/updates) · [Join the Beta on TestFlight](https://testflight.apple.com/join/bsVrftpp) · [Watch The Last Bell](https://ethical-dyl.github.io/Village-Defender/#library)
 
 A single-player tower defense game for iPhone and iPad. Start with a bell and a sun lens beside the river. Follow the road across 35 battlefields, forge three towers into one, and protect the village against the five dragons of Endless.
 
@@ -10,7 +10,10 @@ A single-player tower defense game for iPhone and iPad. Start with a bell and a 
 
 | Plan your defense | What you’ll find |
 | --- | --- |
-| [Build 32 preview](https://ethical-dyl.github.io/Village-Defender/#guide/updates) | See the private test build, including steadier Picture in Picture, smoother placement and a new Grimoire attack. |
+| [Build 26](https://ethical-dyl.github.io/Village-Defender/#guide/updates) | See what’s new in the iPhone and iPad beta, including refreshed battlefields and a smoother return from Picture in Picture. |
+| [Village League](https://ethical-dyl.github.io/Village-Defender/#guide/league) | Join three optional weekly Game Center boards for dragons, enemies and medals. |
+| [Achievements](https://ethical-dyl.github.io/Village-Defender/#guide/achievements) | Browse 60 goals worth 880 points. Earn them offline and choose whether to sync. |
+| [Living Villages & Dragon Relay](https://ethical-dyl.github.io/Village-Defender/#guide/relay) | Light the lantern, earn dragon wings and complete each map with a Gilded Crest. |
 | [Daily Bell](https://ethical-dyl.github.io/Village-Defender/#guide/daily) | Study today’s map. The in-game puzzle changes at midnight UTC. |
 | [Village tutorial](https://ethical-dyl.github.io/Village-Defender/#guide/tutorial) | Review 25 lessons and four hands-on exercises, from the first placement to the Mega forge. |
 | [Tower synergy](https://ethical-dyl.github.io/Village-Defender/#guide/synergy) | Check who benefits from support and why. |

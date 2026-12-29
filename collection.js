@@ -238,7 +238,7 @@ const towers = [
     "name": "Hungry Grimoire",
     "price": 160,
     "second": 120,
-    "attack": "A bat hunts hidden foes first. It bites and reveals its prey. In the build 32 preview, it vanishes on impact and the next bat comes from the book.",
+    "attack": "A bat hunts hidden foes first. It bites, reveals its prey and vanishes on impact. The next bat flies from the book.",
     "paths": [
       {
         "name": "Soul Seeker",

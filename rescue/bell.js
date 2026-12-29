@@ -68,7 +68,7 @@ function rescueBell(root,id,reply) {
           <span>${c.hp} HP &nbsp;·&nbsp; ${c.outcomes.size-1} possible orders</span></div>${icon("arrow")}</div>
         </a>`).join("")}
     </div>
-    <p class="bell-note">Keep trying as often as you like. A hint or a missed order counts as practice. Progress stays in this browser when local storage is available. <a href="#guide/daily">Preview today’s Daily Bell in build 32</a>.</p>`;
+    <p class="bell-note">Keep trying as often as you like. A hint or a missed order counts as practice. Progress stays in this browser when local storage is available. <a href="#guide/daily">See today’s Daily Bell in the Field Guide</a>.</p>`;
     return;
   }
   const index=cases.findIndex(c=>c.id===id);
@@ -120,7 +120,7 @@ function rescueBell(root,id,reply) {
   const angles={crossing:[90,50,90],whiteout:[160,76,0],undertow:[15,162,92,28],
     hare:[154,25,155,12,92],nightwatch:[-37,94,178,180,22,155]};
   if(!curated)board.classList.add("personal");
-  const art=curated?path+"-board.jpg?v=24":"atlas/"+c.map.id+"-mini.webp";
+  const art=curated?path+"-board.jpg?v=24":"atlas/"+c.map.id+"-mini.webp?v=26";
   function pin(t) {
     if(curated)return [c.pins[2*t.index]/10,c.pins[2*t.index+1]/10];
     // The guide atlas uses the same orthographic overview as the game.
